@@ -6,7 +6,7 @@ description: Управление Arma 3 Terrain Builder stable 1.32 и Buldozer
 # Terrain Builder без мыши — Zone80
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. Production scope S04_03, existing terrain + RGB24 staging import/save PASS; no blind reopen of blocked candidate. P: native, shared cfg read-only, own profiles/IPC/output; no WRP/PBO/real placement. Исторические checkpoints ниже — справка, не задания.
-**Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](../../../docs/AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка, Desktop Commander не использовать. Локальная sandbox и технические ограничения сохраняются.
+**Действующий регламент D11:** [AI_WORKSPACE](../../../docs/AI_WORKSPACE.md). GitHub main и верх Issue #42 — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
 
 ## 1. Область применения и приоритет
 
@@ -56,7 +56,7 @@ DISCOVER → PRECONDITION → INTENT → INVOKE → READBACK → QC → CHECKPOI
 2. Expand, сразу получить свежий popup (лишняя задержка уничтожает временный элемент), выбрать ровно один подходящий Enabled пункт. Принимая UIA Invoke, считать его только попыткой. На toolbar уже наблюдался no-op.
 3. Для текстового поля проверить ValuePattern, отсутствие read-only, установить значение, перечитать; для выбора подтвердить IsSelected, для Toggle сверить состояние. Убедиться в правильном владельце диалога, пути и режиме импорта до OK. Не нажимать OK повторно вслепую.
 4. После Invoke дождаться наблюдаемого результата в пределах бюджета существующего autonomy skill: диалог/сообщение, изменение count, активный проект, файл или readback. Не использовать неподтверждённый повтор. При таймауте сначала заново прочитать состояние.
-5. Изменения только в проектном isolated sandbox, durable intent до мутации, хеши входов/last-good, собственный процесс. Логи и screenshots в локальный evidence bundle для передачи через Google Drive / AI_WORKSPACE/STALKER-Zone80/QA; в GitHub код, отчёт, SHA и краткая сводка, не сырые файлы.
+5. Изменения только в проектном isolated sandbox, durable intent до мутации, хеши входов/last-good, собственный процесс. Логи и screenshots в локальный evidence bundle для передачи по D11 через явно разрешённый доступный канал; в GitHub код, отчёт, SHA и краткая сводка, не сырые файлы.
 
 ## 5. Проверенные маршруты (история проекта)
 

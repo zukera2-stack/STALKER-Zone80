@@ -17,6 +17,8 @@
 
 ## После выполнения
 
+D11: [AI_WORKSPACE](AI_WORKSPACE.md) — локальные evidence с manifest/SHA256; передавать только через явно разрешённый доступный канал, Library для разрешённых snapshots. Не блокировать задачу из-за передачи, не публиковать raw данные.
+
 Локальная Луна добавляет комментарий к **той же Issue** со ссылкой на Draft PR/commit/отчёт:
 - `UTC time; Windows context; actual GM/TB version; exact executed commands`, а не примерные команды;
 - `source/license/date/size; file SHA256; geometry/NoData`; источник `Copernicus DSM` не равен bare-earth/1986;

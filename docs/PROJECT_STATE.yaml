@@ -16,7 +16,9 @@ authority:
   latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
   main_contains_map_work: true
   integrated_baseline_sha: "306c3b3166daf0f82711645fc155c2752f6243ce"
-  integration_status: "PR #52 merged; code baseline only, not game release"
+  integration_status: "PR #52 and #54 merged; code baseline only, not game release"
+  transfer_policy: "D11: GitHub canonical, Library reference/snapshots, local production and QA; Google Drive retired"
+  materials_index: "docs/LIBRARY_INDEX.md"
 target:
   world_size_m: 81920
   grid_cells: 4096

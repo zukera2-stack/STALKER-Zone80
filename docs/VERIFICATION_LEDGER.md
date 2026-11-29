@@ -228,3 +228,7 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 ## 29.11.2026 — repository integration (T0 only)
 
 Owner approved merge of PR #52; GitHub confirmed merge commit 306c3b3166daf0f82711645fc155c2752f6243ce. Foundation CI [46298758737](https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/46298758737) SUCCESS on exact pre-merge head 8d00a31fce8ef737c5a0887b51b133fd319cc424; 17/17 local checks. History retained. Stage001 PARTIAL; no native or runtime acceptance from merge. See [repository archive index](audits/GITHUB_ARCHIVE_20261129.md).
+
+## 29.11.2026 — management sync (T0/library only)
+
+D11 supersedes prior transfer channel. Library root redirect replaced, previous entry retained; stored bytes read back: redirect SHA256 0d4569a649622625bd8e2a7e69cf1e1105d508cefbd9cc43807a566765d1505d; TOOL_KNOWLEDGE 26529 bytes SHA256 1a160fbabc095c1b19fcbeeaed0e46d58708e75251579498cdc58c38c8e22cba. 70 Library files / 9 folders indexed by metadata, not all bytes checked. Clean main-based isolated worktree created; original checkout untouched. Local source-cache/queue existing verified readback retained, no regeneration. [Audit](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7261423811). Stage001 PARTIAL; no native/game or independent agent behavior run.

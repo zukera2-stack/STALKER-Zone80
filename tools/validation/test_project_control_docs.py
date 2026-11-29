@@ -98,6 +98,56 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for path in ["AGENTS.md", "README.md"]:
             self.assertNotIn(r"\n\n", read(path), path)
 
+    def test_current_management_policy_and_cold_start(self):
+        decisions = read("docs/PROJECT_DECISIONS.md")
+        state = read("docs/PROJECT_STATE.yaml")
+        start = read("AGENT_START.md")
+        workspace = read("docs/AI_WORKSPACE.md")
+        self.assertIn("| D11 |", decisions)
+        self.assertIn("D11:", state)
+        self.assertIn('branch: "main"', state)
+        self.assertIn("current_package", start)
+        self.assertIn("A3-first v04", start)
+        self.assertIn("D11", start)
+        self.assertIn("Google Drive исключён", workspace)
+        self.assertNotIn("drive.google.com/drive/folders/", workspace)
+        self.assertIn("manifest", workspace)
+        self.assertIn("SHA256", workspace)
+        skill = read(".cursor/skills/zone80-luna-autonomous/SKILL.md")
+        self.assertIn("restricted natural native renderer S04_03 на v03", skill)
+        self.assertNotIn("modern_run.py сейчас только readiness", skill)
+        self.assertIn("в текущем пакете запись на P: запрещена", skill)
+        for name in [
+            ".cursor/skills/arma3-tools-zone80/SKILL.md",
+            ".cursor/skills/arma3-tools-zone80/references/TERRAIN_BUILDER_COMMANDS.md",
+            ".cursor/skills/zone80-map003-gm-tb/SKILL.md",
+            ".cursor/skills/zone80-tb-mouseless/SKILL.md",
+        ]:
+            with self.subTest(name=name):
+                self.assertIn("регламент D11", read(name))
+                self.assertNotIn("AI_WORKSPACE / Google Drive", read(name))
+        self.assertIn("EPSG:32635/EGM2008", read("docs/AGENT_REPORT_TEMPLATE.md"))
+
+    def test_reference_mirror_and_material_index(self):
+        import hashlib
+        idx = read("docs/LIBRARY_INDEX.md")
+        mirror = (ROOT / "docs/TOOL_KNOWLEDGE.md").read_bytes()
+        self.assertIn(hashlib.sha256(mirror).hexdigest(), idx)
+        self.assertIn("CANONICAL_REDIRECT", idx)
+        self.assertIn("AGENT_START_HISTORICAL_20261122.md", idx)
+        self.assertIn("REFERENCE_MIRROR", idx)
+        self.assertNotIn("current draft PR HEAD", idx)
+        self.assertIn("/blob/main/AGENT_START.md", mirror.decode("utf-8"))
+
+    def test_shared_contract_uses_owner_approved_production_grid(self):
+        contract = read("docs/integration/ZONE80_ZPB_CONTRACT.md")
+        self.assertIn("production grid approved by owner 29.11.2026", contract)
+        self.assertIn("EPSG:32635, vertical datum EGM2008", contract)
+        self.assertIn("661777.1794401305 N0=5667823.728932744", contract)
+        self.assertIn("Historical pilot EPSG:32636", contract)
+        self.assertIn("only S04_03 authorized", contract)
+        self.assertIn("No actual placement authorized now.", contract)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")
