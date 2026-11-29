@@ -35,3 +35,6 @@ GRM ASC outer corner header would be E661767.1794401305, N5667813.728932744, sep
 
 ## Conclusion
 Coordinate parity and logical sector geometry PASS, source selection/rights/epoch, full-world approval, actual GM export/GRM/TB consumer acceptance remain PARTIAL. T01 existing object/visual results reused; shape/template/exact probe/fresh recovery NOT RUN this session. No P writes, no real data generated, no WRP/PBO, no merge. The next production gate is source/rights/access review and approved bounded GM export, followed by native consumer test; no blanket re-testing.
+
+## Follow-up — 29.11.2026
+Real G2 bounded diagnostic EOX 2016 export has since succeeded, see [measured G2 report](MAP_003_G2_IMAGERY.md). The historical source/access remarks above precede this run. P01 production UTM35N geometry is unchanged; G2 pilot UTM36N/4m is not a production source or approval. No high-resolution coverage proven, full-world acquisition remains gated.

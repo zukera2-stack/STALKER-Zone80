@@ -102,7 +102,18 @@ current_package:
     asc_tiff_delta_m: 0.000049988
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102"
   g2_imagery:
-    status: "Offline synthetic PASS; real export NOT RUN / access and rights gate"
+    status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
+    pilot_export:
+      dimensions: [480, 480]
+      pixel_m: 4
+      epsg: 32636
+      opaque: 230400
+      nonopaque: 0
+      runtime_s: 58.2042168
+      tiff_bytes: 925922
+      tiff_sha256: "7992049dcc8ee919f1e01bcb15595679ab0c9ac31df10068183b7d43938ae7a4"
+      actual_source: "EOX 2016 layer requested and metadata confirmed; native detail about 10m, actual WMTS matrix not captured"
+      qc_report: "docs/map/MAP_003_G2_IMAGERY.md"
     contract: "docs/map/MAP_003_G2_IMAGERY.md"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198882228"
   worker: "Windows GRM/handoff recovery bounded PASS; native TB full runner/reboot NOT RUN"
@@ -118,7 +129,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "Review actual source metadata/rights and bounded GM access; use measured P01 grid candidate; obtain production approval before bulk. T01 independent native QC using existing verify_shapes helper and file-first route when safe."
+  next: "Reuse G2 successful bounded route; review lawful archival high-resolution coverage, exact source/datum and distribution rights; prepare native GM/GRM image alignment on approved input. No identical pilot replay. Production approval before bulk. T01 independent remaining native QC when safe."
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
 
