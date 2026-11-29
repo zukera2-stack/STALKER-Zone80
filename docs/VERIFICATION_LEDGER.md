@@ -173,3 +173,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### P01 COPDEM pilot 29.11.2026
 [Actual GM/source QC and TB checkpoint](map/P01_COPDEM_PILOT.md): one approved original GLO-30 Public 2021 tile, GM SOURCE_URL native download/export exit0, 64²/30m, 4096 finite/0 NoData, 105–136.2559m, ASC/TIFF max Δ0.000049976m, five independent source bilinear controls max Δ0.000083367m; EGM2008 documented by provider. Empty owned isolated TB launched, last readback zero objects/no modal, MCP init conflicts block import; no WRP/PBO, no production approval.
+
+### P01 COPDEM native TB 29.11.2026
+[Follow-up](map/P01_COPDEM_PILOT.md): actual terrain-only ASC import/save/fresh reopen PASS, zero objects, WGC 1920x1040 twice, core file hashes unchanged across reopen, both owned editors closed. No mapframe/native numeric height verification yet; GIS control values not TB readback. Stage001 PARTIAL.

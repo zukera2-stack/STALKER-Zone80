@@ -102,7 +102,7 @@ current_package:
     asc_tiff_delta_m: 0.000049988
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102"
   g1_copdem_pilot:
-    status: "Owner-approved actual GM download/export and independent source/grid QC PASS bounded; TB import BLOCKED MCP initialization"
+    status: "Owner-approved actual GM download/export and source/grid QC PASS bounded; native TB import/save/reopen PASS"
     report: "docs/map/P01_COPDEM_PILOT.md"
     source: "GLO-30 Public 2021 DGED DSM N51E030; EGM2008 per provider; EPSG32636 pilot"
     valid: 4096
@@ -112,7 +112,7 @@ current_package:
     asc_tiff_delta_m: 0.000049975586
     five_source_control_delta_m: 0.000083367251
     asc_sha256: "907f9e5172e988cf8b6397c6c9eaceff205c7234a5aafd1dbdfb911e48460a87"
-    tb_status: "Separate empty own editor launched, last observed 0 objects/no modal; action failed MCP initialization; import NOT RUN"
+    tb_status: "COPDEM_PILOT native terrain-only import/save/fresh reopen PASS; zero objects, WGC 1920x1040; own editors closed; mapframe/native numeric readback NOT RUN"
   g2_imagery:
     status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
     catalog_inventory: "PASS bounded actual GM26.2 catalog; World Imagery present, exact native GSD/coverage/rights not accepted; no new imagery acquired"
@@ -145,7 +145,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "Resume one already-approved terrain-only import in existing isolated empty TB after fresh connector/PID/window checks; use pinned Copernicus ASC, native readback/save/WGC and height controls. No identical download/QC replay. High-res imagery source and production approval before bulk still pending. T01 independent remaining gates."
+  next: "COPDEM_PILOT saved and reopened PASS; next terrain-only mapframe and native numeric height/coordinate QC on separate diagnostic copy, no repeated download/import. High-res imagery source and production approval before bulk still pending. T01 independent remaining gates."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
