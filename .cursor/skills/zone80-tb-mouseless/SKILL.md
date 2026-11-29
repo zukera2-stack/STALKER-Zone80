@@ -5,6 +5,7 @@ description: Управление Arma 3 Terrain Builder stable 1.32 и Buldozer
 
 # Terrain Builder без мыши — Zone80
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. Production scope S04_03, existing terrain + RGB24 staging import/save PASS; no blind reopen of blocked candidate. P: native, shared cfg read-only, own profiles/IPC/output; no WRP/PBO/real placement. Исторические checkpoints ниже — справка, не задания.
 **Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](../../../docs/AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка, Desktop Commander не использовать. Локальная sandbox и технические ограничения сохраняются.
 
 ## 1. Область применения и приоритет

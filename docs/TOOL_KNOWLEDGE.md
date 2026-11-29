@@ -1,4 +1,6 @@
 # STALKER-Zone80 — база знаний по инструментам
+
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. S04_03 native GM height/satellite + GRM raw/stock renderer PASS; v03 technology only, v04 target. Old 1.92km pilot and historical OSM inbox not active. GitHub wins over unsynchronized Library mirror. Исторические checkpoints ниже — справка, не задания.
 Версия 1.0 • 29.11.2026 • рабочая ветка `feat/grm-auto01-native-windows`
 
 Постоянный путь в личной библиотеке ChatGPT: `/Арма/STALKER-Zone80/06_База_знаний_инструменты/ZONE80_TOOL_KNOWLEDGE.md`.

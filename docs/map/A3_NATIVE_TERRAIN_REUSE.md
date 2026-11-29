@@ -1,4 +1,6 @@
 # A3-first: структура оригинальных миров и повторное использование штатных ресурсов
+
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md) + [AGENT_START.md](../../AGENT_START.md) + current_package. D01/D02 and v04 already select CAWorld/A3_Map_Data. Stock measurements below remain valid in scope. No third-party mods, no repeat broad inventory; remaining stock runtime/ice gates open. Исторические checkpoints ниже — справка, не задания.
 26.11.2026. MAP-003 / Issue #42 / Draft PR #50. Владелец поручил изучить P: и максимально использовать базу A3. Базовый SHA c567d04d27db2e1d3f093ee70dfec07cfe1b23f7. Источник измерений: локальный P:\a3, read-only PowerShell (списки каталогов, чтение текстовых config/RVMAT, заголовков SHP/DBF, Test-Path, SHA-256 PRJ). Не запускались Terrain Builder, Arma, распаковщики, конвертеры; не изменялись P:, чужие проекты или настройки. Луна не получила нового задания. Ни одного оригинального бинарника, текстуры, карты или полного конфига не копируем в репозиторий.
 
 ## Решение: native A3 by reference first

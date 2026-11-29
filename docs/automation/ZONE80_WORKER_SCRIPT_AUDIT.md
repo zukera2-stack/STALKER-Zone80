@@ -1,4 +1,6 @@
 # Worker v03R1 — ревизия скриптов и возврат к штатному GRM
+
+**HISTORICAL EVIDENCE — не текущее задание.** Ревизия ролей применима; readiness-only описание устарело после фактического native render. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 29.11.2026 | Stage001 PARTIAL | Решение владельца: конфигурации GRM уже подготовлены, не создавать второй генератор игры. Ревизия выполнена на рабочем локальном профиле S04_03 и feature branch. Не запускались генерация объектов, новая загрузка геоданных, WRP/PBO, остальные тайлы, merge.
 
 ## Причина

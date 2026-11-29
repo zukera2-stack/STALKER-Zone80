@@ -1,5 +1,6 @@
 # Cursor / Luna: TASK 001 — Foundation audit, no map generation
 
+**HISTORICAL EVIDENCE — не текущее задание.** Старое поручение или checkpoint superseded; не возобновлять по старому Next. Действующие решения: [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md); задача: [AGENT_START.md](../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 > **АРХИВ / НЕ АКТИВНО.** Исторические foundation-задачи/проверки (включая старые версии Global Mapper/GRM) не должны блокировать или подменять [MAP-003 Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42). Для высот последнее решение владельца: **локальный GM 26.2 Pro**, ChatGPT — только координаты и правильный тайл. [PROJECT_CONTROL](PROJECT_CONTROL.md), [ADR-0002](DECISIONS/ADR-0002-owner-pivot-map-and-gm-only.md).
 
 

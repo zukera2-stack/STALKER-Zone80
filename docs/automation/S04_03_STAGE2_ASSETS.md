@@ -1,4 +1,6 @@
 # S04_03 — Stage 2 native asset catalog and dependency gate
+
+**HISTORICAL EVIDENCE — не текущее задание.** v03 — технологический baseline; целевой v04. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 29.11.2026 | Stage001 PARTIAL | Owner authorized transition to plan block 2 despite block 1 archive missing. Existing WorkerV03R1 remains sole local pipeline. No other sector, placement, WRP/PBO or stage promotion.
 ## Actual production preparation
 Recovered exact earlier editor-only v03 configuration locally using original owner v02 and inventory from D:/Zagruzka, verified SHA256 84e0cdee7501b7e9f01cc92b6635c70e8d6503f591e0b1a0ffffef2a2d6bf41a and bced5f4e610ef0c3667f1f91f6dd2016e5f0223fb147f5986664c17d9493668e respectively. Library Zone80_Config_Preflight_v03.zip actually inspected: archived editor config SHA 418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e. Applied only the exact prior mud texture pair transformation, removed prior fake satellite/surface fields for mud as existing archive did, output exact same SHA; no new material substitutions, no change to originals. Native editor-only status preserved. This is not a production release asset config.

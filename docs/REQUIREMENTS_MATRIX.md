@@ -1,5 +1,6 @@
 # REQUIREMENTS MATRIX — проверяемые требования STALKER-Zone80
 
+**Live interpretation 29.11:** matrix below includes historical criterion snapshots; active status is current_package. REQ-102/103/106 GM actual S04_03 512²/20m and 0 NoData PASS; REQ-105 approved EPSG:32635; REQ-107 terrain and RGB24 import/save PASS bounded, combined reopen/Mapframe/visual pending; REQ-112 CRS/extent owner-approved + native parity PASS, full world coverage/seams NOT RUN. G2 10m working imagery and native raw consumer PASS; native natural-only v03 renderer PASS baseline, v04 runtime/placement NOT RUN. No old 629 NoData or 2021-only OSM blocker remains for this sector. [Height](map/S04_03_PRODUCTION_HEIGHT.md), [satellite](map/S04_03_SATELLITE_NATIVE.md), [render](automation/S04_03_STOCK_NATIVE_RENDER.md), [decisions](PROJECT_DECISIONS.md).
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
 
 Актуализация 2026-11-24. **Требование не равно результату.** Значения `PASS` означают, что именно указанный критерий доказан конкретным свидетельством. Статусы `PARTIAL`, `BLOCKED`, `NOT RUN`, `DEFERRED` не дают права объявить весь Stage `GO`.
@@ -7,9 +8,9 @@
 ## Актуальные уточнения к существующим ID (29.11.2026)
 - REQ-102/103/106: G1 64²×30 м SRTM diagnostic PASS, 4096 valid/0 NoData; source/datum/rights pending ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102)). 629 NoData — старый Copernicus snapshot; не повторять только ради числа.
 - REQ-107/113: synthetic TB native open/save/reopen/export и Buldozer center имеют ограниченный PASS; реальный пилот и playable world NOT RUN. 4563 exact fresh object records ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549)); native shape/template/recovery open.
-- REQ-112: owner center recovered, candidate UTM35N independently calculated; production CRS/extent approval, native parity, epoch pending.
+- REQ-112: EPSG:32635 common production grid and extent approved 29.11; native parity PASS. World coverage and adjacent-seam checks remain NOT RUN.
 - REQ-004/005: current AGENTS.md defines narrow P and channel exceptions, one Issue #42 with large packages.
-- Imagery G2: maximum lawful source-native detail; GM export, provenance, pixel registration, cloud/coverage, storage/distribution rights, no upsample claim. Real G2 NOT RUN, no bulk authorization.
+- Imagery G2: S04_03 actual GM Sentinel-2 2021 10m working base and native raw imagery/TB RGB24 import-save PASS; final quality, alternate source rights, Mapframe and seams pending. No bulk.
 - GRM-05: Windows bounded native GRM recovery PASS; TB full runner/reboot not tested. No promotion.
 
 ## Обязательные инварианты владельца
@@ -81,4 +82,4 @@
 | GRM-04 native generator | GM-authoritative elevation adapter, dependency graph, bounded authorized layer with evidence | BLOCKED / NOT RUN |
 | GRM-05 worker | Synthetic lock/stop/resume/crash/resource tests, then separately approved native/background checks | PASS bounded Linux native synthetic CC05Q ([evidence](automation/CC05Q_NATIVE_RESULT.md)); PARTIAL overall, Windows/background/hard limits NOT RUN |
 | GRM-06 ZPB | Verified manifest IDs, P3D paths, CfgPatches, anchor/heading and no duplication | Contract only; actual assets/placement NOT RUN |
-Evidence: [checkpoint](map/MAP_003_CURRENT_CHECKPOINT.md), [v03](map/GRM_CONFIG_PREFLIGHT_V03.md), [worker](automation/WORKER_CONTRACT.md), [ZPB](integration/ZONE80_ZPB_CONTRACT.md). Existing REQ-106/107 still BLOCKED at 629 NoData; no stage promotion.
+Evidence: [checkpoint](map/MAP_003_CURRENT_CHECKPOINT.md), [v03](map/GRM_CONFIG_PREFLIGHT_V03.md), [worker](automation/WORKER_CONTRACT.md), [ZPB](integration/ZONE80_ZPB_CONTRACT.md). At that historical checkpoint REQ-106/107 were BLOCKED at 629 NoData; superseded by later measured S04_03 bounded PASS. No stage promotion.

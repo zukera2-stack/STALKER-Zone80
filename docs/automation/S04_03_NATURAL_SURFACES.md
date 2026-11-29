@@ -1,4 +1,6 @@
 # S04_03 — natural surface and vegetation eligibility candidate
+
+**HISTORICAL EVIDENCE — не текущее задание.** Custom mask REVIEW_ONLY, старый запуск блокируется. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 **HISTORICAL REVIEW_ONLY:** [owner-directed audit](ZONE80_WORKER_SCRIPT_AUDIT.md) supersedes this custom mask as production prerequisite. Do not extend or run surface_run.py; native GRM/config owns surface generation. Measured evidence below remains unchanged.
 29.11.2026 | Stage001 PARTIAL | Plan block 2. Existing first-sector natural-only candidate and exact editor-only v03 assets consumed; no new geography/download, no object placement, other sectors, P: writes, WRP/PBO or promotion.
 

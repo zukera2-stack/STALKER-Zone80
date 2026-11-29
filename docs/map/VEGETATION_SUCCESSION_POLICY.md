@@ -1,5 +1,6 @@
 # Zone80 — политика зарастания и запустения
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md) + [AGENT_START.md](../../AGENT_START.md) + current_package. D08 adopted; CC05H/O synthetic evidence preserved, real vegetation placement NOT RUN. Old CC05K/v03 next historical. Исторические checkpoints ниже — справка, не задания.
 Решение владельца от 25.11.2026. Концепция утверждена; реализация NOT RUN. Заменяет безусловный запрет пересечений растительности с дорогами в плане CC-05H. Основание: CC-05G, Draft PR #47, HEAD 5b9df72c89c2a125a0ffe2289b6acb334568abea.
 
 ## Архитектура

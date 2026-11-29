@@ -4,6 +4,7 @@ description: Обязательный автономный цикл исполн
 ---
 # Луна — автономное исполнение v2.1 (2026-11-27)
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. D01/D02/D08/D09/D10 must be checked first. No additional framework, no repeat accepted results, no production v03. Historical P:/channel exceptions scoped, current AGENTS governs. Исторические checkpoints ниже — справка, не задания.
 **Действующий регламент владельца 28.11.2026 — AI_WORKSPACE / Google Drive.** ChatGPT — ведущий разработчик и аналитик, выполняет доступные расчёты, код, тесты и независимую приёмку; Cursor/Codex — локальный исполнитель через PowerShell и разрешённые нативные инструменты. GitHub — код, задания, статусы и документация; Google Drive — разрешённые файловые комплекты INPUT/OUTPUT/QA/ARCHIVE, уникальное имя, манифест, SHA256, проверка получателем. Library — исторический источник, не основной канал. Desktop Commander по умолчанию не использовать, кроме узкого явного исключения текущего пакета Zone80 по AGENTS.md. При недоступности Drive сохранять локально и продолжать независимые работы. Технические допуски неизменны. [Полный регламент](../../../docs/AI_WORKSPACE.md). Актуальный пакет — PROJECT_STATE.yaml/current_package и Issue #42 / PR #52, Stage001 PARTIAL.
 
 

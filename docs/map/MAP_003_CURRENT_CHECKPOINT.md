@@ -1,5 +1,6 @@
 # MAP-003 / GRM — актуальная контрольная точка 2026-11-25
 
+**HISTORICAL EVIDENCE — не текущее задание.** Старое поручение или checkpoint superseded; не возобновлять по старому Next. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](../PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
 
 **Current owner priority:** MAP-003 real GM-only coverage, CC06 deferred. [CC05R handoff](../automation/RESUME_AFTER_CC05R.md) preserves measured synthetic work. Local 629 NoData blocker unchanged; current actionable local work order in Issue #42.

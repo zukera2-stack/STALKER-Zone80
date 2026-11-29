@@ -4,6 +4,7 @@ description: Zone80 GIS и Terrain Builder — актуальная сборка
 ---
 # GM → GRM → Terrain Builder — производственный цикл v2.0
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. GM height/Sentinel S04_03 and native GRM consumers accepted bounded; RGB24 TB import/save PASS, combined reopen/Mapframe/visual pending. Shared WGC proven own TB. Old UTM36N pilot and NOT RUN paragraphs historical. Исторические checkpoints ниже — справка, не задания.
 **Актуальность 29.11.2026:** текущая задача определяется AGENT_START/PROJECT_STATE current_package/Issue #42, а не историческим MAP-005 ниже. P01 geographic contract (docs/map/P01_GEOGRAPHIC_CONTRACT.md): native UTM35N parity PASS, source/production approval pending. Каналы по AGENTS.md; Zukera Desktop Commander только при явном узком допуске владельца. Исторические ограничения и проверенные технологические маршруты сохраняются.
 
 **Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](../../../docs/AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка, Desktop Commander не использовать. Локальная sandbox и технические ограничения сохраняются.

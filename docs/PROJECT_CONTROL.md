@@ -8,7 +8,7 @@
 | Какие правила обязательны | [AGENTS](../AGENTS.md), [GO_NOGO](GO_NOGO.md), решения владельца | Только при изменении правила/допуска |
 | Что сейчас доказано и чего нет | [PROJECT_STATE.yaml](PROJECT_STATE.yaml), current_package | После нового подтверждённого результата |
 | Что выполнять | [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) | Один крупный пакет, не микро-issues |
-| Куда идём | [Roadmap P01–P07](automation/ZONE80_MAP_PRODUCTION_ROADMAP.md) | При смене цели/этапа |
+| Куда идём | [Утверждённый шестиблочный план](automation/ZONE80_CONVEYOR_PLAN.md); P01–P07 — функциональная декомпозиция, не вторая очередь | При смене цели/этапа |
 | Как производить | [Production Pipeline](automation/ZONE80_PRODUCTION_PIPELINE.md), профильные skills | При проверенном изменении технологии |
 | Что считать принятым | [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md), [GO_NOGO](GO_NOGO.md) | При изменении требования/допуска |
 | Где доказательство | [VERIFICATION_LEDGER](VERIFICATION_LEDGER.md), исходные Issue/PR/QA | Добавлять, не переписывать историю |
@@ -24,9 +24,12 @@
 6. Одним отчётом обновить Issue #42 + current_package + ledger; требования/ADR только если реально изменились. Не обновлять AGENT_START после каждой команды. Никаких дублирующих систем статусов/планировщиков.
 
 ## Привязка текущей работы
-P01 + T01 — см. state. Географический центр восстановлен из Zona.grma3m и сохранён как owner-selected center; производственная проекция EPSG:32635 — расчётный кандидат до native parity и final approval. Пилот EPSG:32636 не переносить на полный мир. G1 complete diagnostic, G2 real imagery open, native shapes/template/fresh recovery open. Все ранее пройденные тесты переиспользовать. Владелец запросил максимальные реальные снимки: проверять фактический GSD, источник, покрытие/эпоху, разрешение на хранение/экспорт/публикацию; не скачивать bulk без отдельного допуска. Не считать план подтверждением результата.
+Действующий пакет — блок 2 штатного GRM, target A3-first v04 (D01/D02). EPSG:32635 и S04_03 уже утверждены; GM height/satellite/source и bounded native v03 baseline приняты по своим критериям. Не повторять CRS, G1/G2 или CC05Q/R. Остаток v04, runtime и игровые слои — только current_package.
 
 История: [предыдущий навигатор](https://github.com/zukera2-stack/STALKER-Zone80/blob/d5bd547c2bc6fe8802dc0bac3302d9a2c52c074b/docs/PROJECT_CONTROL.md); [длинная точка входа с checkpoint](https://github.com/zukera2-stack/STALKER-Zone80/blob/d5bd547c2bc6fe8802dc0bac3302d9a2c52c074b/AGENT_START.md); [MAP-003 исторический индекс](map/MAP_003_CURRENT_CHECKPOINT.md). Старые указания в них и LUNA_HANDOFF/CCxx не исполнять заново.
 
 ## Native-first / актуальность скриптов
-[Ревизия Worker](automation/ZONE80_WORKER_SCRIPT_AUDIT.md) — действующий реестр ролей и единственный поддерживаемый вход modern_run.py (readiness, не production generation). Исторические README/ledger не переопределяют current_package. Собственные candidate mask и historical XML inbox не prerequisites для native GRM; не создавать параллельный генератор.
+[Ревизия Worker](automation/ZONE80_WORKER_SCRIPT_AUDIT.md) — реестр ролей; [native render](automation/S04_03_STOCK_NATIVE_RENDER.md) уже выполнялся на v03, исторический технологический baseline. Далее только v04. Custom mask, historical XML inbox, прежние entrypoints и Next в исторических отчётах не являются заданиями.
+
+## Классы документов
+Решения — PROJECT_DECISIONS; задача — current_package/верх Issue #42; критерии — GO_NOGO/REQUIREMENTS_MATRIX; методы — skills/TOOL_KNOWLEDGE; доказательства — ledger, отчёты, архивы. Пример конфигурации не означает допуск. [Аудит всего корпуса](audits/PROJECT_AUDIT_20261129.md) — статический инвентарь. Старые Current/Next не команды. Проверить HEAD, не читать старый checkout как актуальный регламент.

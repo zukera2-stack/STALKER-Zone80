@@ -1,5 +1,6 @@
 # Stage 001-A/GM — Cursor local resources and Global Mapper 27 capability probe
 
+**HISTORICAL EVIDENCE — не текущее задание.** Старое поручение или checkpoint superseded; не возобновлять по старому Next. Действующие решения: [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md); задача: [AGENT_START.md](../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 > **АРХИВ / НЕ ИСПОЛНЯТЬ КАК ТЕКУЩЕЕ ЗАДАНИЕ.** Это историческая проверка **Global Mapper 27** и окружения Foundation. Владелец позже указал установленный **Global Mapper 26.2 Pro (64-bit)**; реальный экспорт высот из GM26 `exit 0` уже опубликован в [PR #41](https://github.com/zukera2-stack/STALKER-Zone80/pull/41). Актуально: [PROJECT_CONTROL](PROJECT_CONTROL.md), [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), [MAP_003_GM26_TILES](map/MAP_003_GM26_TILES.md). Тест `RunSmoke` из этой страницы не является новым требованием и **не запускать его без отдельного основания**.
 
 **Read [AGENT_START.md](../AGENT_START.md), [AGENTS.md](../AGENTS.md) and [docs/GO_NOGO.md](GO_NOGO.md) first.**

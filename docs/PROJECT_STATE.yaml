@@ -9,10 +9,10 @@ authority:
   index: "docs/PROJECT_CONTROL.md"
   requirements: "docs/REQUIREMENTS_MATRIX.md"
   evidence_ledger: "docs/VERIFICATION_LEDGER.md"
-  decision_log: "docs/DECISIONS/ADR-0002-owner-pivot-map-and-gm-only.md"
+  decision_log: "docs/PROJECT_DECISIONS.md"
   active_issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   parent_epic: "https://github.com/zukera2-stack/STALKER-Zone80/issues/35"
-  current_assignment: "P01 geographic foundation + T01 bounded native acceptance; Issue #42, see current_package"
+  current_assignment: "Conveyor block 2 / S04_03: restore existing A3-first v04 and close remaining vanilla-only gates; see current_package"
   latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
   main_contains_map_work: false
 target:
@@ -26,6 +26,7 @@ target:
   world_crs_approved: true
   world_extent_approved: true
   historical_epoch_approved: false
+# HISTORICAL PILOT ONLY: not current production CRS or sector.
 pilot:
   location: "Central Pripyat candidate, not production world origin"
   original_bbox_wgs84_w_s_e_n: [30.045, 51.398, 30.070, 51.414]
@@ -62,6 +63,7 @@ verified:
   building_inventory_reported: true
   windows_soak_60_pass: false
   terrain_builder_import_pass: false
+# Historical decision; later scope D05/D09 and current_package govern today.
 owner_decision_2026_11_24:
   map_first: true
   current_task: "MAP-003 integrated pilot / Issue #42"
@@ -114,7 +116,7 @@ current_package:
     satellite_grm_sha256: "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1"
     tb_satellite_rgb24_sha256: "19c22073852147de5345aa61f99fc2a62aafbc22d44815b3a8a5a5d08814c5d6"
     surfaces_water_roads_vegetation_buildings: "Stock native IdMap/SatMap natural-only PASS using old v03 technology baseline; custom mask historical; full geography/vanilla v04/placement not accepted"
-    native_integration: "TB terrain-only staging import/save PASS; own editor closed; GRM height consumer PASS; imagery consumer, mapframe, fresh reopen and final assembly NOT RUN"
+    native_integration: "TB terrain and RGB24 satellite native import/save PASS; combined fresh reopen/Mapframe/visual pending; native GRM height/raw imagery and bounded stock renderer PASS on v03 historical baseline"
     tb_project_sha256: "b6eb843d7b0036bf60df64a2ef2b94ab93f972938c28852e66e6c1a6f7f58372"
     completed_tiles: 0
   source_policy: "Select from actual GM26.2 source catalog; maximum lawful confirmed native GSD; source master at native resolution, no upsampling; downsample game derivatives only"
@@ -181,15 +183,15 @@ current_package:
   modern_osm: "ACQUIRED SliceOSM 2026-11-29T16:54:51Z, 837988 bytes, native 101495 elements; conservative natural candidate 197 polygons/3810 vertices PASS, actual source completeness/priority/seams pending"
   modern_current_sha256: "1f496063744ce5f37061ea653d4f8bf4bd1a4694f88679c747c1f3c0de797c37"
   conveyor_stage2_report: "docs/automation/S04_03_STAGE2_ASSETS.md"
-  conveyor_stage2: "PARTIAL; actual native v03 editor-only catalog, 163 model refs, 11 materials/16 usages, 9 road profiles, 27 registered generators; no Generate call"
+  conveyor_stage2: "PARTIAL; native v03 catalog and stock render measured, v03 baseline only; A3-first v04 target, gameplay placement/runtime NOT RUN"
   conveyor_stage2_assets: "201/203 loose files on P: nonempty; two ice textures missing; both ZPB prop MLOD SHA match; runtime/placement gates remain"
   conveyor_stage2_current_sha256: "daa5314ed5e11d2d5d5c6e76ffc17d0fc5bc5ee2d5dd2e01b3253d1d05c3fe9f"
   conveyor_stage1_intake_report: "docs/automation/S04_03_STAGE1_INTAKE.md"
-  conveyor_stage1_intake: "Native OSM XML reader build and existing fixture count readback PASS; production inbox empty BLOCKED_ARCHIVE_MISSING; known-source recovery code present, actual cache miss NOT RUN; repeat all SKIP"
+  conveyor_stage1_intake: "HISTORICAL XML fixture and known-original recovery code; historical inbox no longer required, real cache miss NOT RUN"
   conveyor_stage1_current_sha256: "4cbe99aa195920447426f168a7b0aba1c0b3636b0ee1cd04a6528a05db561c39"
   conveyor_plan: "docs/automation/ZONE80_CONVEYOR_PLAN.md"
   conveyor_stage1_report: "docs/automation/S04_03_STAGE1_GEODATA.md"
-  conveyor_stage1: "PARTIAL_OSM_BLOCKED; native GM height, satellite and RGB24 cached-source export PASS 16 exact file matches; repeat SKIP; new source acquisition NOT RUN"
+  conveyor_stage1: "PARTIAL generic acquisition/recovery; existing four originals and GM export PASS, modern OSM acquired; old PARTIAL_OSM_BLOCKED receipt historical"
   conveyor_stage1_sha256: "761ffb870d3c7a41ab88dbf631c4c4b1d4817721bf015bc9e935e93f85e39606"
   worker_production_identity: "3d0f7a6b3927867e9775b9a201a4dfb16e862c863fa826c4849db50f7fb7f555"
   worker_handoff_manifest_sha256: "6c6fc24767110754d27f7073b11aa0a0e2edeff896ca21639bbd6cc688dcfa29"
@@ -214,7 +216,7 @@ current_package:
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
 
-# Historical evidence and legacy checkpoint fields below; current_package wins on present status/next task.
+# HISTORICAL ONLY: all top-level sections below preserve earlier evidence; NEVER dispatch tasks from them. current_package and PROJECT_DECISIONS win.
 historical_evidence:
   gm26_old_export:
     source: "Draft PR #41 / docs/map/MAP_001_PROGRESS.md"
@@ -252,7 +254,7 @@ prior_report_evidence:
   private_memory_at_failure_gb_approx: "8.3-8.7 according to historical GRM logs"
   out_of_memory_confirmed: false
   old_microprototype_executed: false
-next_gate: "P01 + T01; see current_package; no replay of historical checkpoints"
+next_gate: "See current_package.next; no replay of historical checkpoints"
 risks:
   - "Wrong or unavailable GM Online Data source/layer: log actual source and licensing"
   - "Wrong grid/NoData or pixel centers: block Terrain Builder import"

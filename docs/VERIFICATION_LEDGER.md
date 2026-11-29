@@ -221,3 +221,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 stock native renderer 29.11.2026
 [Actual result](automation/S04_03_STOCK_NATIVE_RENDER.md): existing native IdMapRender/SatMapRender on filtered natural OSM + exact GM/GRM inputs and v03. 1024² all opaque, five native colors, 24 builders once, actual native lake intermediate, GM grid unchanged and raw satellite exact. Native manual and Job Object Worker output 3 files byte-exact; independent palette/count/PNG CRC parity PASS; repeat exit0 8.337s SKIP, 14 hashes/one attempt unchanged. No full geography, ice/base-world closure, object placement, full TB export or runtime. Stage001 PARTIAL.
+
+### Documentation audit 29.11.2026
+[Whole-corpus audit](audits/PROJECT_AUDIT_20261129.md): isolated exact head 81b74d5d53b7c05dd01c606789cfbbf9238ffc9e; 207 text/config files, 9274 lines, 43 automated old-state/current match candidates, zero missing relative targets under literal-link scan. Reconciled authority/profile/CRS/channel instructions, marked high-risk handoffs historical. No new native tests/build/data acquisition/promotion.

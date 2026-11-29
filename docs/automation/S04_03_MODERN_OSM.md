@@ -1,4 +1,6 @@
 # S04_03 — modern civilian OSM policy and actual source intake
+
+**HISTORICAL EVIDENCE — не текущее задание.** Источник и native readback подтверждены; прежний entry/приоритеты superseded. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 29.11.2026 | Stage001 PARTIAL. Owner corrected mandatory 2021 vector epoch: Zone80 is a fictional contemporary abandoned Zone, not reconstruction of Pripyat in the 1980s. Use current public civilian OSM as geographic reference, keep accepted 2021 Sentinel-2 and Copernicus unchanged; separately record game adaptation and per-source dates. No exact contemporary military/sensitive infrastructure representation. Historical-only restriction superseded, historical receipts preserved. Scope is still one authorized tile, no bulk/other sector, placement, WRP/PBO or promotion.
 
 ## Actual data acquisition

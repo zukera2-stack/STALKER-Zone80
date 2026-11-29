@@ -1,4 +1,6 @@
 # S04_03 — Stage 1 completion of local intake wiring (PARTIAL)
+
+**HISTORICAL EVIDENCE — не текущее задание.** Современный OSM получен; исторический inbox superseded. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 29.11.2026. Owner asked to finish block 1. Existing WorkerV03R1 remains the only local pipeline; no new scheduler, repeated raster export or other-sector production.
 ## Actual implementation
 Current local entry: D:/Zone80/Production/S04_03/WorkerV03R1/stage1_run.py. It checks/restores known source originals, calls unchanged stage1_geodata.py (which invokes existing cache/Worker and native GM stage gates), then checks the historical XML inbox. Source/cache/queue/GM/GRM receipts remain immutable. Uses same v02 lock for each bounded phase; not a new fully atomic whole-pipeline lock. New stage1-current.json points to an immutable intake receipt by SHA. Same result does not rewrite pointer.

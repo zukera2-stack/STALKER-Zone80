@@ -1,5 +1,6 @@
 # GIS pipeline and CRS approval
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. EPSG:32635/EGM2008, S04_03 512²/20m; native GM height PASS, Copernicus GLO-30, separate node/center grid and halo. Sentinel-2 2021 10m working imagery, modern civilian OSM acquired. Do not repeat old UTM36N pilot/CRS/downloads. GM-only real heights. Исторические checkpoints ниже — справка, не задания.
 ## Acquisition
 - Record source release/snapshot date, source URL, ODbL or provider license, retrieval UTC, SHA256, geographic coverage and expected size **before downloading**.
 - For large OSM areas prefer a local PBF extract imported once to GeoPackage; do not rely on repeated large Overpass requests.
@@ -9,7 +10,7 @@
 ## Geometry
 WGS84 (EPSG:4326) is the input storage convention. Test one projected metric CRS across the entire fixed square. Candidate UTM 36N or a centered custom Transverse Mercator must be evaluated quantitatively at west/east/north/south control points. Do not finalize EPSG or local XY origin before tests. Store CRS, bounds, axis order, vertical datum and inverse mapping in terrain_extent.json when approved.
 
-## Current source-of-truth: GM-only elevations, GRID FIRST (2026-11-24)
+## Historical MAP-003 pilot: GM-only elevations, GRID FIRST (2026-11-24)
 
 **Новая политика владельца:** ChatGPT передаёт географическое **задание** (N51 E030, 4 угла WGS84, точная UTM36N 64×64×30м сетка), а **местная Global Mapper Pro 26.2** загружает источник высот и экспортирует файл. **Нельзя заново создавать heightmap через Python/GDAL/GitHub Actions или подменять новый GM результат старым облачным raster**. Конкретный tile [`map/MAP_003_GM26_TILES.md`](map/MAP_003_GM26_TILES.md); [ADR-0002](DECISIONS/ADR-0002-owner-pivot-map-and-gm-only.md).
 

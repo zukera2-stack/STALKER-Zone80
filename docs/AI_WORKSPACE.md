@@ -1,4 +1,6 @@
 # AI_WORKSPACE — единый регламент ChatGPT / Cursor
+
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. Zukera Desktop Commander authorized for current package under AGENTS. Drive is an optional approved transfer channel, not a local execution dependency. Keep raw files local unless transfer authorized; S04_03 allowed. Исторические checkpoints ниже — справка, не задания.
 Дата принятия: 28.11.2026. Уточнение 29.11.2026: для Zone80 владелец отдельно разрешил именно Zukera Desktop Commander в текущем рабочем пакете ([Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244146735)). Это узкое исключение, не изменение общих правил других проектов, не обход sandbox и не расширение технических допусков.
 
 ## Роли
@@ -21,4 +23,4 @@ GitHub — код, задания, Issue, документация, skills, ко
 5. Только подтверждённые испытания — PASS. Остальное PARTIAL/BLOCKED/NOT RUN. Не повторять принятые тесты без причины. Архивирование не равно одобрению или stage promotion.
 
 ## Zone80
-Активная Issue #42 / draft PR #52; актуальный пакет и измеренные факты — [PROJECT_STATE](PROJECT_STATE.yaml), Stage001 PARTIAL. Stable TB 1.32, действующие P/source write ограничения, no WRP/PBO, real data, merge/promotion и no input emulation сохраняются. Переход канала не разрешает перенос оригинальных A3 PBO/P3D/PAA, закрытых GIS/растр или чужих материалов. Продолжить существующий конечный runner, не создавать отдельный scheduler/daemon. Скилл zone80-tb-mouseless и локальный PowerShell обязательны для TB; не обходить STOP и ограничения доступа. GitHub — единственная точка актуального задания.
+Активная Issue #42 / draft PR #52; актуальный пакет и измеренные факты — [PROJECT_STATE](PROJECT_STATE.yaml), Stage001 PARTIAL. Stable TB 1.32, действующие P/source write ограничения, no WRP/PBO, unapproved real data/placement, other sectors, merge/promotion и no input emulation сохраняются. Переход канала не разрешает перенос оригинальных A3 PBO/P3D/PAA, закрытых GIS/растр или чужих материалов. Продолжить существующий конечный runner, не создавать отдельный scheduler/daemon. Скилл zone80-tb-mouseless и локальный PowerShell обязательны для TB; не обходить STOP и ограничения доступа. GitHub — единственная точка актуального задания.

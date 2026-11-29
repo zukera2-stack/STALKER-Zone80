@@ -1,5 +1,6 @@
 # Stage gates: evidence rather than optimism
 
+**Действующий допуск:** [D05/D09](PROJECT_DECISIONS.md), [terrain_extent](../config/terrain_extent.json), S04_03 10.24 км уже разрешён. G1–G5 от 24.11 — критерии исторического пилота 64²/30м, НЕ текущего тайла. Реальные высоты и спутник S04_03 PASS в своих пределах, combined TB Mapframe/visual/reopen и vanilla v04 runtime ещё pending. Прочие сектора, placement, WRP/PBO и promotion остаются отдельными допусками.
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
 
 ## Status vocabulary
@@ -43,7 +44,7 @@ Map-pilot acceptance: documented legally usable DEM/source + actual WGS84 area a
 **Stop conditions:** NoData, CRS/размер/единицы mismatch, неверный источник, неопределённая лицензия, риск для пользовательского TB проекта → **STOP**, сохранить лог и исправлять только узкий блокер. Не запускать ещё один SOAK/UIA; здания/3D/объектное размещение не входят в разрешённый gate. Состояние проекта и ссылки на доказательства сверять по [`PROJECT_CONTROL.md`](PROJECT_CONTROL.md), [`VERIFICATION_LEDGER.md`](VERIFICATION_LEDGER.md), [`REQUIREMENTS_MATRIX.md`](REQUIREMENTS_MATRIX.md).
 
 ## Promotion
-The director audits the evidence; the owner authorizes Stage 002. Do not begin 10.24 km pilot or full world on Stage 001 authorization. For Stage 003 and Stage 007, a successful serializer is not a PASS: **the actual Arma map must load** with RPT/screenshots and package dependency checks.
+The director audits the evidence; the owner authorizes Stage 002. Do not infer authorization for other 10.24 km sectors or full world from Stage 001 or specific S04_03 approval. For Stage 003 and Stage 007, a successful serializer is not a PASS: **the actual Arma map must load** with RPT/screenshots and package dependency checks.
 
 ## 29.11.2026 — first production tile owner decision
 Owner approved geographic basis and first 10.24km sector S04_03. [Actual height production](map/S04_03_PRODUCTION_HEIGHT.md), [approved terrain config](../config/terrain_extent.json). This supersedes historical pilot-only area limitation for this specific sector, not all-sector acquisition, stage promotion or WRP/PBO. No loosening other source/license, consumer, dependency and safety gates. Existing foundation flags remain false; measured data output is not whole-Worker PASS.

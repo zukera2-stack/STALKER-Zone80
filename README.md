@@ -12,7 +12,7 @@
 | Texture layer candidate | 80 m |
 | Processing | 8 × 8 sectors, each 10,240 m |
 | Final output | **one WRP**, not 64 independently merged WRP files |
-| Pilot sequence | 1–2 km Pripyat → 10.24 km → adjacent sectors → full world |
+| Pilot sequence | Historical small pilot → current S04_03 10.24 km → adjacent sectors → full world (separate gates) |
 | Development workstation | Windows 11 Pro / 32 GB RAM as reported, **not locally verified** |
 
 **Crucial distinction:** confirmed physical geographic features, visual proxies reconstructed using licensed Arma assets, and fictional gameplay additions are separate layers. A geographic footprint is not evidence that the matched 3D model is historically authentic.
@@ -23,9 +23,9 @@
 
 ## Start here
 
-1. Read [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), [docs/GO_NOGO.md](docs/GO_NOGO.md) and [AGENTS.md](AGENTS.md).
-2. Cursor/Luna: follow active [Issue #42 / MAP-003](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), not the historical [Stage 001 foundation task](docs/TASK_CURSOR_001.md). **Local Global Mapper Pro 26.2** obtains and exports heights; ChatGPT gives only tile/coordinates. No full world or buildings.
-3. Review the unresolved projection in [config/terrain_extent.json](config/terrain_extent.json). CRS and exact extent must be experimentally approved.
+1. Read [AGENT_START](AGENT_START.md), [PROJECT_DECISIONS](docs/PROJECT_DECISIONS.md), [AGENTS](AGENTS.md), [PROJECT_STATE](docs/PROJECT_STATE.yaml)/current_package and [GO_NOGO](docs/GO_NOGO.md).
+2. Cursor/Luna: follow active [Issue #42 / MAP-003](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), not the historical [Stage 001 foundation task](docs/TASK_CURSOR_001.md). **Local Global Mapper Pro 26.2** obtains and exports heights; authorized local execution uses Cursor/Codex or explicitly permitted Zukera Desktop Commander. S04_03 only, no full world or real placement.
+3. Use the approved production grid in [config/terrain_extent.json](config/terrain_extent.json): EPSG:32635/20m; S04_03 only. Do not repeat CRS selection or infer all-sector authorization.
 4. Run local standard-library checks: `python tools/validation/validate_config.py`; generate dry-run sector manifests with `python tools/validation/build_sector_manifests.py`.
 5. Import no copyrighted addon models or large source data into Git; read [docs/ASSET_PROVENANCE.md](docs/ASSET_PROVENANCE.md).
 
@@ -33,7 +33,7 @@
 
 Geographic sources (OSM / DEM / historical) → normalized GIS → source-confidence records → sectorized placement records → licensed asset matching → one final WRP/PBO → in-game acceptance tests.
 
-GameRealisticMap / ArmaRealMap is a candidate processing engine and requires a measured baseline; it is **not** a verified Zone80 81.92 km generator. The prior out-of-memory failure is unresolved.
+Stock GRM render has measured natural-only S04_03 PASS using v03 as historical technology baseline. Target v04 CAWorld/A3_Map_Data was already created; recover it and close remaining vanilla-only gates. Full world/game NOT RUN; old OOM claim unproven.
 
 ## Roles
 

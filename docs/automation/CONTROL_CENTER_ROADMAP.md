@@ -1,5 +1,6 @@
 # Zone80 Control Center — план автономной разработки
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md) + [AGENT_START.md](../../AGENT_START.md) + current_package. Historical engineering roadmap/evidence index; CC01–CC05R measured checkpoints, not current assignments. Six-block conveyor plan governs. EPSG:32635/S04_03 approved; no replay of 629 NoData, CC05Q/R or CC06 UI. Исторические checkpoints ниже — справка, не задания.
 **Текущий статус после CC05R:** CC01–05Q measured bounded prototypes; CC05R fixed native-to-sector review bridge PASS / overall PARTIAL. Owner defers CC06/CC06A until real-map validation; active MAP-003 GM-only coverage; CC07 local gated. [Handoff](RESUME_AFTER_CC05R.md). Historical plan below.
 
 Дата: 25.11.2026. Владелец попросил закрепить предложенный семиэтапный план. Baseline b53d0db35a384efac84b84199bda98c6db8548fe, Draft PR #47, Issue #42. Это план разработки, не отчёт о выполнении и не новое разрешение на native generation. Stage 001 / PARTIAL. Номера CC-01…07 — подэтапы инструментария, НЕ Stage 001…007 всего проекта.
@@ -59,7 +60,7 @@ No broad new data acquisition, no generated real heightmaps through Python/GDAL/
 
 ## Start and stop
 
-Historical starting task was CC-01, then CC-02. Current next block is CC-05Q (see RESUME_CC05Q.md), not a new Worker from scratch. User request at this checkpoint is documentation only: no new code or tests executed here. Update PROJECT_STATE and ledger only when actual evidence arrives. The seven-step roadmap records direction; later real native actions require their existing gates. Continue existing Issue #42; no new microissues.
+Historical starting task was CC-01, then CC-02. Historical next block was CC-05Q (see RESUME_CC05Q.md), not a new Worker from scratch. User request at this checkpoint is documentation only: no new code or tests executed here. Update PROJECT_STATE and ledger only when actual evidence arrives. The seven-step roadmap records direction; later real native actions require their existing gates. Continue existing Issue #42; no new microissues.
 
 ## CC-01 result / 2026-11-25
 [CC01_RESULT](CC01_RESULT.md): bounded Linux synthetic core implemented and tested (9 unittest methods incl 14 invalid-manifest subcases, two CLI jobs PASS and verified resume skips). CC-01 cloud core PASS in scope; full WORKER_CONTRACT remains PARTIAL. Windows and real process-tree limits not implemented, no active cancellation or crash reconciliation proof. Next CC-02. No native execution or scheduler. Earlier table is the original plan, not the current execution state.

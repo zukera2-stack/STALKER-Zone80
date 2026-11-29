@@ -1,6 +1,7 @@
 # Agent handoff — один Issue → один результат → один аудит
 
-**Владелец** разрешает действия, source/asset licensing, исторический канон и переход стадий. **ChatGPT** выдаёт в GitHub только конкретные координаты/тайл/приёмку и проверяет доказательства. **Cursor/Луна** действительно выполняет локальные операции на Windows и сдаёт воспроизводимое evidence. У ChatGPT нет автоматического доступа к этому ПК.
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. Current task upper Issue #42 and S04_03/v04. Old 1.92km example historical. ChatGPT can perform authorized local work via Zukera Desktop Commander; Cursor/Codex also allowed, access and scope separately verified. Исторические checkpoints ниже — справка, не задания.
+**Владелец** разрешает действия, source/asset licensing, исторический канон и переход стадий. **ChatGPT** выдаёт в GitHub только конкретные координаты/тайл/приёмку и проверяет доказательства. **Cursor/Луна** действительно выполняет локальные операции на Windows и сдаёт воспроизводимое evidence. ChatGPT can use the explicitly authorized Zukera Desktop Commander for this Zone80 package; no automatic access assumed.
 
 **Старт:** `AGENT_START.md` → `AGENTS.md` → [`PROJECT_CONTROL.md`](PROJECT_CONTROL.md) → [`PROJECT_STATE.yaml`](PROJECT_STATE.yaml) → **[Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42)** → [`map/MAP_003_GM26_TILES.md`](map/MAP_003_GM26_TILES.md). Issue #35 — эпик. `TASK_CURSOR_001.md` — исторический foundation, **не текущее поручение**.
 
@@ -25,7 +26,7 @@
 
 ChatGPT сопоставляет с отчётом и SHA, обновляет `PROJECT_STATE.yaml`, `VERIFICATION_LEDGER.md` и `REQUIREMENTS_MATRIX.md` **только если есть новый реальный факт**. Приёмка одной операции **не** означает приёмку следующей (например, ASC ≠ TB ≠ WRP ≠ in-game).
 
-## Пример применительно к текущему MAP-003
+## Исторический пример MAP-003 24.11 (не текущее задание)
 
 Вход `N51E030`, `EPSG:32636`, 64×64×30м, XLL 294373.084, YLL 5698122.108. Выход — **реально локально экспортированный Global Mapper** ASC с 0 NoData и пятью подтверждёнными ячейками, source/layer/GMS/GM log/SHA. Второй, **необязательный** gate — один terrain-only TB импорт в отдельном пустом проекте, если доказана безопасность. Никаких зданий/3D, Python/CI heightmap генерации, пользовательского рабочего TB проекта, WRP/PBO, массовых тестов или merge.
 

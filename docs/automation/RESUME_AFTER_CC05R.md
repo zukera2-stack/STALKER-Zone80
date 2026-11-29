@@ -1,4 +1,6 @@
 # START HERE — after CC05R (25.11.2026)
+
+**HISTORICAL EVIDENCE — не текущее задание.** Старое поручение или checkpoint superseded; не возобновлять по старому Next. Действующие решения: [PROJECT_DECISIONS.md](../PROJECT_DECISIONS.md); задача: [AGENT_START.md](../../AGENT_START.md) и current_package в [PROJECT_STATE.yaml](../PROJECT_STATE.yaml). Не повторять старые команды; измерения сохраняются.
 Branch feat/cc05r-sector-review, parent Draft PR #48; measured code 7954bd57b9d7ca72404b1841204989f906686459. Check actual HEAD and active Issue #42. [CC05R evidence](CC05R_RESULT.md) supersedes the proposed CC05R step in RESUME_AFTER_CC05Q.md. Stage 001 PARTIAL; no real generation or merge.
 
 CC05Q native Worker and CC03 sector manager now have a fixed review-only bridge. Two actual native launches per suite, 12 checks twice. 64 logical review nodes, 112 shared edges. Only S00_00 and S01_00 covered by translated 480m fixture. 62 NOT_COVERED. 1015 records = 917+77+21 held; changed native road state 1062. Review-only interior metadata change rewrites 1 node, cross-boundary 2, global review rule 64; changing native input regenerates entire fixture then rewrites 2. No independent native sector generation, physical seams or real input mapping. Previous current pointer survives refused publication, not live readiness. See report for gaps.

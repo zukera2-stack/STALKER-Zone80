@@ -1,14 +1,15 @@
 # Master plan — Stage-gated STALKER Zone80
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. Design baseline, not a task. Target A3-first v04, no third-party mods; geography approved 29.11, only S04_03 authorized. Исторические checkpoints ниже — справка, не задания.
 Source baseline: the owner's deep-research-report.md, 2026-11-22, SHA-256 e28339b70032173e8b50c14592ecc0209c6bba696fa44e47a80f600fc6d3abdf. This document is a **project design**, not a verified implementation result.
 
 ## Mission
-Build a geographically defensible Chernobyl exclusion-zone map for Arma 3 with realistic footprints, roads and terrain, selected proxy objects from licensed/user-provided addon dependencies and a separate STALKER creative layer. Track source dates, uncertainty, manual overrides and licenses.
+Build a geographically defensible Chernobyl exclusion-zone map for Arma 3 with realistic footprints, roads and terrain, selected proxies from approved stock A3/Enoch and own Zone80/ZPB assets and a separate STALKER creative layer. Track source dates, uncertainty, manual overrides and licenses.
 
 ## Architectural commitments
 - Target 81,920 m, 4096² cells at 20 m; texture layer candidate 80 m. Validate engine practicality by staged tests.
 - Split preprocessing into 64 logical sectors of 10,240 m with buffer; final deliverable is **one WRP**. Streaming assembly is a research hypothesis, not achieved.
-- Preserve WGS84 source coordinates; defer production CRS until full-world error/residual tests. Avoid silently mixing UTM zones 35N and 36N.
+- Preserve WGS84 source coordinates; use approved EPSG:32635 production CRS; preserve world residual/seam acceptance separately. Avoid silently mixing UTM zones 35N and 36N.
 - Treat footprints as measured locations, matched P3D as visual proxies and procedural assets as fiction unless documented otherwise.
 - Work within a suggested 18–20 GiB process budget, warn at 20 GiB, abort/checkpoint at 24 GiB; these are test policies, not Windows limits.
 - Every object has immutable source_id, source_date, source/license, confidence, historical state and reviewer status.

@@ -1,5 +1,6 @@
 # Repository workflow
 
+**Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. Current feature branch feat/grm-auto01-native-windows / Draft PR #52; verify actual HEAD. Dirty or behind checkout: no automatic pull/reset/overwrite. Исторические checkpoints ниже — справка, не задания.
 main is the stable reviewed foundation. Work in feat/*, fix/* or audit/* branches, make pull requests and keep verifiable commits. No force push, no unreviewed upstream GRM vendoring and no automatic merge for high-impact generation changes. Never commit addon binaries, large GIS data, credentials, cache or game builds.
 
 Review checks: Python standard-library validation, source/asset allowlist, traceable configuration, no claims of in-game performance without evidence. Keep overrides small and reviewed; raw input remains local and immutable.
