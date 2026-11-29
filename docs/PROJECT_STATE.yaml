@@ -105,6 +105,7 @@ current_package:
     status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
     catalog_inventory: "PASS bounded actual GM26.2 catalog; World Imagery present, exact native GSD/coverage/rights not accepted; no new imagery acquired"
     native_seam_probe: "PASS synthetic: native RawSatelliteImageData/BuildContext, 1024/1024 whole vs four sectors, 64 seam transitions, 5 denied builder requests; actual GeoTIFF/renderer not tested"
+    native_real_tiff_probe: "PASS bounded existing diagnostic TIFF decode to GRM, 4096/4096 nodes at 20m, 4 tiles, 16384/16384 independent bytes; production source/render not accepted"
     pilot_export:
       dimensions: [480, 480]
       pixel_m: 4
@@ -132,7 +133,7 @@ current_package:
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
   next: "Catalog inspected; select lawful archival/native-GSD imagery source and confirm actual coverage, rights and dates; prepare GM/GRM alignment on approved input; no repeated inventory or pilot. Review exact elevation source/datum. Production approval before bulk. T01 independent remaining native QC when safe."
-  window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; application capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
+  window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
 

@@ -81,3 +81,6 @@ Evidence local directory basename P01_Catalog_43a24a884eaf44a7b6b785164c9e797a. 
 
 ### P01 SAT NATIVE — bounded synthetic native injection PASS
 [Reproducible test and report](../../tools/gm26/imagery/native-seam-probe/README.md). Actual native RawSatelliteImageData/BuildContext, 1024/1024 whole vs 4 logical tiles, 64 transitions, no default builder invoked. Synthetic integer offsets and analytic halo only, not real TIFF ingestion, georeferencing, storage scaling or SatMapRender. Preserve original imagery; real derived grid requires explicit halo, no silent metadata shift/clamping. Source acceptance and high detail pending.
+
+### P01 SAT TIFF + T01 WGC — 29.11.2026
+[Code and bounded result](../../tools/gm26/imagery/native-tiff-probe/README.md): existing diagnostic TIFF readback into actual native GRM, 64² nodes/20m, four 32² tiles, independent 16384 bytes equal, 2176 colors, source hash unchanged. No production source/GSD/render acceptance. Shared WGC v1 actual own TB GRMAUTO04 1010×761 capture PASS, 4563 objects visible; no UI change. Native shapes/Height/recovery remain open. No new imagery acquired.
