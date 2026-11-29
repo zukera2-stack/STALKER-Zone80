@@ -1,5 +1,7 @@
 # MAP-003 / GRM — актуальная контрольная точка 2026-11-25
 
+**Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](../PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
+
 **Current owner priority:** MAP-003 real GM-only coverage, CC06 deferred. [CC05R handoff](../automation/RESUME_AFTER_CC05R.md) preserves measured synthetic work. Local 629 NoData blocker unchanged; current actionable local work order in Issue #42.
 
 Scope: consolidated documentation, not a new execution report. Evidence cutoff ff84106de719dbb17fd1caa749cf5aa5269b9698, Draft PR #47, active Issue #42. Stage 001 PARTIAL. Earlier documents remain historical; this index resolves their outdated NOT RUN statements only within the measured scope. No stage promotion, no new native execution.

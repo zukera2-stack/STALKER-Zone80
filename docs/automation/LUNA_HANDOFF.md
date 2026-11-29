@@ -1,5 +1,7 @@
 # LUNA — unified MAP-003 automation assignment
 
+**Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](../PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
+
 **Primary channel update — 27.11.2026:** Luna executes local work directly from ChatGPT via connected Desktop Commander Remote. Mandatory [plugin skill](../../.cursor/skills/zone80-desktop-commander/SKILL.md) and autonomy v2.1. Cursor/Codex are optional supporting channels, not a prerequisite. Use the actual authorized online device and available tools, track pending call IDs/processes, independently verify native results. No circumventing tool denials or expanding permissions.
 
 ## ACTIVE — MAP-005 / autonomy v2.1 — 27.11.2026

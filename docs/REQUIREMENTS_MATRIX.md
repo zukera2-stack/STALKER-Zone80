@@ -1,6 +1,16 @@
 # REQUIREMENTS MATRIX — проверяемые требования STALKER-Zone80
 
+**Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
+
 Актуализация 2026-11-24. **Требование не равно результату.** Значения `PASS` означают, что именно указанный критерий доказан конкретным свидетельством. Статусы `PARTIAL`, `BLOCKED`, `NOT RUN`, `DEFERRED` не дают права объявить весь Stage `GO`.
+
+## Актуальные уточнения к существующим ID (29.11.2026)
+- REQ-102/103/106: G1 64²×30 м SRTM diagnostic PASS, 4096 valid/0 NoData; source/datum/rights pending ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102)). 629 NoData — старый Copernicus snapshot; не повторять только ради числа.
+- REQ-107/113: synthetic TB native open/save/reopen/export и Buldozer center имеют ограниченный PASS; реальный пилот и playable world NOT RUN. 4563 exact fresh object records ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549)); native shape/template/recovery open.
+- REQ-112: owner center recovered, candidate UTM35N independently calculated; production CRS/extent approval, native parity, epoch pending.
+- REQ-004/005: current AGENTS.md defines narrow P and channel exceptions, one Issue #42 with large packages.
+- Imagery G2: maximum lawful source-native detail; GM export, provenance, pixel registration, cloud/coverage, storage/distribution rights, no upsample claim. Real G2 NOT RUN, no bulk authorization.
+- GRM-05: Windows bounded native GRM recovery PASS; TB full runner/reboot not tested. No promotion.
 
 ## Обязательные инварианты владельца
 

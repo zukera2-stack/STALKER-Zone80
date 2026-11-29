@@ -1,10 +1,10 @@
 # Current snapshot, updated only from the cited evidence.
 # A Draft PR is NOT merged into main and a Windows report is not cloud execution.
 project: STALKER-Zone80
-updated_utc: "2026-11-25"
+updated_utc: "2026-11-29"
 stage: "001-foundation"
 status: "PARTIAL"
-main_goal: "One geographically grounded Arma 3 world; heightmap + roads now, buildings later"
+main_goal: "One geographically grounded Arma 3 world; map production P01–P07, existing pipeline"
 authority:
   index: "docs/PROJECT_CONTROL.md"
   requirements: "docs/REQUIREMENTS_MATRIX.md"
@@ -12,8 +12,8 @@ authority:
   decision_log: "docs/DECISIONS/ADR-0002-owner-pivot-map-and-gm-only.md"
   active_issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   parent_epic: "https://github.com/zukera2-stack/STALKER-Zone80/issues/35"
-  current_assignment: "MAP-003: one end-to-end pilot GM elevation + aligned road preview + separate building analysis + optional safe terrain-only TB import; one report"
-  latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/47"
+  current_assignment: "P01 geographic foundation + T01 bounded native acceptance; Issue #42, see current_package"
+  latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
   main_contains_map_work: false
 target:
   world_size_m: 81920
@@ -42,8 +42,8 @@ pilot:
   alternate_source_tile_id: "SRTM N51E030 (only if explicitly selected)"
   source_online_layer_available_in_gm: "NOT TESTED"
   global_mapper_online_height_export: "NOT RUN"
-  global_mapper_new_fixed_grid_64_export: "DIAGNOSTIC PASS geometry; 629 NoData; final export BLOCKED"
-  terrain_builder_height_only_import: "NOT RUN; BLOCKED by 629 NoData"
+  global_mapper_new_fixed_grid_64_export: "G1 SRTM diagnostic PASS 4096 valid/0 NoData; source/datum/rights pending; old 629 NoData historical Copernicus"
+  terrain_builder_height_only_import: "Real pilot NOT RUN; source/datum/rights acceptance pending"
   grid_first_rule: true
   no_data_required_for_tb: 0
 verified:
@@ -78,6 +78,50 @@ owner_decision_2026_11_24:
   stage_promotion_authorized: false
   full_world_generation_authorized: false
   auto_merge_authorized: false
+# Authoritative active package; historical sections below retain their original scope/date.
+current_package:
+  date: "2026-11-29"
+  id: "P01 + T01"
+  branch: "feat/grm-auto01-native-windows"
+  draft_pr: 52
+  issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
+  roadmap: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
+  stage_status: "001 / PARTIAL"
+  center_wgs84_lat_lon: [51.4937905766872, 29.92063548501108]
+  center_evidence: "Owner Zona.grma3m, SHA256 e4f23c2a349d16332bbc296b35395f497e6ccfd0101b2f3ca819cf8f8b38925a; original 8192*10.875 m, owner accepted preserving center at new target size"
+  candidate_crs: "EPSG:32635; GRM TerrainAreaUTM source review, PROJ independent calculation; native parity and production approval pending"
+  candidate_bounds_utm_w_s_e_n_m: [661777.1794286591, 5667823.728474166, 743697.1794286591, 5749743.728474166]
+  candidate_geographic_tiles: ["N51E029", "N51E030"]
+  full_world_download_authorized: false
+  source_policy: "Global Mapper Pro 26.2 for real GIS inputs; maximum lawful native imagery detail; no artificial upsampling as quality"
+  g1_height_diagnostic:
+    status: "PASS geometry/QC only; SRTM source/datum/rights pending"
+    valid: 4096
+    nodata: 0
+    asc_tiff_delta_m: 0.000049988
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102"
+  g2_imagery:
+    status: "Offline synthetic PASS; real export NOT RUN / access and rights gate"
+    contract: "docs/map/MAP_003_G2_IMAGERY.md"
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198882228"
+  worker: "Windows GRM/handoff recovery bounded PASS; native TB full runner/reboot NOT RUN"
+  grm: "Native synthetic generation PASS; real placement/dependency gates pending"
+  tb:
+    status: "Synthetic native open and object export PASS, full acceptance PARTIAL"
+    fresh_unique_objects: 4563
+    lost: 0
+    extra: 0
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549"
+    remaining: "Native shape export, template Height effect, exact probe, fresh recovery"
+  buldozer:
+    status: "Changed-copy center visualization PASS only"
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
+  arma: "NOT RUN"
+  next: "Verify GRM coordinate parity and source acceptance; bounded maximum-detail GM imagery preflight/existing approved pilot; prepare full-world export specification without bulk acquisition; T01 independent native QC using existing verify_shapes helper and file-first route"
+  channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
+  owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
+
+# Historical evidence and legacy checkpoint fields below; current_package wins on present status/next task.
 historical_evidence:
   gm26_old_export:
     source: "Draft PR #41 / docs/map/MAP_001_PROGRESS.md"
@@ -115,7 +159,7 @@ prior_report_evidence:
   private_memory_at_failure_gb_approx: "8.3-8.7 according to historical GRM logs"
   out_of_memory_confirmed: false
   old_microprototype_executed: false
-next_gate: "MAP-003 one end-to-end result: GM26 64x64/30m height source -> aligned OSM roads preview -> independent building model-needs inventory -> safe single terrain-only TB sandbox import; one consolidated evidence report"
+next_gate: "P01 + T01; see current_package; no replay of historical checkpoints"
 risks:
   - "Wrong or unavailable GM Online Data source/layer: log actual source and licensing"
   - "Wrong grid/NoData or pixel centers: block Terrain Builder import"

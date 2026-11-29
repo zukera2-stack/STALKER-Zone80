@@ -129,3 +129,16 @@ No new native execution or new PASS. Re-read current PR #47 HEAD `ff84106de719db
 
 ## CC05R — native-to-sector review integration, 25.11.2026
 [CC05R_RESULT](automation/CC05R_RESULT.md), code 7954bd57b9d7ca72404b1841204989f906686459. 2 suites x 12 checks, 2 actual native launches per suite. Deterministic 64 review nodes/112 edges, fixture covers two nodes, 62 NOT_COVERED. Verified selective review cache, actual changed native input, failed dependency, expiry, stop/resume, corruption, lock, collinear seam gate. No independent sector generation, Windows, real geometry or stage promotion.
+
+## Дополнение 29.11.2026 — сверка актуальных checkpoint
+| Проверка | Измеренный факт | Граница доказательства |
+|---|---|---|
+| G1 | 4096 finite/0 NoData, 64², 30 м, EPSG32636, Float32 TIFF, max ASC/TIFF delta 0.000049988 м | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102), reported Windows; diagnostic SRTM, rights/datum pending, старый Copernicus 629 NoData не текущий input |
+| G2 | Offline synthetic native PASS per AGENT_START; EOX 2016 metadata identity separately confirmed | [G2](map/MAP_003_G2_IMAGERY.md); real satellite export NOT RUN, no release rights claim |
+| Worker | Windows bounded GRM actual child recovery PASS, repeat SKIP | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7238082100); not full native TB/reboot |
+| TB recovery | Historical saved import reconciliation NO_REIMPORT, 4563 objects | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7238766930); fresh native recovery remains open |
+| Buldozer | Changed-copy x64 native Connect, center (960,109,960), trees visible | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655); template effect/exact probe NOT RUN |
+| TB | Fresh 4563 exact parsed unique poses, 0 lost/extra, tv4p unchanged | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549); native shape geometry/template acceptance and fresh recovery open |
+| Geography | Local original Zona.grma3m owner center recovered, GRM source UTM reviewed; PROJ computed candidate EPSG32635 rectangle, not elevation generation | current_package; native CoordinateSharp parity NOT RUN, full-world approval pending |
+
+Document revision only; no new native run, no stage promotion.

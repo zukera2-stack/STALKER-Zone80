@@ -1,5 +1,7 @@
 # Stage gates: evidence rather than optimism
 
+**Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
+
 ## Status vocabulary
 - **PASS (criterion):** measured **specific criterion** satisfied by reproducible evidence; **НЕ означает GO для Stage**.
 - **GO (stage):** только явное разрешение владельца после отдельной приёмки всей стадии.
