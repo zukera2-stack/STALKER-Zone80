@@ -12,3 +12,6 @@ Run source_cache_run.py beside unchanged production_resume.py in existing Worker
 
 ## Current Stage 1 entry
 Run stage1_geodata.py beside source_cache_run.py and production_resume.py. [Actual Stage 1 result](../../../../../docs/automation/S04_03_STAGE1_GEODATA.md). Three real native GM jobs from cached sources accepted, repeat SKIP. Overall PARTIAL_OSM_BLOCKED; no arbitrary commands, new missing-source acquisition or other sectors. Do not retry denied OSM queries.
+
+## Current Stage 1 unified entry
+Use stage1_run.py in existing WorkerV03R1; [actual report](../../../../../docs/automation/S04_03_STAGE1_INTAKE.md). Known-source restoration logic and OSM XML intake wired; native reader existing fixture PASS, empty real inbox BLOCKED_ARCHIVE_MISSING. New acquisition on cache miss not yet executed. Do not recreate raster jobs or substitute current/fixture vectors.

@@ -203,3 +203,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 conveyor stage 1, 29.11.2026
 [Actual result](automation/S04_03_STAGE1_GEODATA.md): three actual native GM batch jobs, 16 output/sidecar byte matches, owner GM unchanged, first exit0 22.8s, repeat exit0 6.06s all SKIP and ten hashes/three attempts unchanged. Existing Worker and source cache reused. PARTIAL_OSM_BLOCKED; no missing-source acquisition, actual vector intake, other sector or placement/build. Stage001 PARTIAL.
+
+### Stage 1 intake wiring 29.11.2026
+[Actual result](automation/S04_03_STAGE1_INTAKE.md): known-source recovery and strict OSM XML intake wired into existing stage1_run.py; four real source HIT, prior GM/GRM SKIP, native reader compile and existing fixture 18/5/0 count readback PASS, actual archive inbox empty BLOCKED_ARCHIVE_MISSING. Repeat exit0, current receipt unchanged. Real archive validation, missing-file restoration and new-source discovery NOT RUN. No other sectors or placement/build.
