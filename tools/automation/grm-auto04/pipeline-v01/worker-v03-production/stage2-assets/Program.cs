@@ -30,16 +30,17 @@ static IEnumerable<string> Paths(JsonElement e) {
 }
 try {
  // Historical v03 invocation stays byte-compatible. Explicit v04 review only.
+ bool reviewClosure=(args.Length==7||args.Length==8)&&args[0]=="--review-patch-closure";
  bool reviewExtra=args.Length==7&&args[0]=="--review-model-extra-deps";
  bool reviewModels=args.Length==6&&args[0]=="--review-model-deps";
  bool reviewPbo=args.Length==6&&args[0]=="--review-pbo-deps";
  bool reviewWorld=args.Length==4&&args[0]=="--review-world-config";
  bool bindIce=args.Length==7&&args[0]=="--bind-v04-ice";
  bool reviewV04=(args.Length==3&&args[0]=="--review-v04")||bindIce;
- Check(args.Length==2||reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
- int offset=reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra?1:0;
+ Check(args.Length==2||reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
+ int offset=reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure?1:0;
  var config=File.ReadAllBytes(args[offset]); var cache=File.ReadAllBytes(args[offset+1]);
- var expectedConfig=reviewWorld||reviewPbo||reviewModels||reviewExtra?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
+ var expectedConfig=reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
  Check(Hash(config)==expectedConfig,"config hash");
  Check(Hash(cache)=="1177ec6d4618f198bd40f79880d3434ecbd7e0b8414881e23159c3e2a4cd9e94","cache hash");
  using var json=JsonDocument.Parse(cache); using var cfg=JsonDocument.Parse(config);
@@ -73,6 +74,10 @@ try {
   Check(cfg.RootElement.GetProperty("BaseWorldName").GetString()=="CAWorld"&&cfg.RootElement.GetProperty("BaseDependency").GetString()=="A3_Map_Data","v04 base");
   var definitions=cfg.RootElement.GetProperty("Materials").GetProperty("Definitions");
   Check(definitions.EnumerateArray().All(d=>!d.TryGetProperty("Data",out var data)||data.ValueKind==JsonValueKind.Null),"stock material Data must be absent/null");
+ }
+ if(reviewClosure) {
+  ReviewPatchClosure(args,config);
+  return 0;
  }
  if(reviewExtra) {
   ReviewExtraDependencies(args,config);
@@ -484,6 +489,110 @@ static void ReviewExtraDependencies(string[] args,byte[] config) {
  Directory.CreateDirectory(output);
  using(var f=new FileStream(Path.Combine(output,"model-extra-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
  Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.new_p3d_paa_rvmat,report.bisurf_expected,report.bisurf_unique,report.bisurf_missing,report.bisurf_ambiguous,nearest_count=leafConfigs.Count,missing_nearest=missingNearest.Count,configs=configClasses.Count,single_class_leaves=candidatePatchCounts.Values.Sum(),multi=multi.Count,no_patch=noPatch.Count,report.new_patch_candidates,report.metadata_errors,report.generation}));
+}
+
+static void ReviewPatchClosure(string[] args,byte[] config) {
+ var b=File.ReadAllBytes(args[3]);var c=File.ReadAllBytes(args[4]);
+ Check(Hash(b)=="bc144e6945673f3d9757e8ab4416309119ae4db321371968b9c16dfbbd6fa873"&&Hash(c)=="ef20bafea91d403f95d98000ee2389ccc709d62fd87e2223945d03059a84df4b","exact prior manifests");
+ using var direct=JsonDocument.Parse(b);using var model=JsonDocument.Parse(c);
+ Check(direct.RootElement.GetProperty("profile_sha256").GetString()==Hash(config)&&model.RootElement.GetProperty("profile_sha256").GetString()==Hash(config),"same profile");
+ var game=Path.GetFullPath(args[5]);var output=Path.GetFullPath(args[6]);
+ Check(File.Exists(Path.Combine(game,"arma3_x64.exe")),"installed game");
+ Check(Path.GetFileName(output)=="patch-closure-export"&&String.Equals(Path.GetDirectoryName(output),Directory.GetCurrentDirectory(),StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(output)&&!File.Exists(output),"fresh own closure output");
+ var graph=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var provenance=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ void Add(string name,string[] deps,string source) {
+  deps=deps.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n=>n,StringComparer.OrdinalIgnoreCase).ToArray();
+  if(graph.TryGetValue(name,out var old))Check(old.SequenceEqual(deps,StringComparer.OrdinalIgnoreCase),"conflicting declarations "+name);
+  else {graph.Add(name,deps);provenance.Add(name,source);}
+ }
+ foreach(var k in new[]{"direct_required_addons_candidate","formerly_unresolved_declared_classes"})
+  foreach(var row in direct.RootElement.GetProperty(k).EnumerateArray())Add(row.GetProperty("name").GetString()!,row.GetProperty("requiredAddons").EnumerateArray().Select(v=>v.GetString()!).ToArray(),"prior direct manifest");
+ foreach(var row in model.RootElement.GetProperty("new_config_required_addons").EnumerateObject())Add(row.Name,row.Value.EnumerateArray().Select(v=>v.GetString()!).ToArray(),"prior model manifest");
+ var seeds=model.RootElement.GetProperty("candidate_patch_leaf_counts").EnumerateObject().Select(x=>x.Name).OrderBy(x=>x,StringComparer.OrdinalIgnoreCase).ToArray();
+ Check(seeds.Length==42&&graph.Count==70,"prior graph shape");
+ // Native PBO headers only for index; read only exact candidate CfgPatches entries.
+ var roots=PboFileSystem.GetArma3Paths(game).Concat(new[]{Path.Combine(game,"Tacops")}).Where(Directory.Exists).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+ var files=roots.SelectMany(r=>Directory.EnumerateFiles(r,"*.pbo",SearchOption.AllDirectories)).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x=>x,StringComparer.OrdinalIgnoreCase).ToArray();
+ Check(files.Length<=1800,"archive bound");
+ var index=new Dictionary<string,List<(string archive,string entry)>>(StringComparer.OrdinalIgnoreCase);
+ var headerErrors=new SortedDictionary<string,string>();var readErrors=new SortedDictionary<string,string>();var read=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ var providers=new SortedDictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+ string? previousReceipt=null;
+ if(args.Length==8) {
+  var raw=File.ReadAllBytes(args[7]);
+  Check(new[]{"19424ecdc684d28429d1b9c887db7a0a9bde11aec4df7f5e5c3162afb6b33f50","03cbc79d830399ef590c7f58739b48aee0a773dc17f32f5b6ea09deaa8643d96"}.Contains(Hash(raw),StringComparer.Ordinal),"exact prior closure receipt");
+  previousReceipt=Hash(raw);
+  using var previous=JsonDocument.Parse(raw);var prior=previous.RootElement;
+  Check(prior.GetProperty("profile_sha256").GetString()==Hash(config)&&prior.GetProperty("limit_hit").GetBoolean()&&!prior.GetProperty("approved_for_generation").GetBoolean(),"partial prior review only");
+  foreach(var row in prior.GetProperty("graph").EnumerateObject())Add(row.Name,row.Value.EnumerateArray().Select(v=>v.GetString()!).ToArray(),prior.GetProperty("provenance").GetProperty(row.Name).GetString()!);
+  foreach(var row in prior.GetProperty("new_providers").EnumerateObject()) {
+   var list=row.Value.EnumerateArray().Select(v=>v.GetString()!).ToList();providers.Add(row.Name,list);
+   foreach(var loc in list)read.Add(loc);
+  }
+  foreach(var row in prior.GetProperty("config_errors").EnumerateObject()) {readErrors.Add(row.Name,row.Value.GetString()!);read.Add(row.Name);}
+ }
+ int priorReadCount=read.Count;
+ string Rel(string p)=>Path.GetRelativePath(game,p).Replace('\\','/');
+ void Index(string key,string rel,string entry) {
+  if(!index.TryGetValue(key,out var l))index[key]=l=new();
+  if(!l.Contains((rel,entry)))l.Add((rel,entry));
+ }
+ foreach(var f in files) {
+  var rel=Rel(f);
+  try {
+   using var pbo=new PBO(f);
+   var prefix=pbo.Prefix.TrimEnd('\\').Replace('\\','_');
+   foreach(var e in pbo.Files.Where(e=>Path.GetFileName(e.FileName).Equals("config.bin",StringComparison.OrdinalIgnoreCase))) {
+    var dir=Path.GetDirectoryName(e.FileName)??"";
+    var key=prefix+(dir.Length==0?"":"_"+dir.Replace('\\','_'));
+    Index(key,rel,e.FileName);
+    if(dir.Length==0)Index("a3_"+Path.GetFileNameWithoutExtension(f),rel,e.FileName);
+   }
+  }catch(Exception ex){headerErrors[rel]=ex.GetType().Name;}
+ }
+ var seen=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var missing=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+ var todo=new Queue<string>(seeds);var watch=System.Diagnostics.Stopwatch.StartNew();bool limit=false;
+ while(todo.Count>0) {
+  if(seen.Count>=(previousReceipt==null?300:1500)||read.Count-priorReadCount>=(previousReceipt==null?250:500)||watch.Elapsed.TotalSeconds>75){limit=true;break;}
+  var n=todo.Dequeue();if(!seen.Add(n))continue;
+  if(!graph.ContainsKey(n)&&index.TryGetValue(n,out var candidates)) {
+   foreach(var item in candidates) {
+    var loc=item.archive+"#"+item.entry;if(!read.Add(loc))continue;
+    try {
+     using var pbo=new PBO(Path.Combine(game,item.archive));
+     var entry=pbo.Files.Single(e=>e.FileName.Equals(item.entry,StringComparison.OrdinalIgnoreCase));
+     var patches=entry.ReadAsConfig()?.Root.GetClass("CfgPatches");
+     foreach(var cl in patches?.Entries.OfType<ParamClass>()??Enumerable.Empty<ParamClass>()) {
+      if(!providers.TryGetValue(cl.Name,out var l))providers[cl.Name]=l=new();
+      l.Add(loc);
+      Add(cl.Name,cl.GetArray<string>("requiredAddons")??Array.Empty<string>(),loc);
+     }
+    }catch(Exception ex){readErrors[loc]=ex.GetType().Name+":"+ex.Message;}
+   }
+  }
+  if(!graph.TryGetValue(n,out var deps))missing.Add(n);
+  else foreach(var dep in deps)todo.Enqueue(dep);
+ }
+ // Recompute actual reachability independently from all accumulated declarations.
+ var reachable=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var frontier=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+ var queue=new Queue<string>(seeds);
+ while(queue.Count>0) {
+  var n=queue.Dequeue();if(!reachable.Add(n))continue;
+  if(graph.TryGetValue(n,out var deps))foreach(var dep in deps)queue.Enqueue(dep);else frontier.Add(n);
+ }
+ var cycles=new List<string>();var active=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var done=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ void Visit(string n) {
+  if(done.Contains(n))return;
+  if(!active.Add(n)){cycles.Add(n);return;}
+  if(graph.TryGetValue(n,out var deps))foreach(var dep in deps)Visit(dep);
+  active.Remove(n);done.Add(n);
+ }
+ foreach(var n in seeds)Visit(n);
+ var report=new{status="RECURSIVE_CFGPATCHES_REVIEW_ONLY",approved_for_generation=false,profile_sha256=Hash(config),prior_direct_sha256=Hash(b),prior_model_sha256=Hash(c),seeds,archive_headers=files.Length,header_errors=headerErrors,previous_receipt_sha256=previousReceipt,reused_config_locators=priorReadCount,new_configs_read=read.Count-priorReadCount,total_config_locators=read.Count,config_errors=readErrors,reachable=reachable.OrderBy(x=>x,StringComparer.OrdinalIgnoreCase),unresolved=frontier,cycles,limit_hit=limit,graph=graph.Where(k=>reachable.Contains(k.Key)).ToDictionary(k=>k.Key,k=>k.Value),provenance=provenance.Where(k=>reachable.Contains(k.Key)).ToDictionary(k=>k.Key,k=>k.Value),new_providers=providers,stock_character_inheritance="NOT_RUN",runtime="NOT_RUN",generation="FORBIDDEN"};
+ Directory.CreateDirectory(output);
+ using(var f=new FileStream(Path.Combine(output,"patch-closure-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.archive_headers,header_errors=headerErrors.Count,report.new_configs_read,report.config_errors,reachable=reachable.Count,known=reachable.Count-frontier.Count,report.unresolved,report.cycles,report.limit_hit}));
 }
 sealed class WorldReviewMap:IArma3MapConfig {
  public float SizeInMeters=>81920;public int TileSize=>512;public double Resolution=>10;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80";public float FakeSatBlend=>0;public string WorldName=>"zone80";public bool UseColorCorrection=>false;

@@ -248,3 +248,7 @@ D11 supersedes prior transfer channel. Library root redirect replaced, previous 
 ## 30.11.2026 — native model/material reference closure
 
 [Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): 163/163 seed models, 164 total, 1468 LOD, 300 RVMAT, 585 PAA, 25 BISURF entries, 1074 stock references and 42 candidate classes. [Model metadata manifest](../configs/grm/zone80-v04-owned-ice.model-dependencies.review.json) is bounded review only; recursive config closure, stock inheritance, entitlement/runtime still open.
+
+## 30.11.2026 — recursive CfgPatches closure
+
+[Measured review](map/GRM_CONFIG_PREFLIGHT_V04.md): 998 native/prior classes + 3 existing extracted text declarations, 1001 reachable, 2089 edges, no mixed graph cycles/unresolved, official CfgConvert synthetic 42-addons roundtrip PASS. [Aggregate manifest](../configs/grm/zone80-v04-owned-ice.patch-closure.review.json) review only; three installed binary parity, global stock inheritance and clean runtime remain open.

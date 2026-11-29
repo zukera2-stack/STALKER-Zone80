@@ -283,6 +283,24 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for marker in ("--review-model-deps", "--review-model-extra-deps", "ReadODOL", "GetTextures()", "GetMaterials()", "MODEL_EXTRA_PBO_METADATA_REVIEW_ONLY"):
             self.assertIn(marker, parser)
 
+    def test_patch_closure_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.patch-closure.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["counts"]["reachable_classes"], 1001)
+        self.assertEqual(m["counts"]["installed_metadata_or_prior_verified_classes"], 998)
+        self.assertEqual(len(m["static_reconciliation"]), 3)
+        self.assertEqual(m["mixed_graph_unresolved"], [])
+        self.assertEqual(m["mixed_graph_cycles"], [])
+        self.assertEqual(len(set(m["candidate_requiredAddons"])), 42)
+        self.assertEqual(m["synthetic_config"]["readback_addons"], 42)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertEqual(m["remaining_gates"]["installed_parity_three_config_classes"], "NOT_RUN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "status": "MIXED_SOURCE_CFGPATCHES_GRAPH_CLOSED_AND_SYNTHETIC_CONFIG_PASS_REVIEW_ONLY",
+  "approved_for_generation": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "prior_model_manifest_sha256": "ef20bafea91d403f95d98000ee2389ccc709d62fd87e2223945d03059a84df4b",
+  "native_pass_receipts_sha256": [
+    "19424ecdc684d28429d1b9c887db7a0a9bde11aec4df7f5e5c3162afb6b33f50",
+    "03cbc79d830399ef590c7f58739b48aee0a773dc17f32f5b6ea09deaa8643d96",
+    "aade18bd9cc9da042b26c5059c47eeb412f19f99d1b2917cb745c53c78e1cdf3"
+  ],
+  "mixed_source_receipt_sha256": "e7ffc14ce19a37533c5f0db12a635cc24d2815270f9b864bff2610039d50f9b6",
+  "counts": {
+    "seed_classes": 42,
+    "reachable_classes": 1001,
+    "installed_metadata_or_prior_verified_classes": 998,
+    "existing_extracted_text_classes": 3,
+    "edges": 2089,
+    "archive_headers": 486,
+    "selected_config_locators": 931,
+    "native_config_errors": 3
+  },
+  "native_unresolved": [
+    "A3_3DEN",
+    "A3_Editor_F",
+    "A3_Ui_F"
+  ],
+  "static_reconciliation": [
+    {
+      "class": "A3_3DEN",
+      "existing_extracted_relative": "a3/3den/config.cpp",
+      "source_sha256": "8772e696b04c051ff1b0952ecad4bb781fc42e771bfdda29de4ef87b697da561",
+      "requiredAddons": [
+        "A3_Data_F_Exp_B"
+      ],
+      "source_kind": "EXISTING_EXTRACTED_TEXT_ONLY_NOT_INSTALLED_BYTE_PARITY"
+    },
+    {
+      "class": "A3_Editor_F",
+      "existing_extracted_relative": "a3/editor_f/config.cpp",
+      "source_sha256": "4e99096d9a785c10e7e2e346b4d5ca7711f5beab975ea5bcff863198519b0415",
+      "requiredAddons": [
+        "A3_Data_F"
+      ],
+      "source_kind": "EXISTING_EXTRACTED_TEXT_ONLY_NOT_INSTALLED_BYTE_PARITY"
+    },
+    {
+      "class": "A3_Ui_F",
+      "existing_extracted_relative": "a3/ui_f/config.cpp",
+      "source_sha256": "0315f7a80ebd15b40bcb8f1196af1cd05a08b462e9071d04b719b4d697c1190a",
+      "requiredAddons": [
+        "A3_Data_F",
+        "A3_Functions_F",
+        "A3_UiFonts_F"
+      ],
+      "source_kind": "EXISTING_EXTRACTED_TEXT_ONLY_NOT_INSTALLED_BYTE_PARITY"
+    }
+  ],
+  "mixed_graph_unresolved": [],
+  "mixed_graph_cycles": [],
+  "candidate_requiredAddons": [
+    "A3_Data_F",
+    "A3_Data_F_Exp",
+    "A3_Map_Data",
+    "A3_Map_Data_Exp",
+    "A3_Map_Enoch_Data",
+    "A3_Plants_F",
+    "A3_Plants_F_Bush",
+    "A3_Props_F_Enoch_Civilian_Camping",
+    "A3_Props_F_Enoch_Infrastructure_Traffic",
+    "A3_Roads_F",
+    "A3_Rocks_F_Enoch",
+    "A3_Rocks_F_Sharp",
+    "A3_Structures_F_Argo_Cultural_Statues",
+    "A3_Structures_F_Argo_Industrial_Agriculture",
+    "A3_Structures_F_Bridges",
+    "A3_Structures_F_Civ_Dead",
+    "A3_Structures_F_Civ_InfoBoards",
+    "A3_Structures_F_Civ_Lamps",
+    "A3_Structures_F_Civ_Statues",
+    "A3_Structures_F_Data",
+    "A3_Structures_F_Enoch_Civilian_Accessories",
+    "A3_Structures_F_Enoch_Cultural_Calvary_03",
+    "A3_Structures_F_Enoch_Cultural_Calvary_04",
+    "A3_Structures_F_Enoch_Cultural_Statues",
+    "A3_Structures_F_Enoch_Data",
+    "A3_Structures_F_Enoch_Infrastructure_Bridges",
+    "A3_Structures_F_Enoch_Infrastructure_Railways",
+    "A3_Structures_F_Enoch_Walls",
+    "A3_Structures_F_Enoch_Walls_Brick",
+    "A3_Structures_F_EPB_Civ_Garbage",
+    "A3_Structures_F_EPC_Civ_Accessories",
+    "A3_Structures_F_EPC_Civ_Garbage",
+    "A3_Structures_F_Exp_Civilian_Accessories",
+    "A3_Structures_F_Exp_Data",
+    "A3_Structures_F_Exp_Walls_Hedges",
+    "A3_Structures_F_Heli_Civ_Garbage",
+    "A3_Structures_F_Mil_Flags",
+    "A3_Structures_F_Walls",
+    "A3_Vegetation_F_Argo",
+    "A3_Vegetation_F_Enoch",
+    "A3_Vegetation_F_Exp",
+    "A3_Weapons_F"
+  ],
+  "synthetic_config": {
+    "status": "OFFICIAL_CFGCONVERT_ROUNDTRIP_PASS",
+    "only_change": "requiredAddons",
+    "native_original_config_sha256": "88bd3ec80a1f5f11bddca1180795a0c79aba7a3069a5cbead74fd3d3d6241d47",
+    "tool_sha256": "b160e83133a8c920aa546bf31bcdd3cc0ec6973950d52203758aa9d613ca1b90",
+    "output_hashes": {
+      "config.cpp": "eb374ec7757d44a62bfb17eb24dcdb3e96c845567ad20ed16ad8b10ad1d945f1",
+      "config.bin": "0021331fbe4ecd07ca653662f03d6657671f068869f15a639e069581245cb754",
+      "config-readback.cpp": "44794229909f75746d512d052599d608c895e02e31845c5c3be44382288d6a4a"
+    },
+    "bin_exit": 0,
+    "txt_exit": 0,
+    "readback_addons": 42,
+    "synthetic_geography": true
+  },
+  "remaining_gates": {
+    "installed_parity_three_config_classes": "NOT_RUN",
+    "stock_global_surface_character_provider_and_inheritance": "NOT_RUN",
+    "clean_client_entitlement_runtime": "NOT_RUN",
+    "production_generation": "FORBIDDEN"
+  },
+  "policy": "Mixed-source static graph closure only, not a fully native or runtime proof. 42 resource-owning classes are a conservative candidate, not final production requiredAddons. No stock global overrides; do not retry previously denied comparison."
+}
