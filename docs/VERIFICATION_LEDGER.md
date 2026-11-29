@@ -142,3 +142,6 @@ No new native execution or new PASS. Re-read current PR #47 HEAD `ff84106de719db
 | Geography | Local original Zona.grma3m owner center recovered, GRM source UTM reviewed; PROJ computed candidate EPSG32635 rectangle, not elevation generation | current_package; native CoordinateSharp parity NOT RUN, full-world approval pending |
 
 Document revision only; no new native run, no stage promotion.
+
+### P01 measured native geometry — 29.11.2026
+[Geographic contract](map/P01_GEOGRAPHIC_CONTRACT.md): local GRM TerrainAreaUTM actual invocation exit 0, four corners+center, UTM35N, 81920m. Independent PROJ center delta ~0.459mm, native roundtrip max ~0.445mm, 64 core sectors/112 edges exact in coordinate-only test. No native raster/real source generation; production approval still pending. G2/GM access and T01 native remaining tests not executed.

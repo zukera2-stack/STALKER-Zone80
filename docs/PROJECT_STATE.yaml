@@ -89,8 +89,9 @@ current_package:
   stage_status: "001 / PARTIAL"
   center_wgs84_lat_lon: [51.4937905766872, 29.92063548501108]
   center_evidence: "Owner Zona.grma3m, SHA256 e4f23c2a349d16332bbc296b35395f497e6ccfd0101b2f3ca819cf8f8b38925a; original 8192*10.875 m, owner accepted preserving center at new target size"
-  candidate_crs: "EPSG:32635; GRM TerrainAreaUTM source review, PROJ independent calculation; native parity and production approval pending"
-  candidate_bounds_utm_w_s_e_n_m: [661777.1794286591, 5667823.728474166, 743697.1794286591, 5749743.728474166]
+  candidate_crs: "EPSG:32635; native GRM TerrainAreaUTM parity PASS, production approval pending"
+  geographic_contract: "docs/map/P01_GEOGRAPHIC_CONTRACT.md"
+  candidate_bounds_utm_w_s_e_n_m: [661777.1794401305, 5667823.728932744, 743697.1794401305, 5749743.728932744]
   candidate_geographic_tiles: ["N51E029", "N51E030"]
   full_world_download_authorized: false
   source_policy: "Global Mapper Pro 26.2 for real GIS inputs; maximum lawful native imagery detail; no artificial upsampling as quality"
@@ -117,7 +118,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "Verify GRM coordinate parity and source acceptance; bounded maximum-detail GM imagery preflight/existing approved pilot; prepare full-world export specification without bulk acquisition; T01 independent native QC using existing verify_shapes helper and file-first route"
+  next: "Review actual source metadata/rights and bounded GM access; use measured P01 grid candidate; obtain production approval before bulk. T01 independent native QC using existing verify_shapes helper and file-first route when safe."
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
 
