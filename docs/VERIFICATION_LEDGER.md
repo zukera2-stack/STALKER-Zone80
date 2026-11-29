@@ -218,3 +218,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### Worker script audit 29.11.2026
 [Actual result](automation/ZONE80_WORKER_SCRIPT_AUDIT.md): 19 root Python + PS1 role audit; source review confirmed stock gentb/BuildersCatalog/renderer/layers; modern_run.py changed to read-only readiness with existing helpers, no custom mask requirement, actual exit0. Legacy surface_run actual guarded exit2, ten protected hashes and one surface attempt unchanged. Native generation NOT RUN; existing config/runtime and vector handoff gates open. Stage001 PARTIAL.
+
+### S04_03 stock native renderer 29.11.2026
+[Actual result](automation/S04_03_STOCK_NATIVE_RENDER.md): existing native IdMapRender/SatMapRender on filtered natural OSM + exact GM/GRM inputs and v03. 1024² all opaque, five native colors, 24 builders once, actual native lake intermediate, GM grid unchanged and raw satellite exact. Native manual and Job Object Worker output 3 files byte-exact; independent palette/count/PNG CRC parity PASS; repeat exit0 8.337s SKIP, 14 hashes/one attempt unchanged. No full geography, ice/base-world closure, object placement, full TB export or runtime. Stage001 PARTIAL.

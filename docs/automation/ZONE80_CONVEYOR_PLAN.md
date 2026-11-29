@@ -18,3 +18,6 @@
 
 ## Коррекция архитектуры владельцем — native-first
 [Аудит скриптов](ZONE80_WORKER_SCRIPT_AUDIT.md). Не расширять самодельную классификацию/маску: GRM штатно применяет конфиги, Default и приоритеты. Worker orchestrates only. Current entry modern_run.py read-only readiness, native generator next (local-source bridge, dependencies, approved scope). Предыдущие candidate masks — review evidence. Не запускать stock gentb вслепую. Все шесть блоков и допуски сохраняются.
+
+## Блок 2 — штатный рендерер
+[Фактический native result](S04_03_STOCK_NATIVE_RENDER.md): штатный GRM IdMap/SatMap по точному v03, 1024² opaque, native Default, 24 builders, natural-only scope, repeat SKIP. Custom mask не используется. Не считать полную географию и runtime принятыми; оставшиеся зависимости и игровые слои open.
