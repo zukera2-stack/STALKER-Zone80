@@ -104,7 +104,8 @@ current_package:
     grm_asc_sha256: "86f00551cd1f5031cf607ffe6c956260e1c223b713c8088290be11b8549d3b07"
     satellite: "BLOCKED exact lawful source/GSD pending"
     surfaces_water_roads_vegetation_buildings: "NOT RUN"
-    native_integration: "NOT RUN"
+    native_integration: "TB terrain-only staging import/save PASS; own editor closed; GRM consumer, mapframe, fresh reopen and final assembly NOT RUN"
+    tb_project_sha256: "b6eb843d7b0036bf60df64a2ef2b94ab93f972938c28852e66e6c1a6f7f58372"
     completed_tiles: 0
   source_policy: "Select from actual GM26.2 source catalog; maximum lawful confirmed native GSD; source master at native resolution, no upsampling; downsample game derivatives only"
   g1_height_diagnostic:
@@ -157,7 +158,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "S04_03 production terrain-only staging/native GRM height consumption and exact source/rights for satellite; finish same tile, not another pilot. No all-sector launch."
+  next: "S04_03 staging height imported/saved; use existing CC05 for real GRM node input, acquire only lawful approved imagery/vectors and produce same sector layers. Mapframe/native numeric readback when needed for production, not another pilot."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Exact production imagery source/rights/epoch; further sectors/bulk, game build, stage promotion remain gated; first sector geography approved."

@@ -179,3 +179,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 production height, 29.11.2026
 [Actual first-sector result](map/S04_03_PRODUCTION_HEIGHT.md). Owner-approved EPSG32635 geometry; GM native two-source mosaic (one new N51E029, reused N51E030), TB and GRM 512²/20m, halo 514², 0 NoData, ASC/TIFF max Δ0.00005m, halo interior exact, 9 independent source controls max Δ0.000142005m. Height GIS PASS, all other layers/native consumption NOT RUN. Direct GM batch, not connected Worker. 0 complete sectors, 1 in progress. Stage001 PARTIAL.
+
+### S04_03 native TB staging, 29.11.2026
+[Actual result](map/S04_03_PRODUCTION_HEIGHT.md): real 512² height ASC imported into isolated TB, WGC 1920×1040 confirmed terrain, zero objects, TV4P saved and own editor closed. Both source ASC hashes unchanged. No mapframe, fresh reopen, numeric TB readback or GRM integration yet. Stage001 PARTIAL, 0 fully completed tiles.
