@@ -81,7 +81,7 @@ owner_decision_2026_11_24:
 # Authoritative active package; historical sections below retain their original scope/date.
 current_package:
   date: "2026-11-29"
-  id: "P01 + T01"
+  id: "S04_03 production + remaining dependent gates"
   branch: "feat/grm-auto01-native-windows"
   draft_pr: 52
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
@@ -89,11 +89,23 @@ current_package:
   stage_status: "001 / PARTIAL"
   center_wgs84_lat_lon: [51.4937905766872, 29.92063548501108]
   center_evidence: "Owner Zona.grma3m, SHA256 e4f23c2a349d16332bbc296b35395f497e6ccfd0101b2f3ca819cf8f8b38925a; original 8192*10.875 m, owner accepted preserving center at new target size"
-  candidate_crs: "EPSG:32635; native GRM TerrainAreaUTM parity PASS, production approval pending"
+  candidate_crs: "EPSG:32635; native GRM parity PASS; owner approved geographic basis 2026-11-29"
   geographic_contract: "docs/map/P01_GEOGRAPHIC_CONTRACT.md"
   candidate_bounds_utm_w_s_e_n_m: [661777.1794401305, 5667823.728932744, 743697.1794401305, 5749743.728932744]
   candidate_geographic_tiles: ["N51E029", "N51E030"]
   full_world_download_authorized: false
+  first_sector_authorized: "S04_03 only; owner 2026-11-29"
+  production_tile:
+    id: "S04_03"
+    status: "IN_PROGRESS; height GIS PASS"
+    height: "PASS 512x512 at 20m, 262144 valid TB and GRM each, 514x514 halo, zero NoData"
+    report: "docs/map/S04_03_PRODUCTION_HEIGHT.md"
+    tb_asc_sha256: "17b8c807bc77109d1cff94fdf816f10e91eeed878f1314cee4d94886d46db665"
+    grm_asc_sha256: "86f00551cd1f5031cf607ffe6c956260e1c223b713c8088290be11b8549d3b07"
+    satellite: "BLOCKED exact lawful source/GSD pending"
+    surfaces_water_roads_vegetation_buildings: "NOT RUN"
+    native_integration: "NOT RUN"
+    completed_tiles: 0
   source_policy: "Select from actual GM26.2 source catalog; maximum lawful confirmed native GSD; source master at native resolution, no upsampling; downsample game derivatives only"
   g1_height_diagnostic:
     status: "PASS geometry/QC only; SRTM source/datum/rights pending"
@@ -145,10 +157,10 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "COPDEM_PILOT saved and reopened PASS; next terrain-only mapframe and native numeric height/coordinate QC on separate diagnostic copy, no repeated download/import. High-res imagery source and production approval before bulk still pending. T01 independent remaining gates."
+  next: "S04_03 production terrain-only staging/native GRM height consumption and exact source/rights for satellite; finish same tile, not another pilot. No all-sector launch."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
-  owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
+  owner_decision_required: "Exact production imagery source/rights/epoch; further sectors/bulk, game build, stage promotion remain gated; first sector geography approved."
 
 # Historical evidence and legacy checkpoint fields below; current_package wins on present status/next task.
 historical_evidence:

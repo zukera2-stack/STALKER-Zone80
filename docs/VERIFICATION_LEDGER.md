@@ -176,3 +176,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### P01 COPDEM native TB 29.11.2026
 [Follow-up](map/P01_COPDEM_PILOT.md): actual terrain-only ASC import/save/fresh reopen PASS, zero objects, WGC 1920x1040 twice, core file hashes unchanged across reopen, both owned editors closed. No mapframe/native numeric height verification yet; GIS control values not TB readback. Stage001 PARTIAL.
+
+### S04_03 production height, 29.11.2026
+[Actual first-sector result](map/S04_03_PRODUCTION_HEIGHT.md). Owner-approved EPSG32635 geometry; GM native two-source mosaic (one new N51E029, reused N51E030), TB and GRM 512²/20m, halo 514², 0 NoData, ASC/TIFF max Δ0.00005m, halo interior exact, 9 independent source controls max Δ0.000142005m. Height GIS PASS, all other layers/native consumption NOT RUN. Direct GM batch, not connected Worker. 0 complete sectors, 1 in progress. Stage001 PARTIAL.

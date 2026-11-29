@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "PENDING_CRS_AND_EXTENT_APPROVAL",
+  "status": "APPROVED_CRS_AND_EXTENT",
   "world_size_m": 81920,
   "heightmap_cells_per_side": 4096,
   "terrain_cell_size_m": 20,
@@ -9,10 +9,18 @@
   "sector_size_m": 10240,
   "sector_count_per_axis": 8,
   "source_crs": "EPSG:4326",
-  "production_crs": null,
-  "study_area_bbox_wgs84": null,
-  "local_origin_easting_northing_m": null,
-  "vertical_datum": null,
-  "crs_approval_evidence": null,
-  "notes": "Do not invent the anchor, the full-world square or a production EPSG. Verify candidate CRS and control points first."
+  "production_crs": "EPSG:32635",
+  "study_area_bbox_wgs84": [
+    29.312565197155465,
+    51.10999960589569,
+    30.538165285329836,
+    51.874977708565204
+  ],
+  "local_origin_easting_northing_m": [
+    661777.1794401305,
+    5667823.728932744
+  ],
+  "vertical_datum": "EGM2008 (EPSG:3855), approved Copernicus GLO-30 height layer",
+  "crs_approval_evidence": "Owner decision 2026-11-29: утверждаю географическую основу и запускай тайл; Issue #42; docs/map/S04_03_PRODUCTION_HEIGHT.md",
+  "notes": "Approved common UTM35N geographic grid. WGS84 bbox is an enclosing bounding box, not the projected square. Only first sector S04_03 authorized, no all-sector download or stage promotion. Existing foundation generation flags remain false; production data checkpoint is distinct from synthetic CC03 manifests."
 }

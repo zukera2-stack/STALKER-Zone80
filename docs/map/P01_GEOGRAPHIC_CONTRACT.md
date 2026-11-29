@@ -38,3 +38,6 @@ Coordinate parity and logical sector geometry PASS, source selection/rights/epoc
 
 ## Follow-up — 29.11.2026
 Real G2 bounded diagnostic EOX 2016 export has since succeeded, see [measured G2 report](MAP_003_G2_IMAGERY.md). The historical source/access remarks above precede this run. P01 production UTM35N geometry is unchanged; G2 pilot UTM36N/4m is not a production source or approval. No high-resolution coverage proven, full-world acquisition remains gated.
+
+## Owner approval 29.11.2026
+The owner approved geographic basis and launch of first sector, S04_03. Exact candidate grid above is now approved in config/terrain_extent.json. [Measured first production height](S04_03_PRODUCTION_HEIGHT.md). Other sectors, imagery, native integration and WRP/PBO remain independently gated. Historical candidate wording above is superseded for grid approval only.

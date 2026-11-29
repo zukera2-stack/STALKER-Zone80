@@ -44,3 +44,6 @@ Map-pilot acceptance: documented legally usable DEM/source + actual WGS84 area a
 
 ## Promotion
 The director audits the evidence; the owner authorizes Stage 002. Do not begin 10.24 km pilot or full world on Stage 001 authorization. For Stage 003 and Stage 007, a successful serializer is not a PASS: **the actual Arma map must load** with RPT/screenshots and package dependency checks.
+
+## 29.11.2026 — first production tile owner decision
+Owner approved geographic basis and first 10.24km sector S04_03. [Actual height production](map/S04_03_PRODUCTION_HEIGHT.md), [approved terrain config](../config/terrain_extent.json). This supersedes historical pilot-only area limitation for this specific sector, not all-sector acquisition, stage promotion or WRP/PBO. No loosening other source/license, consumer, dependency and safety gates. Existing foundation flags remain false; measured data output is not whole-Worker PASS.
