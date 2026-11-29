@@ -194,3 +194,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 RGB24 native resume 29.11.2026
 [Actual result](map/S04_03_SATELLITE_NATIVE.md): owner confirmed accidental input, fresh exact filename readback, native RGB24 import/save PASS, both rasters persisted, no mixed-band console error, source height V4D unchanged. WGC scene still elevation-only with satellite warning icon, full render not accepted; View expand denied via UIA, no input fallback. Own editor closed. OSM remains blocked.
+
+### S04_03 production Worker v03R1 29.11.2026
+[Actual result](automation/S04_03_PRODUCTION_WORKER.md): two real native GRM children under existing Windows Worker v02 job ownership; exact height bytes, exact unordered contour features, exact satellite pixels, 14-file handoff PASS. One foreground invocation exit0, resume 1.245s all SKIP with five hashes and three attempts unchanged, pre-start stop exit2 no changes. Prior v03 order-only difference independently reconciled; old attempt preserved. GM/TB reused, OSM and TB visual/mapframe blocked/pending, full conveyor and multi-sector queue PARTIAL. No raw data, placement, bulk or game build.

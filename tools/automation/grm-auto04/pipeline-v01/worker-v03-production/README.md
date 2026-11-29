@@ -1,0 +1,9 @@
+# Worker v03 production profile — S04_03 only
+
+This is the bounded production extension of the existing Windows Worker v02, not a new scheduler. See [actual result and local launch](../../../../../docs/automation/S04_03_PRODUCTION_WORKER.md).
+
+Install beside the six exact pinned helpers from the deployed v02 root: cc01_base.py, sector_manager.py, pipeline_gate.py, job_owner.py, job_probe.py, preflight.py. The script validates the helpers, host executables, approved GM inputs, native staging files, both previously built native GRM runtimes and snapshots. No new download, package installation, arbitrary command or generated executable. The measured local folder is WorkerV03R1 under the existing S04_03 production directory. Do not initialize a different sector with this fixed profile; do not overwrite any existing attempt or checkpoint. Reuse existing runner.lock. One foreground invocation; no scheduler registration.
+
+Normal execution runs native height/contour and satellite children under the existing Windows Job Object ownership implementation, records receipts, creates a 14-file GIS/GRM handoff, links existing saved TB staging by hash and publishes status.json. Repeat invocation revalidates and skips accepted stages. Stop request is a marker in this profile root. A failed stage or uncertain journal can stop the finite invocation; no promise of automatic retry for arbitrary failures. Revalidate exact input identity before resume. Never clear a failed journal blindly.
+
+Current status is PARTIAL. The real map still needs 2021 OSM access, native surface/road/object generation, TB mapframe/visual acceptance and separately authorized assembly/build. All 63 other sectors are outside current authorization. No automatic GM source acquisition or native TB editing in this profile; existing verified results are reused.
