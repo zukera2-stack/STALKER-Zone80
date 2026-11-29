@@ -167,3 +167,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### P01 SAT TIFF + T01 WGC — 29.11.2026
 [Code and bounded result](../tools/gm26/imagery/native-tiff-probe/README.md): existing diagnostic TIFF readback into actual native GRM, 64² nodes/20m, four 32² tiles, independent 16384 bytes equal, 2176 colors, source hash unchanged. No production source/GSD/render acceptance. Shared WGC v1 actual own TB GRMAUTO04 1010×761 capture PASS, 4563 objects visible; no UI change. Native shapes/Height/recovery remain open. No new imagery acquired.
+
+### T01 native shape export 29.11.2026
+[Actual result](map/T01_NATIVE_SHAPES_RESULT.md). Native export PASS, 2 lines/20 ordered vertices, original ID/ORDER preserved, max delta 6.55098µm, exact geometry/schema equality false; native adds __LAYER/__ID, source PRJ absent. Full strict acceptance PARTIAL, no tolerance silently changed. Own editor success modal closed; tv4p hash unchanged. G1 archived inputs not located in bounded local/Library search, provenance still pending.

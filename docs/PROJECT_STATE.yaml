@@ -127,7 +127,8 @@ current_package:
     lost: 0
     extra: 0
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549"
-    remaining: "Native shape export, template Height effect, exact probe, fresh recovery"
+    native_shapes: "Export PASS actual SHP/SHX/DBF/PRJ; 2 lines/20 vertices/IDs preserved; max 0.00000655098m; strict schema/exact equality PARTIAL; source PRJ absent; docs/map/T01_NATIVE_SHAPES_RESULT.md"
+    remaining: "Strict native shape schema/CRS acceptance, template Height effect, exact probe, fresh recovery"
   buldozer:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
