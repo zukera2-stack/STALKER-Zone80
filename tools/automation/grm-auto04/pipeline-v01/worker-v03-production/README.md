@@ -9,3 +9,6 @@ Normal execution runs native height/contour and satellite children under the exi
 Current status is PARTIAL. The real map still needs 2021 OSM access, native surface/road/object generation, TB mapframe/visual acceptance and separately authorized assembly/build. All 63 other sectors are outside current authorization. No automatic GM source acquisition or native TB editing in this profile; existing verified results are reused.
 ## Current operational extension
 Run source_cache_run.py beside unchanged production_resume.py in existing WorkerV03R1. See [actual source cache/queue result](../../../../../docs/automation/S04_03_WORKER_SOURCE_QUEUE.md). Four original sources verified, 64 queue entries planned, only S04_03 authorized. The tb-stage-candidate folder is explicitly incomplete, not the current entrypoint.
+
+## Current Stage 1 entry
+Run stage1_geodata.py beside source_cache_run.py and production_resume.py. [Actual Stage 1 result](../../../../../docs/automation/S04_03_STAGE1_GEODATA.md). Three real native GM jobs from cached sources accepted, repeat SKIP. Overall PARTIAL_OSM_BLOCKED; no arbitrary commands, new missing-source acquisition or other sectors. Do not retry denied OSM queries.

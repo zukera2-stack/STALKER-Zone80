@@ -200,3 +200,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 production Worker source cache and queue 29.11.2026
 [Actual result](automation/S04_03_WORKER_SOURCE_QUEUE.md). 4 exact original TIFF hashes/headers, 359552430 bytes indexed in place, CC03 64 logical entries/224 directed neighbors/one authorized/zero complete; actual run and repeat exit0, base SKIP and checkpoint hashes unchanged. TB stage candidate launched own blank editor, Open Invoke no dialog, foreground not own after supported restore, stopped and closed own editor; no native reopen/render. Saved core unchanged. No repeated GM acquisition, OSM, other sector, placement or build. Stage001 PARTIAL.
+
+### S04_03 conveyor stage 1, 29.11.2026
+[Actual result](automation/S04_03_STAGE1_GEODATA.md): three actual native GM batch jobs, 16 output/sidecar byte matches, owner GM unchanged, first exit0 22.8s, repeat exit0 6.06s all SKIP and ten hashes/three attempts unchanged. Existing Worker and source cache reused. PARTIAL_OSM_BLOCKED; no missing-source acquisition, actual vector intake, other sector or placement/build. Stage001 PARTIAL.
