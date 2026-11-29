@@ -6,7 +6,7 @@
 1. [AGENTS.md](AGENTS.md) — обязательные правила и границы.
 2. [PROJECT_CONTROL](docs/PROJECT_CONTROL.md) — порядок работы и маршрутизация документов.
 3. [PROJECT_STATE.yaml](docs/PROJECT_STATE.yaml) — актуальный снимок, прежде всего current_package; исторические поля не являются заданием.
-4. [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) — действующее задание и последнее явное решение владельца; рабочая ветка feat/grm-auto01-native-windows, Draft PR #52. Проверить фактический HEAD/локальный status, не обновлять грязный checkout автоматически.
+4. [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) — действующее задание и последнее явное решение владельца; основная база main (PR #52 merged); новый пакет — короткая ветка от актуального main, один PR. Старые feature-ветки не продолжать. Проверить фактический HEAD/локальный status, не обновлять грязный checkout автоматически.
 5. [Автономный скилл](.cursor/skills/zone80-luna-autonomous/SKILL.md) и только профильные документы, нужные конкретной операции.
 
 6. [База знаний по инструментам](docs/TOOL_KNOWLEDGE.md) — проверенные маршруты GM/GRM/TB/Buldozer/Arma, вместо повторных исследований; Library: `/Арма/STALKER-Zone80/06_База_знаний_инструменты/ZONE80_TOOL_KNOWLEDGE.md`. При недоступности Library использовать GitHub-зеркало.
