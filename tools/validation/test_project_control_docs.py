@@ -220,6 +220,20 @@ class ProjectControlDocumentsTests(unittest.TestCase):
                 self.assertIsNotNone(desc)
                 self.assertIsInstance(json.loads(desc.group(1)), str)
 
+    def test_v04_recovery_remains_review_only(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        self.assertIn("exact recovery on disk and native catalog review PASS", current)
+        self.assertIn("EDITOR_ONLY_BLOCKED_FOR_GENERATION", current)
+        for key in ("target_profile_recovery_receipt_sha256", "target_profile_native_review_receipt_sha256", "target_profile_native_catalog_sha256"):
+            self.assertRegex(current, key + r': "[0-9a-f]{64}"')
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        self.assertIn('args[0]=="--review-v04"', parser)
+        self.assertIn("V04_NATIVE_ASSET_REVIEW_ONLY_BLOCKED_FOR_GENERATION", parser)
+        self.assertIn("e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e", parser)
+        self.assertIn("Check(Hash(config)==expectedConfig", parser)
+        self.assertIn("stock material Data must be absent/null", parser)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

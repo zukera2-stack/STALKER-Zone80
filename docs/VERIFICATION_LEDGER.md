@@ -232,3 +232,7 @@ Owner approved merge of PR #52; GitHub confirmed merge commit 306c3b3166daf0f827
 ## 29.11.2026 — management sync (T0/library only)
 
 D11 supersedes prior transfer channel. Library root redirect replaced, previous entry retained; stored bytes read back: redirect SHA256 0d4569a649622625bd8e2a7e69cf1e1105d508cefbd9cc43807a566765d1505d; TOOL_KNOWLEDGE 26529 bytes SHA256 1a160fbabc095c1b19fcbeeaed0e46d58708e75251579498cdc58c38c8e22cba. 70 Library files / 9 folders indexed by metadata, not all bytes checked. Clean main-based isolated worktree created; original checkout untouched. Local source-cache/queue existing verified readback retained, no regeneration. [Audit](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7261423811). Stage001 PARTIAL; no native/game or independent agent behavior run.
+
+## 29.11.2026 — exact v04 recovery and native catalog
+
+[Measured review](map/GRM_CONFIG_PREFLIGHT_V04.md): exact recovered output, 10 builder negative cases, native parser 163/11/16/9/27 and historical semantic parity, 3 native negative cases. Review only; stock config emission, ice/runtime dependency closure, full layers and game NOT RUN/BLOCKED. No new map, no production approval.
