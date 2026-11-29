@@ -1,6 +1,6 @@
 # Terrain Builder — MAP-005 commands and compatibility
 
-**Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](../../../../docs/AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка, Desktop Commander не использовать. Локальная sandbox и технические ограничения сохраняются.
+**Действующий регламент D11:** [AI_WORKSPACE](../../../../docs/AI_WORKSPACE.md). GitHub main и верх Issue #42 — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
 
 Checked 2026-11-27. Installed TerrainBuilder.exe reports FileVersion 1.32 and ProductVersion 1.32.0.153956. The 2026-11-19 Tools Dev-Branch changelog reports adding a command-line argument to open an existing project. The changelog does not specify a switch or confirm it for the installed executable. Treat the following PowerShell command as a candidate for a verified supporting build with an owned saved project, never as an import command.
 

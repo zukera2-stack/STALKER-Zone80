@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
-- Для GIS MAP-003: **tile N51 E030; 64×64; 30м; EPSG:32636; XLL 294373.084, YLL 5698122.108**.
+- Для текущего S04_03 по D09: **512×512; 20м; EPSG:32635/EGM2008**, exact shared origin/grid in config/terrain_extent.json and current_package. Старый MAP-003 64×64/30м/UTM36 — только исторический fixture. Для другого разрешённого пакета брать его точный контракт.
 - Минимум **пять реальных** контрольных точек: row/col, `E/N`, исходный слой, реальная высота, расхождение; axis/order/center-vs-corner явно описать.
 - Диапазон высот / datum / `DSM vs DTM` / наличие неизвестной исторической высоты:
 - Фото/скриншоты и условия лицензии (Google 360 — только ссылки):
@@ -41,7 +41,7 @@
 - Global Mapper EXE/version/license status (факт в GUI vs текст из лога):
 - GMS/input/output/checkpoint и **настоящий код завершения**, если есть:
 - Terrain Builder workspace/project: новый пустой sandbox **доказан безопасным**? Если нет — `BLOCKED`, не выполнять импорт:
-- Логи (место/хеш), screenshots и сообщения ошибки:
+- Логи (relative path/хеш), screenshots и сообщения ошибки; D11 local evidence / manifest / size / SHA256 / доступность разрешённого канала:
 - Изменились ли чужие файлы/проект/P:/оригинальные PBO/P3D/PAA? Должно быть **NO**.
 
 ## 5. Пооперационная приёмка
@@ -51,7 +51,7 @@
 | T0 GitHub unit/CI | NOT RUN | |
 | T1 Source tile/rights/coverage | NOT RUN | |
 | T2 Actual local Global Mapper export | NOT RUN | |
-| T3 Grid 64²/30м/no real NoData/5 points | NOT RUN | |
+| T3 Grid per current_package / no real NoData / 5 points | NOT RUN | |
 | T4 Isolated TB terrain-only import | NOT RUN | |
 | T5 Game WRP/PBO/in-game runtime | NOT RUN | (не требуется на MAP-003) |
 | Separate OSM building catalog | NOT RUN | (не размещать здания) |

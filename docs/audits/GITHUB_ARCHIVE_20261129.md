@@ -24,3 +24,7 @@ Main integration #52 merged as `306c3b3166daf0f82711645fc155c2752f6243ce`. Stage
 PR [#53](https://github.com/zukera2-stack/STALKER-Zone80/pull/53) has one independent documentation commit f869bf1897b74d9ccf7818a084cb757391e83a57. Its additions contain the superseded Desktop Commander prohibition and old execution context. Do not merge it unchanged. Keep open for targeted review/reconciliation of optional Superpowers methodology with D10; plugin activation and behavioral QA remain untested.
 
 Previous 13 ancestor PRs are integrated through #52. All branches remain intact. Historical cloud acquisition workflow is moved out of .github/workflows; its bytes remain in tools/map001/historical-public-geodata.yml and Git history. Do not dispatch it; D09 GM-only remains authoritative.
+
+### Optional methodology — PR #53
+
+Original commit f869bf1897b74d9ccf7818a084cb757391e83a57 is retained in [archive/pr-53-20261129](https://github.com/zukera2-stack/STALKER-Zone80/tree/archive/pr-53-20261129). Its useful bounded RED/GREEN/review guidance is reconciled in the existing autonomy skill; obsolete permissions and channel instructions are not adopted. No plugin install or behavioral/native QA.

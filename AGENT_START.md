@@ -11,6 +11,8 @@
 
 6. [База знаний по инструментам](docs/TOOL_KNOWLEDGE.md) — проверенные маршруты GM/GRM/TB/Buldozer/Arma, вместо повторных исследований; Library: `/Арма/STALKER-Zone80/06_База_знаний_инструменты/ZONE80_TOOL_KNOWLEDGE.md`. При недоступности Library использовать GitHub-зеркало.
 
+**D11 — хранение и передача:** [AI_WORKSPACE](docs/AI_WORKSPACE.md), [LIBRARY_INDEX](docs/LIBRARY_INDEX.md). GitHub main и верх Issue #42 — актуальные задания; Library только справка/snapshots, локальный ПК — производство. Не зависеть от отменённого канала.
+
 ## Работа сейчас
 **Текущая задача — только current_package и верхняя актуальная секция Issue #42.** Не исполнять Next/Current из исторических отчётов. [Полный аудит](docs/audits/PROJECT_AUDIT_20261129.md) — статическое доказательство ревизии.
 

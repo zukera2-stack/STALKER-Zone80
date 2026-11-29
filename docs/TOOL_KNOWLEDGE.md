@@ -1,12 +1,12 @@
 # STALKER-Zone80 — база знаний по инструментам
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](PROJECT_DECISIONS.md) + [AGENT_START.md](../AGENT_START.md) + current_package. S04_03 native GM height/satellite + GRM raw/stock renderer PASS; v03 technology only, v04 target. Old 1.92km pilot and historical OSM inbox not active. GitHub wins over unsynchronized Library mirror. Исторические checkpoints ниже — справка, не задания.
-Версия 1.0 • 29.11.2026 • рабочая ветка `feat/grm-auto01-native-windows`
+Версия 1.0 • 29.11.2026 • основная ветка `main`
 
 Постоянный путь в личной библиотеке ChatGPT: `/Арма/STALKER-Zone80/06_База_знаний_инструменты/ZONE80_TOOL_KNOWLEDGE.md`.
 
 ## 0. Как использовать
-Это практическая справочная база проверенных маршрутов, а не очередь работ и не разрешение на новые операции. Перед работой прочитать актуальные [AGENT_START](https://github.com/zukera2-stack/STALKER-Zone80/blob/feat/grm-auto01-native-windows/AGENT_START.md), AGENTS.md, docs/PROJECT_STATE.yaml (current_package), [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), docs/GO_NOGO.md и нужный профильный skill. Все относительные пути в этом справочнике относятся к GitHub-репозиторию. Если библиотека недоступна локальному агенту, использовать GitHub-зеркало `docs/TOOL_KNOWLEDGE.md`. Не считать наличие файла доказательством доступа из Cursor. При расхождении актуальные правила и решения владельца на GitHub имеют приоритет. Исторический PASS ограничен своим fixture, версией и условиями; текущий результат читать в current_package.
+Это практическая справочная база проверенных маршрутов, а не очередь работ и не разрешение на новые операции. Перед работой прочитать актуальные [AGENT_START](https://github.com/zukera2-stack/STALKER-Zone80/blob/main/AGENT_START.md), AGENTS.md, docs/PROJECT_STATE.yaml (current_package), [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), docs/GO_NOGO.md и нужный профильный skill. Все относительные пути в этом справочнике относятся к GitHub-репозиторию. Если библиотека недоступна локальному агенту, использовать GitHub-зеркало `docs/TOOL_KNOWLEDGE.md`. Не считать наличие файла доказательством доступа из Cursor. При расхождении актуальные правила и решения владельца на GitHub имеют приоритет. Исторический PASS ограничен своим fixture, версией и условиями; текущий результат читать в current_package.
 
 ## 1. Маршрутизатор инструментов
 | Задача | Инструмент | Где искать подробности |
