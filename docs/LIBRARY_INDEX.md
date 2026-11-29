@@ -70,3 +70,5 @@ Start with AGENT_START and current draft PR HEAD. If authorized, browse personal
 Обновление 29.11.2026: база знаний дополнена native GRM satellite seam probe (commit b1b241190f65f63d642d55ac7ea70b3ff97eaff7). Library snapshot заменён по прежнему пути, 21956 B, SHA256 экспортированного snapshot c30f9a5a0ee06cc5c44c55834a19fadcb2f9a627d9cc5742f8a5976d85330a7b; upload и совпадение полного текста с GitHub проверены.
 
 Обновление 29.11.2026: добавлен общий WGC tool по пути владельца (commit 0a474d88759f08a1ab3781e58da3cd6af548484e). Library snapshot заменён по прежнему пути, 25128 B, SHA256 экспортированного snapshot 2e4c244896afe2a8e33193bc421cdc4f155d127e857415874c70b04d9ee7b6ea; upload и совпадение полного текста с GitHub проверены.
+
+Обновление 29.11.2026: добавлен native TIFF probe и actual WGC TB (commit 0f5f923a94ef1a62fa3135475c2c109de0457008). Library snapshot заменён по прежнему пути, 26135 B, SHA256 1652abe4d481c273f1a6f6850d7bcb2447542de64599d00b241fc2b50514ded2; upload и совпадение полного текста с GitHub проверены.
