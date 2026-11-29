@@ -1,5 +1,13 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using BIS.PBO;
+using BIS.Core.Config;
+using GameRealisticMap;
+using GameRealisticMap.ManMade.Places;
+using GameRealisticMap.Nature.Ocean;
+using GameRealisticMap.ElevationModel;
+using GameRealisticMap.Nature.Weather;
+using Pmad.HugeImages.Storage;
 using System.Text.Json.Nodes;
 using System.Reflection;
 using System.Text;
@@ -22,12 +30,14 @@ static IEnumerable<string> Paths(JsonElement e) {
 }
 try {
  // Historical v03 invocation stays byte-compatible. Explicit v04 review only.
+ bool reviewPbo=args.Length==6&&args[0]=="--review-pbo-deps";
+ bool reviewWorld=args.Length==4&&args[0]=="--review-world-config";
  bool bindIce=args.Length==7&&args[0]=="--bind-v04-ice";
  bool reviewV04=(args.Length==3&&args[0]=="--review-v04")||bindIce;
- Check(args.Length==2||reviewV04,"Expected historical v03 paths, --review-v04 config modelinfo, or --bind-v04-ice config modelinfo co nopx preview-tga output");
- int offset=reviewV04?1:0;
+ Check(args.Length==2||reviewV04||reviewWorld||reviewPbo,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
+ int offset=reviewV04||reviewWorld||reviewPbo?1:0;
  var config=File.ReadAllBytes(args[offset]); var cache=File.ReadAllBytes(args[offset+1]);
- var expectedConfig=reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
+ var expectedConfig=reviewWorld||reviewPbo?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
  Check(Hash(config)==expectedConfig,"config hash");
  Check(Hash(cache)=="1177ec6d4618f198bd40f79880d3434ecbd7e0b8414881e23159c3e2a4cd9e94","cache hash");
  using var json=JsonDocument.Parse(cache); using var cfg=JsonDocument.Parse(config);
@@ -61,6 +71,14 @@ try {
   Check(cfg.RootElement.GetProperty("BaseWorldName").GetString()=="CAWorld"&&cfg.RootElement.GetProperty("BaseDependency").GetString()=="A3_Map_Data","v04 base");
   var definitions=cfg.RootElement.GetProperty("Materials").GetProperty("Definitions");
   Check(definitions.EnumerateArray().All(d=>!d.TryGetProperty("Data",out var data)||data.ValueKind==JsonValueKind.Null),"stock material Data must be absent/null");
+ }
+ if(reviewPbo) {
+  ReviewPbo(args,config);
+  return 0;
+ }
+ if(reviewWorld) {
+  ReviewWorld(args,assets,config);
+  return 0;
  }
  if(bindIce) {
   BindIce(args,config,cache,assets,selected,requested);
@@ -137,14 +155,197 @@ static void BindIce(string[] args,byte[] config,byte[] cache,Arma3Assets baselin
  Save("binding-review.json",JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
  Console.WriteLine(JsonSerializer.Serialize(report));
 }
+
+static void ReviewWorld(string[] args,Arma3Assets assets,byte[] config) {
+ var output=Path.GetFullPath(args[3]);
+ Check(Path.GetFileName(output)=="world-config-export"&&String.Equals(Path.GetDirectoryName(output),Directory.GetCurrentDirectory(),StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(output)&&!File.Exists(output),"fresh own world review output required");
+ Check(assets.BaseWorldName=="CAWorld"&&assets.BaseDependency=="A3_Map_Data"&&assets.Dependencies.Count==0,"own base/dependency contract");
+ var defs=assets.Materials.Definitions;
+ var ice=defs.Single(d=>d.Usages.SequenceEqual(new[]{TerrainMaterialUsage.IceSurface}));
+ Check(defs.Count==11&&defs.Sum(d=>d.Usages.Length)==16&&defs.Count(d=>d.Data!=null)==1&&ice.Data?.Format==TerrainMaterialDataFormat.PAA&&ice.Surface?.Name=="Zone80Ice","owned profile contract");
+ // This is a config-only synthetic fixture at the approved world SIZE, never a new map/sector.
+ // No real geography, acquisition, builders, WRP or game. Any unexpected context access throws.
+ var map=new WorldReviewMap();
+ var area=TerrainAreaUTM.CreateFromSouthWest(new CoordinateSharp.Coordinate(0.5,3.0),20,4096);
+ Check(area.SizeInMeters==81920&&map.SizeInMeters==81920,"one-world size");
+ var writer=new ReviewWriter(true);var context=new WorldReviewContext();
+ var type=typeof(Arma3Assets).Assembly.GetType("GameRealisticMap.Arma3.GameEngine.GameConfigGenerator",true)!;
+ var generator=Activator.CreateInstance(type,assets,writer)??throw new InvalidDataException("native generator constructor");
+ type.GetMethod("Generate",BindingFlags.Public|BindingFlags.Instance)!.Invoke(generator,new object[]{map,context,area});
+ string Text(string name)=>Encoding.UTF8.GetString(writer.Files[@"zone80\"+name].ToArray());
+ var expected=new[]{"config.cpp","mapinfos.hpp","names.hpp","ace-weather.hpp","clutter.hpp","surfaces.hpp","grma3-dependencies.json"};
+ Check(writer.Files.Keys.ToHashSet().SetEquals(expected.Select(x=>@"zone80\"+x)),"exact native world config outputs");
+ var main=Text("config.cpp");var infos=Text("mapinfos.hpp");var surf=Text("surfaces.hpp");var clutter=Text("clutter.hpp");
+ Check(main.Contains("class zone80: CAWorld")&&main.Contains("class arm_zone80")&&main.Contains("class CAWorld;")&&main.Contains("worldName = \"zone80\\zone80.wrp\""),"native world class and own world path");
+ Check(System.Text.RegularExpressions.Regex.IsMatch(main,@"requiredAddons\[\]\s*=\s*\{\s*""A3_Map_Data""\s*\};"),"measured base-only native requiredAddons");
+ Check(!main.Contains("arm_centraleurope")&&!main.Contains("arm_world_centraleurope")&&!main.Contains("z\\arm"),"forbidden base excluded");
+ Check(infos.Contains("mapSize=81920;")&&infos.Contains("enableTerrainSynth = 0;"),"synthetic config world size and no outer elevation");
+ Check(Text("names.hpp")==""&&Text("ace-weather.hpp")==""&&Text("grma3-dependencies.json")=="[]","explicit empty fixture inputs; no third-party mod list");
+ foreach(var inc in new[]{"names.hpp","clutter.hpp","mapinfos.hpp","ace-weather.hpp","surfaces.hpp"})Check(System.Text.RegularExpressions.Regex.IsMatch(main,@"#include\s*"""+System.Text.RegularExpressions.Regex.Escape(inc)+@""""),"native include "+inc);
+ Check(surf.Contains("class Zone80Ice : Default")&&System.Text.RegularExpressions.Regex.Matches(surf,@"class\s+\w+\s*:\s*Default").Count==1&&!surf.Contains("arm_ice"),"own surface only");
+ var characters=defs.Where(d=>d.Surface!=null).SelectMany(d=>d.Surface!.Character).ToArray();
+ Check(characters.Length==35&&characters.Select(c=>c.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count()==35,"profile unique clutter names");
+ var classes=System.Text.RegularExpressions.Regex.Matches(clutter,@"class\s+(\w+)\s*:\s*DefaultClutter").Select(m=>m.Groups[1].Value).ToHashSet(StringComparer.OrdinalIgnoreCase);
+ Check(classes.SetEquals(characters.Select(c=>c.Name)),"generated local clutter names");
+ foreach(var c in characters)Check(clutter.Contains(c.Model.Path,StringComparison.OrdinalIgnoreCase),"generated local clutter model "+c.Name);
+ Check(context.Reads.OrderBy(x=>x).SequenceEqual(new[]{"CitiesData","CitiesData","ElevationOutOfBoundsData","OceanData","WeatherData"}),"bounded data access: "+string.Join(",",context.Reads));
+ // Output after native generation and all bounded review checks succeeded. No stub .wrp or PBO.
+ Directory.CreateDirectory(output);
+ foreach(var kv in writer.Files) {
+  var p=Path.Combine(output,kv.Key);
+  Directory.CreateDirectory(Path.GetDirectoryName(p)!);
+  using var f=new FileStream(p,FileMode.CreateNew);f.Write(kv.Value.ToArray());
+ }
+ var report=new{status="NATIVE_WORLD_CONFIG_FIXTURE_PASS_REVIEW_ONLY",approved_for_generation=false,profile_sha256=Hash(config),native_world_size=81920,synthetic_geography=true,native_outputs=writer.Files.ToDictionary(k=>k.Key,k=>Hash(k.Value.ToArray())),native_required_addons=new[]{"A3_Map_Data"},dependency_count=assets.Dependencies.Count,clutter_classes=classes.Count,stock_global_surface_definitions=0,own_global_surface_definitions=1,required_addons_closure="PARTIAL_NOT_PRODUCTION",stock_character_inheritance="NOT_RUN",runtime="NOT_RUN",generation="FORBIDDEN",context_reads=context.Reads};
+ using(var f=new FileStream(Path.Combine(output,"world-config-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(report));
+}
+
+static void ReviewPbo(string[] args,byte[] config) {
+ // Only official archive headers / CfgPatches metadata, not surface/character
+ // comparison, extraction, P3D/RVMAT content, game execution or P: writes.
+ const string priorHash="9ac0bc4d69fc0fcad0aa8e44b8fa5db02c9a4d6ec9e16fc179cef324427d9d9c";
+ var priorBytes=File.ReadAllBytes(args[3]);Check(Hash(priorBytes)==priorHash,"exact prior audit manifest");
+ using var prior=JsonDocument.Parse(priorBytes);using var profile=JsonDocument.Parse(config);
+ var game=Path.GetFullPath(args[4]);var output=Path.GetFullPath(args[5]);
+ Check(File.Exists(Path.Combine(game,"arma3_x64.exe")),"installed game");
+ Check(Path.GetFileName(output)=="pbo-dependency-export"&&String.Equals(Path.GetDirectoryName(output),Directory.GetCurrentDirectory(),StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(output)&&!File.Exists(output),"fresh own dependency output required");
+ // Native PboFileSystem uses the official platform archive directories; no mods or Contact.
+ var gamePaths=PboFileSystem.GetArma3Paths(game).Where(Directory.Exists).ToArray();
+ Check(gamePaths.Length>0&&gamePaths.All(p=>!Path.GetFileName(p).Equals("Contact",StringComparison.OrdinalIgnoreCase)),"official archive roots only");
+ var fs=new PboFileSystem(gamePaths,Array.Empty<string>());
+ IEnumerable<string> Leaves(JsonElement e) {
+  if(e.ValueKind==JsonValueKind.String) {
+   var v=e.GetString()!;
+   if(new[]{".p3d",".paa",".rvmat"}.Any(s=>v.EndsWith(s,StringComparison.OrdinalIgnoreCase)))yield return v.ToLowerInvariant();
+  } else if(e.ValueKind==JsonValueKind.Array) {
+   foreach(var a in e.EnumerateArray())foreach(var x in Leaves(a))yield return x;
+  } else if(e.ValueKind==JsonValueKind.Object) {
+   foreach(var a in e.EnumerateObject())foreach(var x in Leaves(a.Value))yield return x;
+  }
+ }
+ var leaves=Leaves(profile.RootElement).ToHashSet(StringComparer.OrdinalIgnoreCase);
+ var stock=leaves.Where(p=>p.StartsWith(@"a3\")).OrderBy(p=>p,StringComparer.Ordinal).ToArray();
+ var own=leaves.Except(stock,StringComparer.OrdinalIgnoreCase).ToHashSet();
+ Check(stock.Length==201&&own.SetEquals(new[]{@"{pboprefix}\data\gdt\zone80_ice_co.paa",@"{pboprefix}\data\gdt\zone80_ice_nopx.paa"}),"reviewed resource reference set");
+ var owners=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);var missing=new List<string>();
+ string Rel(string p) {
+  var rel=Path.GetRelativePath(game,Path.GetFullPath(p));
+  Check(!Path.IsPathRooted(rel)&&!rel.StartsWith(".."+Path.DirectorySeparatorChar)&&rel!="..","archive containment");
+  return rel.Replace('\\','/');
+ }
+ foreach(var leaf in stock) {
+  var pbo=fs.GetPboFile(leaf);
+  if(pbo==null)missing.Add(leaf);
+  else owners.Add(leaf,Rel(pbo));
+ }
+ // Read only exact CfgPatches declarations for these selected archives and the
+ // 28 named unresolved candidates. Retain the old audit's static evidence.
+ var requested=prior.RootElement.GetProperty("direct_asset_patch_candidates").EnumerateObject().Select(x=>x.Name).OrderBy(n=>n,StringComparer.OrdinalIgnoreCase).ToArray();
+ var unresolved=prior.RootElement.GetProperty("closure").GetProperty("unresolved_local_names").EnumerateArray().Select(e=>e.GetString()!).ToArray();
+ Check(requested.Length==34&&unresolved.Length==28,"prior review scope");
+ var files=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var configClasses=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var leafConfigs=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ var noNearestConfig=new List<string>();
+ // Exact filename candidates for the unresolved names; no broad config read.
+ var roots=gamePaths.Concat(new[]{Path.Combine(game,"Tacops")}.Where(Directory.Exists)).Distinct(StringComparer.OrdinalIgnoreCase);
+ var inventory=roots.SelectMany(p=>Directory.EnumerateFiles(p,"*.pbo",SearchOption.AllDirectories)).GroupBy(p=>Path.GetFileNameWithoutExtension(p),StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.ToArray(),StringComparer.OrdinalIgnoreCase);
+ var archivePaths=owners.Values.Distinct(StringComparer.OrdinalIgnoreCase).ToHashSet(StringComparer.OrdinalIgnoreCase);
+ foreach(var patch in unresolved) {
+  Check(patch.StartsWith("a3_",StringComparison.OrdinalIgnoreCase),"unresolved A3 patch only");
+  if(inventory.TryGetValue(patch.Substring(3),out var candidates)&&candidates.Length==1)archivePaths.Add(Rel(candidates[0]));
+ }
+ var declaredBy=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+ var required=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var errors=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ foreach(var rel in archivePaths.OrderBy(p=>p,StringComparer.OrdinalIgnoreCase)) {
+  try {
+   using var pbo=new PBO(Path.Combine(game,rel));
+   // Use actual owner archive prefix plus exact nearest config.bin entry,
+   // not the extracted P: directory and not a scan of unrelated configurations.
+   var entries=pbo.Files.Where(e=>Path.GetFileName(e.FileName).Equals("config.bin",StringComparison.OrdinalIgnoreCase))
+    .GroupBy(e=>e.FileName,StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.ToArray(),StringComparer.OrdinalIgnoreCase);
+   var selectedConfigs=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   if(entries.ContainsKey("config.bin"))selectedConfigs.Add("config.bin");
+   var prefix=pbo.Prefix.TrimEnd('\\')+"\\";
+   foreach(var leaf in owners.Where(kv=>kv.Value.Equals(rel,StringComparison.OrdinalIgnoreCase)).Select(kv=>kv.Key)) {
+    if(!leaf.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)){noNearestConfig.Add(leaf);continue;}
+    var inner=leaf.Substring(prefix.Length);
+    var dir=Path.GetDirectoryName(inner)??"";
+    string? nearest=null;
+    while(true) {
+     var name=dir.Length==0?"config.bin":dir+"\\config.bin";
+     if(entries.ContainsKey(name)){nearest=name;break;}
+     if(dir.Length==0)break;
+     dir=Path.GetDirectoryName(dir)??"";
+    }
+    if(nearest==null){noNearestConfig.Add(leaf);continue;}
+    selectedConfigs.Add(nearest);
+    leafConfigs.Add(leaf,rel+"#"+nearest);
+   }
+   var archiveClasses=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   foreach(var entryName in selectedConfigs.OrderBy(n=>n,StringComparer.OrdinalIgnoreCase)) {
+    var locator=rel+"#"+entryName;
+    try {
+     Check(entries[entryName].Length==1,"unique config entry");
+     var cfg=entries[entryName][0].ReadAsConfig();
+     var patches=cfg?.Root.GetClass("CfgPatches");
+     if(patches==null){errors.Add(locator,"NO_CFGPATCHES");continue;}
+     var classes=patches.Entries.OfType<ParamClass>().ToArray();
+     configClasses.Add(locator,classes.Select(c=>c.Name).ToArray());
+     foreach(var c in classes) {
+      archiveClasses.Add(c.Name);
+      if(!declaredBy.TryGetValue(c.Name,out var a))declaredBy[c.Name]=a=new();
+      a.Add(locator);
+      if(requested.Contains(c.Name,StringComparer.OrdinalIgnoreCase)||unresolved.Contains(c.Name,StringComparer.OrdinalIgnoreCase)) {
+       if(!required.ContainsKey(c.Name))required.Add(c.Name,c.GetArray<string>("requiredAddons")??Array.Empty<string>());
+      }
+     }
+    } catch(Exception ex){errors[locator]=ex.GetType().Name;}
+   }
+   files.Add(rel,archiveClasses.OrderBy(n=>n,StringComparer.OrdinalIgnoreCase).ToArray());
+  } catch(Exception ex){errors[rel]=ex.GetType().Name;}
+ }
+ object[] Rows(IEnumerable<string> names)=>names.Select(n=>(object)new{name=n,providers=declaredBy.TryGetValue(n,out var p)?p.ToArray():Array.Empty<string>(),requiredAddons=required.TryGetValue(n,out var req)?req:Array.Empty<string>()}).ToArray();
+ int Unique(IEnumerable<string> names)=>names.Count(n=>declaredBy.TryGetValue(n,out var p)&&p.Count==1);
+ var report=new{status="PBO_METADATA_REVIEW_ONLY",approved_for_generation=false,profile_sha256=Hash(config),prior_audit_sha256=Hash(priorBytes),stock_references=stock.Length,stock_resolved=owners.Count,stock_missing=missing,stock_archives=owners.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count(),native_archive_metadata_errors=errors,actual_owners=owners,archive_patch_classes=files,config_patch_classes=configClasses,nearest_leaf_configs=leafConfigs,missing_nearest_config=noNearestConfig,direct_patch_names=requested.Length,direct_unique=Unique(requested),direct=Rows(requested),previously_unresolved_names=unresolved.Length,previously_unresolved_unique=Unique(unresolved),previously_unresolved=Rows(unresolved),stock_surface_character_inheritance="NOT_RUN",p3d_rvmat_transitive="NOT_RUN",entitlement="NOT_RUN",runtime="NOT_RUN",generation="FORBIDDEN"};
+ Directory.CreateDirectory(output);
+ using(var f=new FileStream(Path.Combine(output,"pbo-dependency-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.stock_references,report.stock_resolved,report.stock_missing,report.stock_archives,report.native_archive_metadata_errors,nearest_config_count=leafConfigs.Count,missing_nearest_config=noNearestConfig,selected_config_count=configClasses.Count,report.direct_patch_names,report.direct_unique,report.previously_unresolved_names,report.previously_unresolved_unique,report.generation}));
+}
+sealed class WorldReviewMap:IArma3MapConfig {
+ public float SizeInMeters=>81920;public int TileSize=>512;public double Resolution=>10;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80";public float FakeSatBlend=>0;public string WorldName=>"zone80";public bool UseColorCorrection=>false;
+}
+sealed class WorldReviewContext:IContext {
+ public List<string> Reads{get;}=new();
+ public T GetData<T>(IProgressScope? parentScope=null) where T:class {
+  Reads.Add(typeof(T).Name);
+  object value;
+  if(typeof(T)==typeof(CitiesData))value=new CitiesData(new());
+  else if(typeof(T)==typeof(OceanData))value=new OceanData(new(),new(),false);
+  else if(typeof(T)==typeof(ElevationOutOfBoundsData))value=new ElevationOutOfBoundsData(Array.Empty<ElevationMinMax>());
+  else if(typeof(T)==typeof(WeatherData))value=new WeatherData(null);
+  else throw new InvalidDataException("unexpected synthetic config data access "+typeof(T).Name);
+  return (T)value;
+ }
+ public Task<T> GetDataAsync<T>(IProgressScope? parentScope=null) where T:class=>Task.FromResult(GetData<T>(parentScope));
+ public IEnumerable<T> GetOfType<T>() where T:class=>throw new NotSupportedException();
+ public IHugeImageStorage HugeImageStorage=>throw new NotSupportedException();
+}
 sealed class IceReviewMap:IArma3MapConfig{
  public float SizeInMeters=>10240;public int TileSize=>512;public double Resolution=>10;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80";public float FakeSatBlend=>0;public string WorldName=>"zone80";public bool UseColorCorrection=>false;
 }
 sealed class ReviewWriter:IGameFileSystemWriter{
+ private readonly bool worldConfig;
+ public ReviewWriter(bool worldConfig=false){this.worldConfig=worldConfig;}
  public Dictionary<string,MemoryStream> Files{get;}=new(StringComparer.OrdinalIgnoreCase);
  public void CreateDirectory(string p){if(p!=@"zone80"&&p!=@"zone80\data\gdt")throw new InvalidDataException("unexpected directory "+p);}
  public Stream Create(string p){
-  if(p!=@"zone80\data\gdt\zone80_ice_co.paa"&&p!=@"zone80\data\gdt\zone80_ice_nopx.paa"&&p!=@"zone80\surfaces.hpp"&&p!=@"zone80\clutter.hpp")throw new InvalidDataException("unexpected output "+p);
+  if(worldConfig) {
+   if(!new[]{@"zone80\config.cpp",@"zone80\mapinfos.hpp",@"zone80\names.hpp",@"zone80\ace-weather.hpp",@"zone80\clutter.hpp",@"zone80\surfaces.hpp",@"zone80\grma3-dependencies.json"}.Contains(p,StringComparer.Ordinal))throw new InvalidDataException("unexpected world config output "+p);
+  }
+  else if(p!=@"zone80\data\gdt\zone80_ice_co.paa"&&p!=@"zone80\data\gdt\zone80_ice_nopx.paa"&&p!=@"zone80\surfaces.hpp"&&p!=@"zone80\clutter.hpp")throw new InvalidDataException("unexpected output "+p);
   var m=new MemoryStream();Files.Add(p,m);return m;
  }
  public void WriteTextFile(string p,string text){using var s=Create(p);s.Write(Encoding.UTF8.GetBytes(text));}

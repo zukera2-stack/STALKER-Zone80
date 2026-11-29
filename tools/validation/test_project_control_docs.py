@@ -244,6 +244,28 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for marker in ("--bind-v04-ice", "TerrainMaterialDataFormat.PAA", "UnpackEmbeddedFiles", "MaterialConfigGenerator.GenerateConfigFiles", "ImageryCompiler.MakeRvMat", "Zone80Ice", "approved_for_generation=false", "native output whitelist"):
             self.assertIn(marker, parser)
 
+    def test_owned_ice_installed_dependencies_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.dependencies.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["native_required_addons_emitted"], ["A3_Map_Data"])
+        self.assertEqual((m["stock_references"], m["native_archive_owners"], m["selected_config_count"]), (201, 24, 76))
+        self.assertEqual(len(m["direct_required_addons_candidate"]), 34)
+        self.assertEqual(sum(r["leaf_count"] for r in m["direct_required_addons_candidate"]), 201)
+        self.assertEqual(len(m["formerly_unresolved_declared_classes"]), 28)
+        self.assertTrue(all(len(r["providers"]) == 1 for r in m["direct_required_addons_candidate"] + m["formerly_unresolved_declared_classes"]))
+        self.assertTrue(m["world_config_fixture"]["synthetic_geography"])
+        self.assertEqual(len(m["world_config_fixture"]["native_outputs"]), 7)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        state = read("docs/PROJECT_STATE.yaml")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), state)
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--review-world-config", "--review-pbo-deps", "PboFileSystem", "ReadAsConfig", "nearest_leaf_configs", "PBO_METADATA_REVIEW_ONLY"):
+            self.assertIn(marker, parser)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

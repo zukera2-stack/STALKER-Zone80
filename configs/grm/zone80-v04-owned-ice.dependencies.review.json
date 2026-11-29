@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "status": "DIRECT_INSTALLED_PBO_METADATA_PASS_RUNTIME_PARTIAL",
+  "approved_for_generation": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "previous_review_manifest_sha256": "9ac0bc4d69fc0fcad0aa8e44b8fa5db02c9a4d6ec9e16fc179cef324427d9d9c",
+  "native_world_config_receipt_sha256": "daf357a39948452715e0544110748e74959f0476930b29ba6bccf0b812b10cb4",
+  "native_pbo_review_receipt_sha256": "fa63dfc7189ae9adbe1eecdfce3dadb953d29a98c2191d5485ccbcb3f6f21fb1",
+  "evidence_scope": "Read-only official platform archives, no Workshop/Contact roots, native GRM PboFileSystem and BIS.PBO.ReadAsConfig; actual lookup owner and nearest config.bin, no stock data extraction. Uniqueness is within selected configuration records, not all installed archives.",
+  "stock_references": 201,
+  "native_archive_owners": 24,
+  "selected_archive_count": 52,
+  "selected_config_count": 76,
+  "native_required_addons_emitted": [
+    "A3_Map_Data"
+  ],
+  "direct_required_addons_candidate": [
+    {
+      "name": "A3_Map_Data",
+      "providers": [
+        "Addons/map_data.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F",
+        "A3_Roads_F",
+        "A3_Structures_F"
+      ],
+      "leaf_count": 8
+    },
+    {
+      "name": "A3_Map_Data_Exp",
+      "providers": [
+        "Expansion/Addons/map_data_exp.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Map_Data"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Map_Enoch_Data",
+      "providers": [
+        "Enoch/Addons/map_enoch_data.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Map_Enoch"
+      ],
+      "leaf_count": 10
+    },
+    {
+      "name": "A3_Plants_F",
+      "providers": [
+        "Addons/plants_f.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F"
+      ],
+      "leaf_count": 9
+    },
+    {
+      "name": "A3_Props_F_Enoch_Civilian_Camping",
+      "providers": [
+        "Enoch/Addons/props_f_enoch.pbo#civilian\\camping\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Props_F_Enoch_Civilian"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Roads_F",
+      "providers": [
+        "Addons/roads_f.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F"
+      ],
+      "leaf_count": 12
+    },
+    {
+      "name": "A3_Rocks_F_Enoch",
+      "providers": [
+        "Enoch/Addons/rocks_f_enoch.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Enoch"
+      ],
+      "leaf_count": 7
+    },
+    {
+      "name": "A3_Rocks_F_Sharp",
+      "providers": [
+        "Addons/rocks_f.pbo#sharp\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Rocks_F"
+      ],
+      "leaf_count": 9
+    },
+    {
+      "name": "A3_Structures_F_Argo_Cultural_Statues",
+      "providers": [
+        "Argo/Addons/structures_f_argo.pbo#cultural\\statues\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Argo_Cultural"
+      ],
+      "leaf_count": 3
+    },
+    {
+      "name": "A3_Structures_F_Argo_Industrial_Agriculture",
+      "providers": [
+        "Argo/Addons/structures_f_argo.pbo#industrial\\agriculture\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Argo_Industrial"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Bridges",
+      "providers": [
+        "Addons/structures_f.pbo#bridges\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F"
+      ],
+      "leaf_count": 3
+    },
+    {
+      "name": "A3_Structures_F_Civ_Dead",
+      "providers": [
+        "Addons/structures_f.pbo#civ\\dead\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Civ"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_Civ_InfoBoards",
+      "providers": [
+        "Addons/structures_f.pbo#civ\\infoboards\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Civ"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Civ_Lamps",
+      "providers": [
+        "Addons/structures_f.pbo#civ\\lamps\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Civ"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_Civ_Statues",
+      "providers": [
+        "Addons/structures_f.pbo#civ\\statues\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Civ"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Civilian_Accessories",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_civilian.pbo#accessories\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Civilian"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Cultural_Calvary_03",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_cultural.pbo#calvary_03\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Cultural"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Cultural_Calvary_04",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_cultural.pbo#calvary_04\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Cultural"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Cultural_Statues",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_cultural.pbo#statues\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Cultural"
+      ],
+      "leaf_count": 3
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Infrastructure_Bridges",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_infrastructure.pbo#bridges\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Infrastructure"
+      ],
+      "leaf_count": 6
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Infrastructure_Railways",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch_infrastructure.pbo#railways\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Infrastructure"
+      ],
+      "leaf_count": 9
+    },
+    {
+      "name": "A3_Structures_F_Enoch_Walls_Brick",
+      "providers": [
+        "Enoch/Addons/structures_f_enoch.pbo#walls\\brick\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Enoch_Walls"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_EPB_Civ_Garbage",
+      "providers": [
+        "Addons/structures_f_epb.pbo#civ\\garbage\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Civ_Garbage",
+        "A3_Structures_F_EPB"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_EPC_Civ_Accessories",
+      "providers": [
+        "Addons/structures_f_epc.pbo#civ\\accessories\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_EPB_Civ_Accessories",
+        "A3_Structures_F_EPC"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_EPC_Civ_Garbage",
+      "providers": [
+        "Addons/structures_f_epc.pbo#civ\\garbage\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_EPB_Civ_Garbage",
+        "A3_Structures_F_EPC"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Exp_Civilian_Accessories",
+      "providers": [
+        "Expansion/Addons/structures_f_exp_civilian.pbo#accessories\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Exp_Civilian"
+      ],
+      "leaf_count": 5
+    },
+    {
+      "name": "A3_Structures_F_Exp_Data",
+      "providers": [
+        "Expansion/Addons/structures_f_exp_data.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Exp"
+      ],
+      "leaf_count": 6
+    },
+    {
+      "name": "A3_Structures_F_Exp_Walls_Hedges",
+      "providers": [
+        "Expansion/Addons/structures_f_exp.pbo#walls\\hedges\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Exp_Walls"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Structures_F_Heli_Civ_Garbage",
+      "providers": [
+        "Heli/Addons/structures_f_heli.pbo#civ\\garbage\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Heli"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Mil_Flags",
+      "providers": [
+        "Addons/structures_f_mil.pbo#flags\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F_Mil"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Structures_F_Walls",
+      "providers": [
+        "Addons/structures_f.pbo#walls\\config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Structures_F"
+      ],
+      "leaf_count": 2
+    },
+    {
+      "name": "A3_Vegetation_F_Argo",
+      "providers": [
+        "Argo/Addons/vegetation_f_argo.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Argo"
+      ],
+      "leaf_count": 1
+    },
+    {
+      "name": "A3_Vegetation_F_Enoch",
+      "providers": [
+        "Enoch/Addons/vegetation_f_enoch.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Enoch"
+      ],
+      "leaf_count": 80
+    },
+    {
+      "name": "A3_Vegetation_F_Exp",
+      "providers": [
+        "Expansion/Addons/vegetation_f_exp.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Exp"
+      ],
+      "leaf_count": 2
+    }
+  ],
+  "formerly_unresolved_declared_classes": [
+    {
+      "name": "a3_dubbing_f",
+      "providers": [
+        "Addons/dubbing_f.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_beta",
+      "providers": [
+        "Addons/dubbing_f_beta.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_bootcamp",
+      "providers": [
+        "Addons/dubbing_f_bootcamp.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Bootcamp"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_epa",
+      "providers": [
+        "Addons/dubbing_f_epa.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_F_Gamma"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_epb",
+      "providers": [
+        "Addons/dubbing_f_epb.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_F_EPA"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_epc",
+      "providers": [
+        "Addons/dubbing_f_epc.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_F_EPB"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_exp",
+      "providers": [
+        "Expansion/Addons/dubbing_f_exp.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Exp"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_gamma",
+      "providers": [
+        "Addons/dubbing_f_gamma.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_F_Beta"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_heli",
+      "providers": [
+        "Heli/Addons/dubbing_f_heli.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Heli"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_jets",
+      "providers": [
+        "Jets/Addons/dubbing_f_jets.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Jets"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_mark",
+      "providers": [
+        "Mark/Addons/dubbing_f_mark.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Mark"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_mp_mark",
+      "providers": [
+        "Mark/Addons/dubbing_f_mp_mark.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Mark"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_orange",
+      "providers": [
+        "Orange/Addons/dubbing_f_orange.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Orange"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_tacops",
+      "providers": [
+        "Tacops/Addons/dubbing_f_tacops.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Tacops"
+      ]
+    },
+    {
+      "name": "a3_dubbing_f_warlords",
+      "providers": [
+        "Addons/dubbing_f_warlords.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Warlords"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f",
+      "providers": [
+        "Addons/dubbing_radio_f.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_data_eng",
+      "providers": [
+        "Addons/dubbing_radio_f_data_eng.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_data_engb",
+      "providers": [
+        "Addons/dubbing_radio_f_data_engb.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_data_gre",
+      "providers": [
+        "Addons/dubbing_radio_f_data_gre.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_data_per",
+      "providers": [
+        "Addons/dubbing_radio_f_data_per.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_data_vr",
+      "providers": [
+        "Addons/dubbing_radio_f_data_vr.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_exp",
+      "providers": [
+        "Expansion/Addons/dubbing_radio_f_exp.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Data_F_Exp"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_exp_data_chi",
+      "providers": [
+        "Expansion/Addons/dubbing_radio_f_exp_data_chi.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F_EXP"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_exp_data_engfre",
+      "providers": [
+        "Expansion/Addons/dubbing_radio_f_exp_data_engfre.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F_EXP"
+      ]
+    },
+    {
+      "name": "a3_dubbing_radio_f_exp_data_fre",
+      "providers": [
+        "Expansion/Addons/dubbing_radio_f_exp_data_fre.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Dubbing_Radio_F_EXP"
+      ]
+    },
+    {
+      "name": "a3_map_altis_data_layers",
+      "providers": [
+        "Addons/map_altis_data_layers.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Map_Altis_Data"
+      ]
+    },
+    {
+      "name": "a3_map_malden_data_layers",
+      "providers": [
+        "Argo/Addons/map_malden_data_layers.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Map_Malden_Data"
+      ]
+    },
+    {
+      "name": "a3_map_stratis_data_layers",
+      "providers": [
+        "Addons/map_stratis_data_layers.pbo#config.bin"
+      ],
+      "requiredAddons": [
+        "A3_Map_Stratis_Data"
+      ]
+    }
+  ],
+  "references_outside_bounded_config_read": [
+    "a3_data_f",
+    "a3_data_f_argo",
+    "a3_data_f_bootcamp",
+    "a3_data_f_enoch",
+    "a3_data_f_exp",
+    "a3_data_f_heli",
+    "a3_data_f_jets",
+    "a3_data_f_mark",
+    "a3_data_f_orange",
+    "a3_data_f_tacops",
+    "a3_data_f_warlords",
+    "a3_map_altis_data",
+    "a3_map_enoch",
+    "a3_map_malden_data",
+    "a3_map_stratis_data",
+    "a3_props_f_enoch_civilian",
+    "a3_structures_f_argo_cultural",
+    "a3_structures_f_argo_industrial",
+    "a3_structures_f_civ",
+    "a3_structures_f_civ_garbage",
+    "a3_structures_f_enoch_walls",
+    "a3_structures_f_epb_civ_accessories",
+    "a3_structures_f_exp_walls"
+  ],
+  "references_outside_scope_note": "Outside these 76 selected configs, not evidence that these classes are absent or a replacement for the earlier 971-config static closure.",
+  "world_config_fixture": {
+    "world_size_m": 81920,
+    "synthetic_geography": true,
+    "native_outputs": {
+      "zone80\\config.cpp": "88bd3ec80a1f5f11bddca1180795a0c79aba7a3069a5cbead74fd3d3d6241d47",
+      "zone80\\mapinfos.hpp": "06b0b67e9bc6453dcd8f7cb63a95af6bb96b4abd98968fe12b511a1c5e111751",
+      "zone80\\names.hpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zone80\\ace-weather.hpp": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zone80\\clutter.hpp": "ff8720b91960ee7058c1a6a99a9f9eee7c816c9cf46d5b2babc9b2e84f69dd46",
+      "zone80\\surfaces.hpp": "59e482935f3fa3a5019fccaa57a3dccf7af3f06025e55452d6586b39589a9d2b",
+      "zone80\\grma3-dependencies.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "clutter_model_bindings": 35,
+    "own_global_surfaces": 1,
+    "stock_global_surfaces": 0,
+    "mod_dependencies": 0
+  },
+  "remaining_gates": {
+    "stock_global_surface_character_providers_and_inheritance": "NOT_RUN",
+    "transitive_p3d_rvmat_dependencies": "NOT_RUN",
+    "full_requiredAddons": "PARTIAL",
+    "clean_client_entitlement_runtime": "NOT_RUN",
+    "production_generation": "FORBIDDEN"
+  },
+  "policy": "Candidate direct list is not the final world requiredAddons. Add verified stock surface/global providers and review transitive dependencies before production. No stock global redefinitions, no third-party mods, no game launch or stage promotion."
+}

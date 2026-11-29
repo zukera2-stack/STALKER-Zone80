@@ -240,3 +240,7 @@ D11 supersedes prior transfer channel. Library root redirect replaced, previous 
 ## 30.11.2026 — own ice material
 
 [Measured native binding and export](map/GRM_CONFIG_PREFLIGHT_V04.md): exact PAA unpack, only unique Zone80Ice surface, unchanged stock clutter, synthetic RVMAT resolved own paths, historical parser modes preserved and three native rejects. Review-only; engine/physics, remaining stock runtime and full generation NOT RUN.
+
+## 30.11.2026 — native world config and installed archive metadata
+
+[Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): synthetic full-size config fixture seven files, 35 local clutter bindings, native base-only requiredAddons. Actual 201 stock references in 24 archives, 76 selected configs, 34 direct and 28 formerly unresolved classes confirmed. [Successor manifest](../configs/grm/zone80-v04-owned-ice.dependencies.review.json) is review-only; global stock inheritance, recursive resource closure and runtime NOT RUN. No real generation.

@@ -89,7 +89,7 @@ owner_decision_2026_11_24:
   auto_merge_authorized: false
 # Authoritative active package; historical sections below retain their original scope/date.
 current_package:
-  date: "2026-11-29"
+  date: "2026-11-30"
   id: "S04_03 production + remaining dependent gates"
   branch: "main"
   draft_pr: null
@@ -187,6 +187,12 @@ current_package:
   target_owned_ice_profile_sha256: "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179"
   target_owned_ice_receipt_sha256: "8746cdcfa1d3122526da6c977319930c8fdd5fa848b3199ddaa13c7fd0108853"
   target_owned_ice_conversion_receipt_sha256: "a69aac8adfaabbc592f2b349465fbaa831007ef554f0c2522c28f23163436b4a"
+  target_world_config_fixture: "PASS native seven files; 81920m synthetic geometry, 35 local clutter bindings, one own surface, no stock globals; native requiredAddons A3_Map_Data only; not production"
+  target_world_config_fixture_receipt_sha256: "daf357a39948452715e0544110748e74959f0476930b29ba6bccf0b812b10cb4"
+  target_pbo_dependency_review: "PASS installed archive metadata only; 201 leaves/24 owner archives, 76 selected config entries, 34/34 direct classes and 28/28 formerly unresolved names; runtime PARTIAL"
+  target_pbo_dependency_review_receipt_sha256: "fa63dfc7189ae9adbe1eecdfce3dadb953d29a98c2191d5485ccbcb3f6f21fb1"
+  target_pbo_dependency_manifest: "configs/grm/zone80-v04-owned-ice.dependencies.review.json"
+  target_pbo_dependency_manifest_sha256: "bc144e6945673f3d9757e8ab4416309119ae4db321371968b9c16dfbbd6fa873"
   v03_disposition: "HISTORICAL_TECHNOLOGY_BASELINE only; not target profile; third-party base rejected by D01/D02"
   stock_native_render_report: "docs/automation/S04_03_STOCK_NATIVE_RENDER.md"
   stock_native_render: "PASS natural-only 1024x1024/10m, 1048576 opaque pixels, 5 native colors, 24 builders once; exact manual/Worker parity, GM height and satellite unchanged; full geography NOT RUN"
@@ -204,7 +210,7 @@ current_package:
   modern_current_sha256: "1f496063744ce5f37061ea653d4f8bf4bd1a4694f88679c747c1f3c0de797c37"
   conveyor_stage2_report: "docs/automation/S04_03_STAGE2_ASSETS.md"
   conveyor_stage2: "PARTIAL; native v03 catalog and stock render measured, v03 baseline only; A3-first v04 target, gameplay placement/runtime NOT RUN"
-  conveyor_stage2_assets: "201/203 loose files on P: nonempty; two ice textures missing; both ZPB prop MLOD SHA match; runtime/placement gates remain"
+  conveyor_stage2_assets: "Historical v03 receipt 201/203; current owned-ice profile 201 stock references located in installed archives, 2 own embedded ice textures native unpack PASS; both ZPB prop MLOD historical SHA match; runtime/placement gates remain"
   conveyor_stage2_current_sha256: "daa5314ed5e11d2d5d5c6e76ffc17d0fc5bc5ee2d5dd2e01b3253d1d05c3fe9f"
   conveyor_stage1_intake_report: "docs/automation/S04_03_STAGE1_INTAKE.md"
   conveyor_stage1_intake: "HISTORICAL XML fixture and known-original recovery code; historical inbox no longer required, real cache miss NOT RUN"
@@ -231,7 +237,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "D01/D02: exact v04 restored; owned ice successor native parser/unpack/surface/RVMAT review PASS. Close remaining stock character/addon/runtime gates and full native config review; keep original v04 immutable, then adapt existing Worker/native layers under separate verified identity. Do not repeat recovery, conversion, base-world research or extend v03."
+  next: "D01/D02: v04 owned-ice profile, native world-config synthetic fixture and installed PBO metadata PASS (201/34/28). Close stock global surface/character provider and inheritance, transitive P3D/RVMAT and requiredAddons/runtime gates; no previously denied comparison retry. Then migrate existing Worker/native layers to verified owned-ice identity. Do not repeat recovery/conversion/metadata or extend v03."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
