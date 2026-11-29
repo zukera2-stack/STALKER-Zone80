@@ -206,3 +206,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### Stage 1 intake wiring 29.11.2026
 [Actual result](automation/S04_03_STAGE1_INTAKE.md): known-source recovery and strict OSM XML intake wired into existing stage1_run.py; four real source HIT, prior GM/GRM SKIP, native reader compile and existing fixture 18/5/0 count readback PASS, actual archive inbox empty BLOCKED_ARCHIVE_MISSING. Repeat exit0, current receipt unchanged. Real archive validation, missing-file restoration and new-source discovery NOT RUN. No other sectors or placement/build.
+
+### Stage 2 native asset gate 29.11.2026
+[Actual result](automation/S04_03_STAGE2_ASSETS.md): owner approved transition despite stage1 archive blocker. Exact reconstructed v03 editor-only hash, native parser 163/11/16/9 and 27 registered generators, no Generate. P: 201/203 loose nonempty, 2 missing ice textures, two ZPB model hash matches. Integrated stage2_run first/repeat exit0, previous GM/GRM SKIP, unchanged receipt, identical logs. Runtime asset release, real geometry, full masks, placement remain NOT RUN. Stage001 PARTIAL.

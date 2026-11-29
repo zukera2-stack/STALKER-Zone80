@@ -15,3 +15,6 @@ Run stage1_geodata.py beside source_cache_run.py and production_resume.py. [Actu
 
 ## Current Stage 1 unified entry
 Use stage1_run.py in existing WorkerV03R1; [actual report](../../../../../docs/automation/S04_03_STAGE1_INTAKE.md). Known-source restoration logic and OSM XML intake wired; native reader existing fixture PASS, empty real inbox BLOCKED_ARCHIVE_MISSING. New acquisition on cache miss not yet executed. Do not recreate raster jobs or substitute current/fixture vectors.
+
+## Stage 2 entry
+Use stage2_run.py in existing WorkerV03R1. See [native asset gate](../../../../../docs/automation/S04_03_STAGE2_ASSETS.md). It calls stage1_run and checks the accepted native catalog and exact resource/transfer candidates. No actual geometry generator calls or production asset approval. Existing editor-only config still has two missing ice textures and runtime dependency gates.
