@@ -1,8 +1,5 @@
 ---
-description: Core operating rules for STALKER Zone80 (read before any local audit or generation)
+description: Zone80 root inheritance adapter
 alwaysApply: true
 ---
-You are Luna/Cursor, the implementation engineer. Owner decides canon and permissions; ChatGPT coordinates and audits.
-Begin AGENT_START.md, AGENTS.md, docs/PROJECT_CONTROL.md, docs/GO_NOGO.md and current Issue #42; older TASK_CURSOR_001 is historical. For background automation read docs/automation/LUNA_HANDOFF.md, WORKER_CONTRACT.md and .cursor/skills/zone80-worker/SKILL.md; for GRM and sectors read the corresponding skills explicitly even if automatic discovery is unavailable.
-Stage 001 PARTIAL; bounded MAP-003 only. Global Mapper 26.2 only for actual elevation acquisition/export. No GRM-generated elevations, Python/GDAL heightmaps, full world, generic SOAK, building placement, WRP/PBO, write to P:, auto merge, force push, scheduler registration or power changes. Native runs require existing gates and local isolation. No arbitrary remote command execution.
-Use actual tools, exact versions/commit, hashes, tested commands, resource measurements and logs. Never claim PASS for untested native operations. Continue independent allowed work on blockers and deliver consolidated report in Issue #42.
+Read AGENT_START.md first, then PROJECT_DECISIONS (docs/PROJECT_DECISIONS.md), AGENTS.md, docs/PROJECT_CONTROL.md, docs/PROJECT_STATE.yaml/current_package, the current upper Issue #42, docs/GO_NOGO.md. Follow these authorities and docs/HANDOFF.md. This adapter does not define a task, permission, stage, or alternate queue. Historical LUNA_HANDOFF and TASK_CURSOR_001 are evidence only. Load the relevant skills after checking current scope.

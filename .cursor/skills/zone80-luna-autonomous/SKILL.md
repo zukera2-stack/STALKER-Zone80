@@ -4,6 +4,9 @@ description: Обязательный автономный цикл исполн
 ---
 # Луна — автономное исполнение v2.1 (2026-11-27)
 
+**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
+
+
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. D01/D02/D08/D09/D10 must be checked first. No additional framework, no repeat accepted results, no production v03. Historical P:/channel exceptions scoped, current AGENTS governs. Исторические checkpoints ниже — справка, не задания.
 **Действующий регламент D11:** [AI_WORKSPACE](../../../docs/AI_WORKSPACE.md). GitHub main и верх Issue #42 — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
 

@@ -1,16 +1,19 @@
 ---
 name: zone80-tb-mouseless
-description: Управление Arma 3 Terrain Builder stable 1.32 и Buldozer из локального Cursor/Codex через PowerShell, Win32 read-only inspection и Windows UI Automation без мыши, клавиатуры или Desktop Commander.
+description: Управление Arma 3 Terrain Builder stable 1.32 и Buldozer из локального Cursor/Codex через PowerShell, Win32 read-only inspection и Windows UI Automation без имитации ввода; канал исполнения наследуется из AGENTS.
 ---
 
 # Terrain Builder без мыши — Zone80
+
+**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
+
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. Production scope S04_03, existing terrain + RGB24 staging import/save PASS; no blind reopen of blocked candidate. P: native, shared cfg read-only, own profiles/IPC/output; no WRP/PBO/real placement. Исторические checkpoints ниже — справка, не задания.
 **Действующий регламент D11:** [AI_WORKSPACE](../../../docs/AI_WORKSPACE.md). GitHub main и верх Issue #42 — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
 
 ## 1. Область применения и приоритет
 
-Применять при работе с Terrain Builder, импортом, экспортом, Save/Reopen, Mapframe и Buldozer. Это узкое дополнение к существующему skill arma3-tools-zone80, не новый конвейер и не новый контракт. Прочитать AGENT_START.md, AGENTS.md, активную Issue #42, ../zone80-luna-autonomous/SKILL.md, ../zone80-map003-gm-tb/SKILL.md и ../arma3-tools-zone80/SKILL.md. Справочник команд: ../arma3-tools-zone80/references/TERRAIN_BUILDER_COMMANDS.md. Приоритет у последнего решения владельца: локальный Cursor/Codex, **не Desktop Commander**, даже если старые инструкции предписывают обратное. Stage001 PARTIAL, текущий допуск TB-RECOVER-02. Не разрешает новые операции сам по себе.
+Применять при работе с Terrain Builder, импортом, экспортом, Save/Reopen, Mapframe и Buldozer. Это узкое дополнение к существующему skill arma3-tools-zone80, не новый конвейер и не новый контракт. Прочитать AGENT_START.md, AGENTS.md, активную Issue #42, ../zone80-luna-autonomous/SKILL.md, ../zone80-map003-gm-tb/SKILL.md и ../arma3-tools-zone80/SKILL.md. Справочник команд: ../arma3-tools-zone80/references/TERRAIN_BUILDER_COMMANDS.md. Каналы и допуск только по AGENTS/D10/D11 и current_package; TB-RECOVER-02 — исторический checkpoint. Не разрешает новые операции сам по себе.
 
 ## 2. Канал управления
 

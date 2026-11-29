@@ -1,4 +1,6 @@
-# Current snapshot, updated only from the cited evidence.
+# Only current_package is the authoritative mutable execution snapshot; top-level routing/target are policy metadata.
+# All legacy pilot/verified/checkpoint/cc* sections are historical or compatibility flags, never executable tasks.
+# Update current_package only from cited evidence; preserve old keys for compatibility.
 # A Draft PR is NOT merged into main and a Windows report is not cloud execution.
 project: STALKER-Zone80
 updated_utc: "2026-11-29"
@@ -16,7 +18,8 @@ authority:
   latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
   main_contains_map_work: true
   integrated_baseline_sha: "306c3b3166daf0f82711645fc155c2752f6243ce"
-  integration_status: "PR #52 and #54 merged; code baseline only, not game release"
+  integration_status: "PR #52, #54 and #55 merged; code baseline only, not game release"
+  management_baseline_sha: "5ece129c25d427aaa3761ae2560b1f9fe1c09f48"
   transfer_policy: "D11: GitHub canonical, Library reference/snapshots, local production and QA; Google Drive retired"
   materials_index: "docs/LIBRARY_INDEX.md"
 target:
@@ -91,7 +94,8 @@ current_package:
   branch: "main"
   draft_pr: null
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
-  roadmap: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
+  roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"
+  functional_breakdown: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
   stage_status: "001 / PARTIAL"
   center_wgs84_lat_lon: [51.4937905766872, 29.92063548501108]
   center_evidence: "Owner Zona.grma3m, SHA256 e4f23c2a349d16332bbc296b35395f497e6ccfd0101b2f3ca819cf8f8b38925a; original 8192*10.875 m, owner accepted preserving center at new target size"
@@ -171,12 +175,14 @@ current_package:
   worker_current_entry: "modern_run.py existing v03 natural-only native baseline; not approved as production profile; migrate to verified A3-first v04 before extending" 
   owner_decisions: "docs/PROJECT_DECISIONS.md"
   target_asset_profile: "A3-first v04; CAWorld/A3_Map_Data already selected and implemented candidate, SHA e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e; EDITOR_ONLY_BLOCKED_FOR_GENERATION; locate/reproduce exact existing candidate; no external runtime dependencies allowed"
+  target_profile_builder: "tools/automation/build_zone80_v04_review.py"
+  target_profile_report: "docs/map/GRM_CONFIG_PREFLIGHT_V04.md"
   v03_disposition: "HISTORICAL_TECHNOLOGY_BASELINE only; not target profile; third-party base rejected by D01/D02"
   stock_native_render_report: "docs/automation/S04_03_STOCK_NATIVE_RENDER.md"
   stock_native_render: "PASS natural-only 1024x1024/10m, 1048576 opaque pixels, 5 native colors, 24 builders once; exact manual/Worker parity, GM height and satellite unchanged; full geography NOT RUN"
   native_render_current_sha256: "73765bcacb8fbc7cb73164427ebc70eb99756dcf6be6f75a0495dedfa5c8bef8"
   worker_script_audit: "docs/automation/ZONE80_WORKER_SCRIPT_AUDIT.md"
-  worker_current_code_sha256: "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baa99fb231a"
+  worker_current_code_sha256: "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a"
   worker_readiness: "PASS native render natural-only; repeat SKIP, legacy surface entry still guarded; release/placement NOT RUN"
   native_route: "Actual existing GRM BuildersCatalog/BuildContext + IdMapRender/SatMapRender via minimal local input bridge; no gentb, custom mask or placement"
   natural_surface_report: "docs/automation/S04_03_NATURAL_SURFACES.md"

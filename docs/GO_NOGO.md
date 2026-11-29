@@ -3,6 +3,10 @@
 **Действующий допуск:** [D05/D09](PROJECT_DECISIONS.md), [terrain_extent](../config/terrain_extent.json), S04_03 10.24 км уже разрешён. G1–G5 от 24.11 — критерии исторического пилота 64²/30м, НЕ текущего тайла. Реальные высоты и спутник S04_03 PASS в своих пределах, combined TB Mapframe/visual/reopen и vanilla v04 runtime ещё pending. Прочие сектора, placement, WRP/PBO и promotion остаются отдельными допусками.
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
 
+## Действующие критерии первого производственного сектора
+
+Критерии, не вторая очередь и не статус: exact grid/datum/source and hash from terrain_extent/current_package; GM-made real height and native imagery QC; exact target GRM profile and dependency/runtime closure; native layer QC; isolated combined TB Mapframe/save/reopen/visual as separately authorized. Full game/placement/other sectors/WRP/PBO require explicit gates. Фактические PASS/NOT RUN только в current_package и ledger. G1–G5 ниже относятся исключительно к историческому пилоту.
+
 ## Status vocabulary
 - **PASS (criterion):** measured **specific criterion** satisfied by reproducible evidence; **НЕ означает GO для Stage**.
 - **GO (stage):** только явное разрешение владельца после отдельной приёмки всей стадии.
@@ -21,19 +25,19 @@
 - Git diff clean of third-party assets, credentials and source datasets; manifest tooling deterministic.
 - Reports include exact commands, SHA, logs, file inventory and unresolved issues.
 
-## Owner-approved mapping pilot (2026-11-24) — NOT a stage promotion
+## Historical owner-approved mapping pilot (2026-11-24) — NOT current authorization
 
-**Issue #35 / MAP-001 may proceed now** despite incomplete Stage 001 inventory. It is a controlled **small real 1–2 km Pripyat data/preview/sandbox** exercise, not Stage 002 GO. The decision explicitly **stops the TB-UIA/SOAK test workstream**: earlier autonomous launch/UIA 203 nodes/50 completed real SOAK cycles suffice for this pilot operationally; a 60-minute SOAK is **NOT PASS** and the old stop cause is **CAUSE_UNKNOWN**. Do not demand another soak or more generic UIA tests as a prerequisite to creating real map data.
+**Historical Issue #35 / MAP-001 permission** despite incomplete Stage 001 inventory. It is a controlled **small real 1–2 km Pripyat data/preview/sandbox** exercise, not Stage 002 GO. The decision explicitly **stops the TB-UIA/SOAK test workstream**: earlier autonomous launch/UIA 203 nodes/50 completed real SOAK cycles suffice for this pilot operationally; a 60-minute SOAK is **NOT PASS** and the old stop cause is **CAUSE_UNKNOWN**. Do not demand another soak or more generic UIA tests as a prerequisite to creating real map data.
 
 MAP-001 uses the owner's existing **Global Mapper 26.2 Pro 64-bit** as its primary GIS processor, subject to local installation/version/license verification; primary DEM/vector data provenance is separate. No buildings or structures are to be placed in Terrain Builder. Google 360 may supply verified source links only, not scraped images or extracted model geometry.
 
 Map-pilot acceptance: documented legally usable DEM/source + actual WGS84 area and sample metadata; a verifiable elevation-and-roads preview plus a *separate* building-footprint GIS catalog (no placement or 3D models); georeferenced coordinate/height control points; and, **only if safely isolated**, a Terrain Builder sandbox import + evidence. If TB cannot be isolated, record GUI import BLOCKED but continue producing the real offline geographic artifact. No bulk data, no copyright-bearing raw assets in Git, no unsaved user project changes. Formal promotion, final CRS/extent/epoch and in-game claims remain separate decisions.
 
-## MAP-003 — отдельные практические ворота (актуальное решение 24.11.2026)
+## Исторические ворота MAP-003 (24.11.2026, НЕ текущие критерии)
 
-**Текущее задание:** [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), [таблица N51E030 и UTM координат](map/MAP_003_GM26_TILES.md). Владелец требует **только Global Mapper Pro 26.2 на локальном Windows для получения/экспорта высот**; ChatGPT поставляет координаты/тайл, не формирует новые DEM/ASC через Python, GDAL или GitHub Actions. [PR #43](https://github.com/zukera2-stack/STALKER-Zone80/pull/43) закрыт без merge. Новая операция GM Online/Data → ASC `NOT RUN` до локального отчёта.
+**Историческое задание 24.11:** [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), [таблица N51E030 и UTM координат](map/MAP_003_GM26_TILES.md). Владелец требует **только Global Mapper Pro 26.2 на локальном Windows для получения/экспорта высот**; ChatGPT поставляет координаты/тайл, не формирует новые DEM/ASC через Python, GDAL или GitHub Actions. [PR #43](https://github.com/zukera2-stack/STALKER-Zone80/pull/43) закрыт без merge. Новая операция GM Online/Data → ASC `NOT RUN` до локального отчёта.
 
-| Gate | **PASS только если…** | Текущий статус |
+| Gate | **PASS только если…** | Исторический статус 24.11 |
 |---|---|---|
 | G1 Source | В реальном GM26.2 указан **фактически доступный** слой, N51E030, фактическое покрытие, datum, license и provenance | **NOT RUN** для нового Online Data; название tile известно |
 | G2 Export | Сам GM26.2 экспортировал новый ASC с process/log/exit (если CLI), SHA и новым sandbox output; не облачная подмена | **NOT RUN** для MAP-003; прежний GM `60×62` PASS только как GIS intermediate |
