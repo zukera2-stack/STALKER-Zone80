@@ -1,23 +1,22 @@
-# Agent instructions: STALKER Zone80
+# AGENTS — обязательный регламент STALKER-Zone80
+29.11.2026. Для ChatGPT, Cursor/Codex и автоматизации.
 
-**First entrypoint: [AGENT_START.md](AGENT_START.md).** Read it before taking any task.\n\nApplies to ChatGPT, Codex, Cursor/Luna and all repository automation. Read README, docs/MASTER_PLAN.md and docs/GO_NOGO.md before modifying code.
+## Приоритет и источники
+Начать с [AGENT_START](AGENT_START.md) и обязательного [PROJECT_DECISIONS](docs/PROJECT_DECISIONS.md). Действующие решения владельца не отменяются старыми отчётами. Сверить ID решения, профиль, SHA и статус до запуска; D01/D02 запрещают возврат к сторонним игровым зависимостям и v03 как целевому профилю. Последнее явное решение владельца действует в пределах своего предмета и правил среды. [PROJECT_CONTROL](docs/PROJECT_CONTROL.md) задаёт навигацию; [PROJECT_STATE](docs/PROJECT_STATE.yaml) — факты и current_package; [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) — задание; [GO_NOGO](docs/GO_NOGO.md) — допуски; [REQUIREMENTS_MATRIX](docs/REQUIREMENTS_MATRIX.md) — требования; [VERIFICATION_LEDGER](docs/VERIFICATION_LEDGER.md) — доказательства. Старые отчёты/планы не расширяют полномочия.
 
-## Mandatory limits
-- Local user mods, extracted PBO contents and GIS source datasets are **read only**. Never mutate, delete, repack or upload them.
-- Never store or push PBO/P3D/PAA, geospatial source rasters, satellite images, proprietary GRM source copies, local absolute paths or credentials.
-- Use only project-owned output/cache paths; report any exception before writing.
-- Never claim a loaded Arma terrain, valid WRP, solved CRS, accurate buildings, or fixed RAM issue without reproducible evidence.
-- Stop at the authorized stage. Stage 001 permits audits and minimal synthetic data tests, not full world generation.
-- Keep three layers explicitly separate: grounded geography, proxy reconstruction, gameplay fiction.
-- Asset license status UNKNOWN implies **no redistribution** and **no automatic approval**. Prefer external dependencies.
-- A user-provided path/name is a search hint, not verification that a local file exists.
+## Исполнение
+ChatGPT ведёт разработку, анализ, код и независимую проверку. Cursor/Codex исполняет локально. Для явно разрешённых владельцем операций текущего Zone80 доступен именно Zukera Desktop Commander как узкое исключение ([решение и факт](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244146735)); другие удалённые каналы не разрешены, запрет/изоляцию не обходить. Проверять доступ, цель, принадлежность процессов. [AI_WORKSPACE](docs/AI_WORKSPACE.md) регулирует передачу; GitHub — код и управление, локальные данные остаются локально до разрешённой проверенной передачи.
+Прочитать [autonomy skill](.cursor/skills/zone80-luna-autonomous/SKILL.md), профильные SKILL.md, README/MASTER_PLAN/GO_NOGO при изменении кода. Существующий Worker и контракты использовать прежде новых. Один пакет результата, одна Issue #42, один сводный отчёт. Не останавливать работу на открытии меню или компиляции; не повторять неизменные PASS; ограниченные безопасные повторы; продолжать независимые ветви.
 
-## Development contract
-- Work on a feature branch. Avoid force pushes; do not merge without stage acceptance.
-- Each task must report commit SHA, changed files, test commands/results, measurements, missing dependencies, and a GO/PARTIAL/NO-GO judgement.
-- Any external acquisition must be recorded with source URL, time, SHA-256, license and coverage before it enters the pipeline.
-- Preserve stable source IDs, seeded procedural generation and deterministic tile ownership.
-- Keep full-world constants in config; do not hardcode a projection before measured control-point tests.
-- Code and tests must run without requiring user-owned Arma tools where possible; platform-specific integration should skip with an explanation.
+## Производство карты
+**Native-first (решение владельца 29.11.2026).** GM формирует геоданные; GRM штатно генерирует игровые слои по уже подготовленным конфигам; Worker только управляет входами, штатным запуском, зависимостями, QC и checkpoint. Не переписывать Default, маски, классификацию, приоритеты и размещение GRM. Перед новым скриптом проверить существующую функцию/CLI/API/конфиг; если нужен мост локального источника, ограничить его передачей данных. [Аудит и действующий вход](docs/automation/ZONE80_WORKER_SCRIPT_AUDIT.md); один поддерживаемый запуск, исторические main не являются задачей. Не запускать stock gentb без проверки всех сетевых/файловых/placement побочных действий. Принятые артефакты не удалять. Современная гражданская география, без точного моделирования чувствительной инфраструктуры.
 
-Work order: docs/TASK_CURSOR_001.md. Project gate: docs/GO_NOGO.md.
+Global Mapper Pro 26.2 x64 — основной GIS: высоты, спутник, векторы, мозаики, геопривязка и нарезка. Новые реальные высоты формирует только GM, не Python/GDAL/CI. GRM генерирует игровые слои на входах GM; ZPB отвечает за уникальные модели и [общий контракт](docs/integration/ZONE80_ZPB_CONTRACT.md). Соблюдать [MINIMAL_DEPENDENCIES](docs/integration/MINIMAL_DEPENDENCIES.md) (A3 + free Enoch + собственные пакеты). Не смешивать фактическую географию, реконструкцию и игровую условность. Максимальная реально доступная разрешённая детализация снимков, source master отдельно, не выдавать апсемплинг за detail. Лицензия GM не предоставляет прав на чужие снимки. Ни автоматической покупки/принятия лицензии, ни массовой загрузки без допуска.
+
+## Неприкосновенные ограничения
+Stage001 PARTIAL; только явно допущенный небольшой реальный GIS пилот, безопасный единичный terrain-only import при закрытых gates и синтетические native проверки. Владелец уже разрешил один S04_03 (10.24 км). Другие сектора, реальное размещение, WRP/PBO, merge и stage promotion требуют отдельного решения. Stable TB 1.32, no Dev branch. File-first, штатные CLI/GMS/API и существующие шаблоны; минимальная semantic UIA только при необходимости и подтверждённой принадлежности окна. Никаких SendKeys/мыши/имитации ввода, внедрения, обхода sandbox/ACL/UAC/лицензий, чужих процессов, принудительного завершения чужих приложений или скрытых jobs. Не менять исходные GIS/игровые ресурсы, принятые артефакты и грязной checkout.
+P: штатный Data Directory/working directory с a3, bin, core, общий P:/buldozer.cfg read-only, не копировать ресурсы и не монтировать диск. Историческая узкая оговорка P:/zone80 только после проверки containment/reparse/необходимости и в рамках отдельного задания; текущий пакет P: writes не разрешает. Профили, GIS, логи и output на D:. Собственный Buldozer допускается параллельно чужому при раздельных профилях/IPC/output и ресурсах; идентифицировать PID/start/exe/parent/argv, native TB Connect с новым pipe, без -noLand, закрывать штатно только свой. При конфликте STOP. Не менять общий cfg.
+Сохранять локальные данные, не публиковать raw PBO/P3D/PAA, закрытые upstream copies, исходные raster/imagery, credentials и абсолютные локальные пути. Проверять источники, дату, license, attribution, CRS/datum и SHA. Не force push, не merge; любые изменения в согласованной feature branch/PR.
+
+## Приёмка
+PASS только измеренного критерия. Отдельно GIS, TB, Buldozer, GRM, Arma; synthetic не real, reported не independently verified. В отчёте: base/head SHA, команда/версии/exit, артефакт/hash, независимый QC, остаток, решение и следующий исполнимый пакет. Если нужен владелец, только минимальное конкретное действие. [Предыдущая полная версия](https://github.com/zukera2-stack/STALKER-Zone80/blob/d5bd547c2bc6fe8802dc0bac3302d9a2c52c074b/AGENTS.md) сохраняется как история.

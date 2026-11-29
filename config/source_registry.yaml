@@ -1,6 +1,50 @@
 schema_version: 1
-datasets: []
-# Add datasets only after permissions, coverage, extraction date, SHA256,
-# URL, vertical/horizontal datum and provenance have been reviewed.
-# Example fields: id, source_url, downloaded_utc, sha256, source_date,
-# license, attribution, spatial_extent_wgs84, rights_review, local_path.
+datasets:
+  - id: copdem-glo30-public-2021-n51e029
+    source_url: "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E029_00_DEM/Copernicus_DSM_COG_10_N51_00_E029_00_DEM.tif"
+    source_date: "2021 release; object last modified 2022-05-09"
+    downloaded_utc: "2026-11-29 (date only)"
+    sha256: "d836cb4dad8295a02e4c8cf486233a48f55642564e794bd87252fad7a6626ac2"
+    source_crs: "EPSG:4326"
+    vertical_datum: "EGM2008 / EPSG:3855 per provider"
+    spatial_extent_wgs84: [29, 51, 30, 52]
+    license: "Copernicus DEM GLO-30 Public free license; attribution conditions apply"
+    attribution: "Use exact source/modified-data attribution required by official Copernicus DEM terms"
+    rights_review: "Reviewed official product terms in P01_COPDEM_PILOT; local first-sector height production only; no publication of raw raster"
+    local_path: "Production/S04_03/Height_4c13134616284ca18e0ee25d07aae0c1/N51E029.tif (relative to project local data root)"
+  - id: copdem-glo30-public-2021-n51e030
+    source_url: "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E030_00_DEM/Copernicus_DSM_COG_10_N51_00_E030_00_DEM.tif"
+    source_date: "2021 release; object last modified 2022-05-09"
+    downloaded_utc: "2026-11-29 (date only; reused original pilot input)"
+    sha256: "8c36a00f0dee9b5092ace65aefff6888d32f978a8b6f582e949b31c070970380"
+    source_crs: "EPSG:4326"
+    vertical_datum: "EGM2008 / EPSG:3855 per provider"
+    spatial_extent_wgs84: [30, 51, 31, 52]
+    license: "Copernicus DEM GLO-30 Public free license; attribution conditions apply"
+    attribution: "Use exact source/modified-data attribution required by official Copernicus DEM terms"
+    rights_review: "Reused hash-verified input, reviewed P01_COPDEM_PILOT; first-sector height production only"
+    local_path: "P01_COPDEM_be0c722e9cd84473b9faa6e99cb66e8b/source.tif (relative to project local data root)"
+
+  - id: sentinel2-s2b-t35uqt-20210815-tci
+    source_url: "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/QT/2021/8/S2B_T35UQT_20210815T085845_L2A/TCI.tif"
+    source_date: "2021-08-15; L2A baseline 05.00"
+    downloaded_utc: "2026-11-29 (date only)"
+    sha256: "7f6bd8d257daf58f521e59421c372b6c57119ede5c772af976024b574297e53b"
+    source_crs: "EPSG:32635"
+    native_gsd_m: 10
+    license: "Copernicus Sentinel open data, source/modified-data attribution required"
+    attribution: "Contains modified Copernicus Sentinel data (2021) for derived products; follow exact official legal notice"
+    rights_review: "Owner-approved first-sector working base; docs/map/S04_03_SATELLITE.md; no raw publication"
+    local_path: "Production/S04_03/Satellite_dc326fc20f3e4a3fa46d0d6063586211/TCI.tif (relative to project local data root)"
+
+  - id: sentinel2-s2b-t35uqt-20210815-scl
+    source_url: "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/QT/2021/8/S2B_T35UQT_20210815T085845_L2A/SCL.tif"
+    source_date: "2021-08-15; L2A baseline 05.00"
+    downloaded_utc: "2026-11-29 (date only)"
+    sha256: "ad674e5a99fc5a9c8e4005b7162b07653705fbf958aaf4e28a9251f34813e5bc"
+    source_crs: "EPSG:32635"
+    native_gsd_m: 20
+    license: "Copernicus Sentinel open data, source/modified-data attribution required"
+    attribution: "Contains modified Copernicus Sentinel data (2021) for derived products; follow exact official legal notice"
+    rights_review: "Owner-approved first-sector working base; docs/map/S04_03_SATELLITE.md; no raw publication"
+    local_path: "Production/S04_03/Satellite_dc326fc20f3e4a3fa46d0d6063586211/SCL.tif (relative to project local data root)"

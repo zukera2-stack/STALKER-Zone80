@@ -1,0 +1,226 @@
+# VERIFICATION LEDGER — что именно проверено, а что нет
+
+Последний аудит: **2026-11-24**. Доказательство привязано к **конкретной операции, среде и версии**, не ко всему проекту. Новые результаты добавлять с датой и ссылкой, не переписывать исторические сведения.
+
+**Словарь:** `PASS` подтверждено для названного критерия; `PARTIAL` часть; `BLOCKED` безопасно остановлено до проверки; `FAIL` реально не выполнен критерий; `NOT RUN` отсутствует запуск; `HISTORICAL` прошлый достоверный тест, но **не инструкция к повтору**; `SUPERSEDED` прежний подход отменён владельцем. Отчёт из Windows = **reported local evidence**, а не облачное непосредственное исполнение.
+
+## Хронология фактических результатов
+
+| ID | Что и где | Факт и ограничения | Статус / доказательство |
+|---|---|---|---|
+| E-001 | Foundation репозиторий | Приняты базовые файлы проекта и первичные ограничения | **PASS для документации**, merged PR [#1](https://github.com/zukera2-stack/STALKER-Zone80/pull/1), [#7](https://github.com/zukera2-stack/STALKER-Zone80/pull/7), [#8](https://github.com/zukera2-stack/STALKER-Zone80/pull/8); это не карта |
+| E-002 | Исторический GRM incident | Лог `A task may only be disposed if it is in a completion state` во время RawSatelliteImage; ~8.3–8.7GB по отчёту | **CAUSE_UNKNOWN / NOT PROVEN OOM**; `AGENT_START.md`, `BASELINE_FROM_PRIOR_REPORTS.md` |
+| E-003 | GIS/GRM синтетические сектора | Предлагались/проверялись форматы ASC/CSV/TML и контрольные сегменты; настоящий игровой импорт синтетики не подтверждён | **Синтетика/архив** [PR #12](https://github.com/zukera2-stack/STALKER-Zone80/pull/12), [#14](https://github.com/zukera2-stack/STALKER-Zone80/pull/14), [Issue #15](https://github.com/zukera2-stack/STALKER-Zone80/issues/15) ещё OPEN (исторический scope) |
+| E-004 | TB-DEFAULT / Windows, прежний локальный отчёт | Автономное обнаружение и запуск редактора; журналы/хеши привязаны к конкретному прошлому окну/процессу, не к текущему PID | **PASS в рамках того запуска**, PR #22 и прежние TB-DEFAULT отчёты, не повторять как общий SOAK |
+| E-005 | TB-UIA / Windows | Прочитано **203** элемента; `Import terrain...` был обнаружен как доступный `InvokePattern`; нажатие **не** совершалось | **PASS READ-ONLY / INVOKE NOT RUN**, [PR #22](https://github.com/zukera2-stack/STALKER-Zone80/pull/22) |
+| E-006 | SOAK-60 / Windows | Реально завершено **50/120** циклов и **5/12** снимков; 55 дочерних diagnostic exit 0; основной runner exit code не сохранился | **PARTIAL, CAUSE_UNKNOWN**, [PR #31](https://github.com/zukera2-stack/STALKER-Zone80/pull/31), [Issue #32](https://github.com/zukera2-stack/STALKER-Zone80/issues/32) |
+| E-007 | Recovery + synthetic lifetime / Windows | Восстановлены 50/5; 113 исходных хешей сохранились; синтетический процесс **27m 0.112s, exit 0**, Ctrl+C через реальный терминал не проверялся | **PASS recovery/probe, НЕ SOAK**, [PR #33](https://github.com/zukera2-stack/STALKER-Zone80/pull/33), CI [#45274819788](https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/45274819788) 75/75; серия SOAK отменена |
+| E-008 | MAP-001 / Windows preflight | Определён WGS84 bbox `30.045,51.398,30.070,51.414`; EXE GM26.2 x64 найден, PowerShell синтаксис PASS; Windows curl exit 7 к AWS/Overpass | **AREA/EXE PASS, источники блокированы в том запуске**, [PR #38](https://github.com/zukera2-stack/STALKER-Zone80/pull/38) |
+| E-009 | Github-hosted public geodata | В прошлом GitHub Actions получены Copernicus DSM 60×58 и OSM XML 2.51MB, roads 446 way-lines, building footprints 439 way-polygons; 27 unresolved relations | **PASS для старого удалённого acquisition, HISTORICAL**, [run #45360016809](https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/45360016809), [PR #40](https://github.com/zukera2-stack/STALKER-Zone80/pull/40). **Не новый способ доставки высот по текущему решению** |
+| E-010 | MAP-002 / Windows Global Mapper Pro 26.2 | В локальном отчёте **два batch процесса exit 0**; исходный WGS84 ASC 60×58, затем UTM36N `60×62×30м`, 105–136.2558м, **253 NoData**, 3 ASC height samples и GeoTIFF half-pixel tiepoint | **PASS локального GIS экспорта, FAIL как TB-ready 64²**, [PR #41](https://github.com/zukera2-stack/STALKER-Zone80/pull/41), SHA `1eb251f5c48aeb2291f0f6cf7751a75b531ed538`, `map/MAP_001_PROGRESS.md`. Облачный аудитор не повторял Windows |
+| E-011 | MAP-002 / локальное 2D preview | `MAP002-Pripyat-preview.svg` с рельефом и 453 SVG-road полилиниями из 446 OSM way, **без зданий** | **PASS как локальное preview по отчёту**, raw SVG не лежит в Git, [PR #41](https://github.com/zukera2-stack/STALKER-Zone80/pull/41) |
+| E-012 | Building catalog / локальный | Отдельный GeoJSON: **439 way IDs**, один `building=no`, **27 relations unresolved**; этажность тегом 404/439, подлинность/высота/история не подтверждены | **PARTIAL**, [BUILDING_INVENTORY_REPORT](map/BUILDING_INVENTORY_REPORT.md) |
+| E-013 | Облачный GRID-FIRST эксперимент / GitHub Actions | Был получен `64×64×30м` Copernicus-derived ASC+GeoTIFF и 0 NoData; 5 регрессионных тестов PASS | **HISTORICAL PASS СИНТЕТИКИ/УДАЛЁННОЙ ОБРАБОТКИ**, [run #45386386065](https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/45386386065), [PR #43](https://github.com/zukera2-stack/STALKER-Zone80/pull/43) **CLOSED/SUPERSEDED без merge**. **НЕ использовать как готовый raster для текущего MAP-003** |
+| E-014 | MAP-003 / Global Mapper Online Data | Нужен N51 E030 и точный квадрат 64²×30м EPSG:32636. Доступность онлайн-слоя, настоящая GM загрузка и новый экспорт **пока не показаны** | **NOT RUN**, [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), [Draft PR #44](https://github.com/zukera2-stack/STALKER-Zone80/pull/44) — только координаты |
+| E-015 | Terrain Builder import из пилота | Нет реального отдельно открытого и сохранённого TB-проекта с импортированными высотами; до сих пор только read-only UIA и отчёты | **NOT RUN**; Issue #42 |
+| E-016 | Arma 3 / готовый мир 81.92 км | Нет WRP/PBO/RPT с проверенным запуском в игре | **NOT RUN**, Stage 001/PARTIAL |
+
+### Отдельные уровни тестирования (не заменяют друг друга)
+
+| Уровень | Реальное доказательство PASS | Чего этот PASS НЕ доказывает |
+|---|---|---|
+| T0 docs/CI | валидатор и unit/negative тесты по конкретному SHA, реальные логи GitHub job | запуск GUI, корректную географию, работоспособность Arma |
+| T1 источники | идентификатор тайла, license/date, coverage и исходные heights/OSM фактически доступны | точность ground truth, исторические высоты |
+| T2 GIS local | GM26.2 процесс/лог/exit + проверенные выходные размеры/NoData/CRS/контрольные точки | соответствие heightmap Terrain Builder, полноценный мир |
+| T3 heightmap готов к TB | целевая **квадратная** сетка 64²×30м, origin, 5+ samples, NoData=0, одинаковые ASC/GeoTIFF/CRS | фактический импорт Terrain Builder |
+| T4 TB sandbox | один реально открытый/сохранённый безопасно изолированный heightmap, скриншот и метрики | валидный WRP/PBO и игровой FPS |
+| T5 Arma runtime | фактический WRP/PBO, in-game RPT/скриншот, measured load/perf | готовность всего региона без отдельной приёмки |
+
+**Правило обновления:** у каждой новой строки указать `ID; local/cloud; exact task/commit; command; version; actual result; source log/sha/screenshot; caveats`. Не переносить статус между платформами, версиями, datasets и новыми сетками по аналогии. Истекший artifact — не живой источник, но его прошлая проверка остаётся архивным фактом.
+
+## Назначено, но пока не проверено: крупная сквозная MAP-003 Issue #42
+
+**Смена масштаба задания 24.11.2026:** вместо очередной точечной проверки принят **один интеграционный локальный pilot**: высоты из GM26 → синхронные дороги/preview → отдельный OSM геокаталог/будущие model families → один sandbox TB height import при безопасности. [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) дополнена, **это план, не свидетельство исполнения**. Новых E-строк `PASS` за эту работу до Windows отчёта нет. Предыдущие E-010/E-011/E-012 остаются исторически действительными лишь в их собственной области. Сдача одной полной `MAP_003_INTEGRATED_RESULT.md` после реального выполнения; статусы потоков A/B/C/D отдельно.
+
+## Локальное измерение MAP-003
+
+[Единый отчёт](map/MAP_003_INTEGRATED_RESULT.md), 24.11.2026. Global Mapper Pro 26.2 экспортировал диагностический ASC 64×64 / 30 м с 629 NoData, а также UTM дороги с 446 уникальными IDs. Каталог зданий 449 записей остаётся PARTIAL. Terrain Builder не запускался.
+
+## E-017 — офлайн-аудит геокаталога Припяти (24.11.2026)
+
+[PRIPYAT_DIGITAL_GEOCATALOG](map/PRIPYAT_DIGITAL_GEOCATALOG.md). Реально обработан предоставленный владельцем MAP-003 verification ZIP из PR #46. 449 валидных полигонов/мультиполигонов, 0 точных геометрических дублей, 12 пар положительных наложений, 11 выше порога ревью. 135 жилых записей допущены к проверке сходства, 28 групп / 96 записей; 39 одиночных. 446 дорожных ID, 69,863 км суммы длин, 25 компонент геометрического графа. Два прогона дали побайтно одинаковые выходы. **PASS только для офлайн-анализа данного снимка**, не окончательный каталог физических зданий, не маршрутизируемая сеть, не доказательство советских серий. Исходные OSM роли отношений отсутствуют в ZIP. Исторические референсы и типы остаются PARTIAL; GM высоты с полным покрытием BLOCKED, TB NOT RUN. Никаких новых высот или игровых файлов.
+
+## Дополнение 25.11.2026 — актуальные свидетельства (E-018…E-023)
+| ID | Среда / операция | Измерение | Статус и источник |
+|---|---|---|---|
+| E-018 | Offline Python GIS, existing snapshot | 444/449 building records, 427/446 road IDs fully covered; two identical runs | PASS analysis only [coverage](map/MAP_003_COVERAGE_AUDIT.md) |
+| E-019 | Offline road/surface audit | 784 contact candidates, 45 malformed tag fields, 45 area polygons; deterministic repeat | PASS static analysis only [roads](map/MAP_003_ROAD_AUDIT.md), [surfaces](map/MAP_003_SURFACE_AUDIT.md) |
+| E-020 | Pinned GRM source / in-memory JS | 204 combined references, 23 external; 5+8+10 negative cases reported | PASS reference analysis only [vegetation](map/GRM_VEGETATION_PREFLIGHT.md), [roads/materials](map/GRM_ROADS_MATERIALS_PREFLIGHT.md), [infrastructure](map/GRM_INFRASTRUCTURE_PREFLIGHT.md) |
+| E-021 | Owner Windows, read-only inventory | 321/321 a3 loose refs present, 23 external absent loose; 55 color candidates, 54 pairs | PASS existence scan only [inventory](map/GRM_LOCAL_INVENTORY_RESULT.md) |
+| E-022 | Owner Studio open/save v02 | 6/7 changed materials restored Surface metadata; all 11 IDs/16 usages preserved | PASS editor roundtrip only [roundtrip](map/GRM_STUDIO_ROUNDTRIP.md) |
+| E-023 | Cloud Python v03 transformer | 2 unittest methods PASS, 12 negative subcases; 203 refs, ZIP CRC PASS | PASS bounded transform only [v03 hashes/tests](map/GRM_CONFIG_PREFLIGHT_V03.md); native v03 NOT RUN |
+E-014 original online acquisition remains NOT RUN; later local diagnostic export in integrated report has 629 NoData. No final full heightmap, no native generation, no TB import, no game PASS. [Current checkpoint](map/MAP_003_CURRENT_CHECKPOINT.md).
+
+## E-024 — CC-01 Linux synthetic Worker (25.11.2026)
+Actual Python 3.13.5 Linux tests: `python -m unittest -v test_worker.py` 9 methods PASS, 14 negative manifest subcases, repeat suite PASS 2.104s. Actual CLI two dependent jobs PASS then two verified skips. Code blobs checked against tested Git blob SHA, artifact hashes and scope in [CC01_RESULT](automation/CC01_RESULT.md). No native tools, Windows, detached survival, full process tree or scheduler tested. CC-02 next; Stage 001 PARTIAL.
+
+## E-025 — CC-02 Linux synthetic failure/recovery (25.11.2026)
+Actual Python 3.13.5 Linux, `python -m py_compile worker.py test_worker.py cc01_base.py`; `python -m unittest -v test_worker.py` twice, 13/13 methods in 14.418s / 14.198s, 9 invalid manifest subcases rejected. Actual runner SIGKILL during B, recovery blocked while child holds flock, then explicit recovery preserves A and creates new B attempt. Active child + descendant cancellation, unrelated sentinel alive, concurrent runner, nonzero/missing/wrong output, timeout, low disk and sampled RSS breach, two subprocess checkpoint exits around replace. CLI first a/b PASS, second both verified skip; measured sample peaks 11141120 and 10878976 bytes. [Report](automation/CC02_RESULT.md) / logs and source hashes. PASS only within fixed Linux synthetic scope; no hard tree/cgroup guarantee, Windows or native operation. Stage 001 PARTIAL.
+
+## E-026 — CC-03 logical sector manager (25.11.2026)
+Python 3.13.5 Linux stdlib. `python -m py_compile sector_manager.py demo.py test_sector_manager.py`; `python -m unittest -v test_sector_manager.py` twice: 11/11 methods, 0.042s / 0.041s. Demo used five exact base repository blobs (existing foundation generator and validator plus three config files) verified by Git blob IDs: 64 coordinate-only manifests, 112 shared edges, zero seam issues for fixture, boundary anchor S01_00, interior edit dirty S00_00 only, reordered input hash identical. [Report and hashes](automation/CC03_RESULT.md). PASS synthetic planning only; not native seams, real CRS, placement, worker scheduling or Stage promotion.
+
+## E-027 — CC-04 Config Builder review / Asset Manager (25.11.2026)
+Linux Python 3.13.5, standard library. `python -m py_compile config_builder.py test_config_builder.py demo.py` PASS; `python -m unittest -v test_config_builder.py` twice 13/13 in 1.380s and 1.430s. Real owner v02/inventory/v03 ZIP SHA matched previous reports, two demo reports byte-identical; counts 203/179/22/2, 0 runtime approval. Separate connector source audit 204 unique reference paths (181 stock candidates, 23 external). [CC04_RESULT](automation/CC04_RESULT.md), source/tests/logs in tools/automation/cc04. PASS review-only, production/native BLOCKED. No native output, GIS generation, placement, Windows validation or stage promotion.
+
+## E-028 — CC-05 read-only GM input validation (25.11.2026)
+Python 3.13.5 Linux stdlib: py_compile PASS, 12 unittest methods PASS twice (0.088s / 0.093s). Actual pinned owner MAP-003 ZIP CRC/hash checked; read-only ASC/PRJ review returned expected exit 2 twice, identical report, 3467 valid +629 NoData; 5/5 historical control samples matched exactly. Source review at GRM 2aef2040836daa11a8a368bb0c7f9ecd8f405d65: BuildContext.SetData seam, lazy elevation builders, native nodes vs ASC centers, mutation/out-of-bounds and OSM dependencies. [CC05_RESULT](automation/CC05_RESULT.md). PASS validation only, native provider not implemented or tested. No real heights created, Stage 001 PARTIAL.
+
+## E-029 — CC-05B GM-only bridge candidate (25.11.2026)
+Python stdlib `python -m unittest -v test_gm_node_input.py` 8/8 methods PASS twice (0.001s each); asymmetric 3x3 in-memory test, exact node-center alignment, hash, NoData, metadata and numeric rejection, Float32 conversion measurement. Actual historical pinned ASC rejected by node-alignment gate; earlier CC-05 count 629 NoData unchanged. Native C# source and smoke harness written against inspected upstream API, NOT compiled locally: dotnet absent, DNS to NuGet/GitHub failed. No native GIS/GRM layer, new raster or approved runtime dependency. [CC05B_RESULT](automation/CC05B_RESULT.md).
+
+## E-029 — CC-05C actual native core bridge
+[CC05C_RESULT](automation/CC05C_RESULT.md): owner 34/34 package hashes, 32/32 resolved lock entries, upstream core 344 files unchanged. Actual restore exit 0, Release build exit 0 (31 upstream warnings/0 errors), synthetic native smoke twice exit 0 identical fingerprint, Python 8 PASS. First restore timeouts and mistaken DLL path documented. No Arma3 module or real GM generation tested. Stage 001 PARTIAL.
+
+## E-030 — CC-05D native synthetic Arma3 tree layer
+[CC05D_RESULT](automation/CC05D_RESULT.md): actual Arma3 restore/build PASS (12 upstream warnings, 0 errors), 39 package hashes and 35+3 resolved lock entries match; 530+173 archive files unchanged. Actual native probe twice exit 0 identical output, synthetic OSM three nodes and supplied grid yielded 0/1/3 selected; relative Z, unchanged grid and denied fallback PASS. First equator fixture failed point count, documented. No real GM input or output; Stage 001 PARTIAL.
+
+## E-031 — CC-05E native config and pilot coordinate review
+[CC05E_RESULT](automation/CC05E_RESULT.md): actual Release companion build 0 warnings/errors incremental, two identical native diagnostic runs, strict missing model refusal and 163 unresolved paths; 11 materials/16 usages/10 surfaces/9 roads. Four corners max local 0.000122 m/absolute UTM 0.000933 m; two modified input copies rejected by SHA. Ten private Library file copies confirmed by listing. No actual real grid or generation; Stage 001 PARTIAL.
+
+## CC-05F — actual native strict model resolution
+[CC05F_RESULT](automation/CC05F_RESULT.md): 491 valid cache records, 163/163 actual v03 lookups with strict parser and no placeholders, missing entry/unknown/modified input rejected. Restore/build exit 0, repeated identical output. No real model files tested, no placement. Stage 001 PARTIAL.
+
+## CC-05G — native v03 layer and clearance
+[CC05G_RESULT](automation/CC05G_RESULT.md): Release 0 errors/0 warnings, 2 identical process runs, 26 records, 7 native builder types, unchanged grid and +100m Z shift, missing dependency rejected. Interior road probe clearance 0m FAIL; outside edge 2m PASS. Real generation blocked.
+
+## CC-05H — synthetic state-aware native tree placement
+[CC05H_RESULT](automation/CC05H_RESULT.md): actual offline restore/build, two identical successful native runs, 6/5/5 records by state, road occupancy 1/0/0, stock anchor shift 2m. Initial failed exact model-anchor assertion retained; final test distinguishes native composition offset. 703 upstream files unchanged. No real placements. Stage 001 PARTIAL.
+
+## CC-05I — bounded native forest
+[CC05I_RESULT](automation/CC05I_RESULT.md): actual offline build and two identical final runs, 46 distinct models; same synthetic forest changes road occupancy from 50 to 0, relative Z response +100m, no grid mutation. Stock ForestBuilder dependency denied. Final review counts nonzero, no physical collision or production approval. Stage 001 PARTIAL.
+
+## CC-05J — native vegetation transitions
+[CC05J_RESULT](automation/CC05J_RESULT.md): actual offline incremental build, two identical runs, 5 native layers, 41/0 road points, no persistent grid mutation, +100m Z response. Per-layer final review and ownership reconciled. Clip-first equivalence FAIL; cross-layer/real seam/halo NOT TESTED. Stage 001 PARTIAL.
+
+## CC-05K — bounded native roads, rail and bridges
+[CC05K_RESULT](automation/CC05K_RESULT.md): offline build 0 errors/warnings incremental, two identical runs, 9 road profiles/2 non-bridge shape records read back; 13 native object records. Unchanged grid and +100m response. Short isolated bridge omission and disused rail state loss observed. Physical fit/runtime NOT RUN. Stage 001 PARTIAL.
+
+## CC-05L — bounded native hydrography and diagnostic mask
+[CC05L_RESULT](automation/CC05L_RESULT.md): two identical runs, 13 native placements, +100m Z, unchanged grid, six pixel controls; 16 usages/11 colors checked. Full IdMap and actual water rendering NOT RUN. StreamTunnel flag, width and canal defects preserved as observations, not approvals. Stage 001 PARTIAL.
+
+## CC-05M — bounded surface plan
+[CC05M_RESULT](automation/CC05M_RESULT.md): actual offline build and two identical executions; 17 point controls and all pixels in both masks matched semantic palette, 4 invalid inputs refused per run. Grass/Forest forbidden height dependency observed. Candidate asphalt preservation tested only in fixture. Full stock IdMap, actual coast/ice, runtime and real map NOT RUN. Stage 001 PARTIAL.
+
+## CC-05N — bounded native infrastructure
+[CC05N_RESULT](automation/CC05N_RESULT.md): offline build and two identical executions; 55 fence, 5 oriented, 8 tree-row, 0 sidewalks; +100m Z response; grid unchanged. Actual omitted retaining wall/gate/power pole, unconfigured postbox and one road-overlap fence point are review findings, not physical proof. Full catalog, real map and runtime NOT RUN. Stage 001 PARTIAL.
+
+## CC-05O — integrated synthetic GRM
+[CC05O_RESULT](automation/CC05O_RESULT.md): 13 generators in same context, two byte-identical runs, +100m world Z, unchanged grid, 994/1048 point-pass records. Unknown state explicitly recorded. Full native catalog, native IdMap, physical collision, worker integration and real map NOT RUN. Stage 001 PARTIAL.
+
+## CC-05P — guarded job/result contract
+[CC05P_RESULT](automation/CC05P_RESULT.md): two identical suites, each 5 actual native jobs, 20 input refusals, 6 modified result refusals. Exact 27 catalog names and logical/content/review digests checked, +100m response. No worker, durable publication, real map, full physical or source lineage proof. Stage 001 PARTIAL.
+
+## Documentation handoff after CC-05P — 25.11.2026
+No new native execution or new PASS. Re-read current PR #47 HEAD `ff84106de719dbb17fd1caa749cf5aa5269b9698`, confirmed repository tree contains prior CC reports and current Worker/sector/child sources; private Library names checked by listing, not byte rehash. [RESUME_CC05Q](automation/RESUME_CC05Q.md) supersedes old next-step instructions, distinguishes evidence from planned work and documents CC05Q criteria. Stage 001 PARTIAL; local MAP-003 blockers unchanged.
+
+## CC-05Q — native synthetic Worker integration, 25.11.2026
+[CC05Q_NATIVE_RESULT](automation/CC05Q_NATIVE_RESULT.md), Draft PR #48, measured code 2c5b696571407b38d2fcf781a0b31a1c6a017a6b. Owner files and offline SDK/GRM/BIS verified; clean build 0 errors/43 warnings. CC05P suite matches prior digest. Two native integration suites, 12 checks each, 4 successful and 4 deliberately cancelled/failed/interrupted child starts per suite. Verified durable review, skip, changed input/binary, tamper, expiry, stop/RSS/timeout, lock and same-boot recovery after Worker SIGKILL. Only bounded Linux synthetic; hard memory/Windows/reboot/unknown PID/production gates remain open. Stage 001 PARTIAL; local 629 NoData unchanged.
+
+## CC05R — native-to-sector review integration, 25.11.2026
+[CC05R_RESULT](automation/CC05R_RESULT.md), code 7954bd57b9d7ca72404b1841204989f906686459. 2 suites x 12 checks, 2 actual native launches per suite. Deterministic 64 review nodes/112 edges, fixture covers two nodes, 62 NOT_COVERED. Verified selective review cache, actual changed native input, failed dependency, expiry, stop/resume, corruption, lock, collinear seam gate. No independent sector generation, Windows, real geometry or stage promotion.
+
+## Дополнение 29.11.2026 — сверка актуальных checkpoint
+| Проверка | Измеренный факт | Граница доказательства |
+|---|---|---|
+| G1 | 4096 finite/0 NoData, 64², 30 м, EPSG32636, Float32 TIFF, max ASC/TIFF delta 0.000049988 м | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102), reported Windows; diagnostic SRTM, rights/datum pending, старый Copernicus 629 NoData не текущий input |
+| G2 | Offline synthetic native PASS per AGENT_START; EOX 2016 metadata identity separately confirmed | [G2](map/MAP_003_G2_IMAGERY.md); real satellite export NOT RUN, no release rights claim |
+| Worker | Windows bounded GRM actual child recovery PASS, repeat SKIP | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7238082100); not full native TB/reboot |
+| TB recovery | Historical saved import reconciliation NO_REIMPORT, 4563 objects | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7238766930); fresh native recovery remains open |
+| Buldozer | Changed-copy x64 native Connect, center (960,109,960), trees visible | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655); template effect/exact probe NOT RUN |
+| TB | Fresh 4563 exact parsed unique poses, 0 lost/extra, tv4p unchanged | [Issue](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549); native shape geometry/template acceptance and fresh recovery open |
+| Geography | Local original Zona.grma3m owner center recovered, GRM source UTM reviewed; PROJ computed candidate EPSG32635 rectangle, not elevation generation | current_package; native CoordinateSharp parity NOT RUN, full-world approval pending |
+
+Document revision only; no new native run, no stage promotion.
+
+### P01 measured native geometry — 29.11.2026
+[Geographic contract](map/P01_GEOGRAPHIC_CONTRACT.md): local GRM TerrainAreaUTM actual invocation exit 0, four corners+center, UTM35N, 81920m. Independent PROJ center delta ~0.459mm, native roundtrip max ~0.445mm, 64 core sectors/112 edges exact in coordinate-only test. No native raster/real source generation; production approval still pending. G2/GM access and T01 native remaining tests not executed.
+
+### P01_G2_REAL_01 — 29.11.2026, bounded actual online GM imagery
+[G2 report](map/MAP_003_G2_IMAGERY.md): exact historical EOX 2016 WMTS layer metadata success, separate native GM26.2 batch exit0 in 58.204 s, owner GM session preserved. TIFF 925922 B SHA256 7992049dcc8ee919f1e01bcb15595679ab0c9ac31df10068183b7d43938ae7a4. Existing pinned QC exit0, 480², 4m, EPSG32636, PixelIsArea, 230400 opaque/0 nonopaque, valid TFW and PRJ. Visual diagnostic preview nonuniform landscape. Nominal source GSD 10m, actual matrix/coverage/rights and GRM alignment pending, no final production source approval. GM warnings invalid extended-extent layer definitions; persistent settings side effects not audited. No real full-world imagery, WRP/PBO or T01 progress. Supersedes G2 real NOT RUN only for this bounded pilot.
+
+### P01_G2_CATALOG_01 — 29.11.2026
+Actual installed GM26.2 catalog inspected through supported UIA, 4 expanded categories; World Imagery, Sentinel, Landsat8, NAIP and regional offerings observed. Main owner session preserved; catalog restored and closed, 132/0 nodes/errors final. Bounded catalog inventory PASS; source detail/rights/coverage NOT ESTABLISHED, no new imagery downloaded. [G2 result](map/MAP_003_G2_IMAGERY.md). No stage promotion.
+
+### P01 SAT NATIVE — 29.11.2026
+Synthetic native imagery injection and seam probe PASS, 1024/1024 samples, 64 seam transitions, 5 denied builder lookups; final build 0 warnings/errors, exit0. Real TIFF decode, georeferenced seams, render and production source gates not run. [Probe and report](../tools/gm26/imagery/native-seam-probe/README.md).
+
+## WGC — общий инструмент Windows (решение владельца 29.11.2026)
+Использовать существующий общий инструмент, не создавать отдельный захватчик Zone80:
+`D:\Zagruzka\ZPB_SHARED_TOOLS\windows-wgc-v1\capture_window.exe`.
+Рядом README.md и MANIFEST_SHA256.json. Перед использованием проверить актуальный manifest, путь и хеш; 29.11.2026 все шесть записей совпали по размеру и SHA256. Проверенный exe: SHA256 fb002b7d8ec4384176cf42302096162e78c1425e5bccd6e486315c9fc8620f67, 334336 B. Не изменять общий инструмент без отдельного согласования.
+CLI: capture_window.exe HWND PID PNG EXE CREATION_FILETIME TITLE_TOKEN. HWND/PID/FILETIME в десятичном виде, EXE точный полный путь, TITLE_TOKEN уникальная часть текущего заголовка (не менее 4 символов), PNG новый файл в собственном QA-каталоге. FILETIME = $p.StartTime.ToUniversalTime().ToFileTimeUtc(), не .Ticks. Перед вызовом сверить принадлежность процесса, parent, session, конкретный проект и HWND, не выбирать чужой процесс. Exit0/WGC_OK означает записанный PNG; exit2 WinRT error; exit3 validation/runtime error. Проверять актуальность, размер, содержание, hash и scene markers; не повторять вслепую. Исторический fixture_report.json: два разных PNG 642×392, неверное время создания и title отвергнуты без output, fixture закрыт. Отчёт прочитан, хеши проверены, тест не повторялся. Собственный предыдущий WGC fixture Zone80 также реально прошёл (386×273, два контрольных цвета, exit0), но новый локальный захватчик больше не нужен.
+WGC — получение изображения окна, UIA — семантика и управление, CLI/API — выполнение. Не захватывать рабочий стол/чужие окна, не отключать системные индикаторы и не обходить ограничения. PrintWindow/BitBlt не основной путь. Ограничения v1 по исходнику: окно видимо и не свёрнуто, same session, размер 320×200–8192×8192, alpha принудительно 255; мелкие popup/menu могут не поддерживаться. Реальный захват GM/TB/Buldozer этим EXE в Zone80 ещё NOT RUN; при отсутствии кадра — диагностика и независимая работа, не обход. Сохранить путь как shared dependency; не копировать бинарник в GitHub или библиотеку.
+
+### WGC small-window QA — 29.11.2026
+Owner asked to test the v1 minimum-size restriction. Original shared source/exe unchanged (exe SHA256 fb002b7d8ec4384176cf42302096162e78c1425e5bccd6e486315c9fc8620f67). Separate scratch candidate only: local `D:\Zone80\WGC_SMALL_7876418de5884e7dba3a613077cb2452\capture_window.exe`, SHA256 7c08116f2b37efa2c66bc69a68c84c47385e7ad8a59a959a7df6bcb66b009f4d. Changed three minimum-size guards from 320x200 to 1x1; upper bounds and identity checks unchanged. Build exit0. Same owned synthetic Windows Forms fixture: original exit3 WGC_ERROR size/no PNG; candidate exit0, item226x129, content220x126, 3 frames, PNG SHA256 53ac45ff158c85f42f4055d11759eef2a64fbc4654c528ac1c935d7403b7c6c1; independent pixel QC 11000 red/11000 blue. Wrong-title candidate exit3/no PNG. Fixture closed. PASS for 220x126 dialog fixture only; actual TB popup/menu, 1x1, minimized window and production replacement NOT RUN. Shared v1 remains canonical until coordinated promotion; do not overwrite or duplicate shared tool. Local report.json retained.
+
+### P01 SAT TIFF + T01 WGC — 29.11.2026
+[Code and bounded result](../tools/gm26/imagery/native-tiff-probe/README.md): existing diagnostic TIFF readback into actual native GRM, 64² nodes/20m, four 32² tiles, independent 16384 bytes equal, 2176 colors, source hash unchanged. No production source/GSD/render acceptance. Shared WGC v1 actual own TB GRMAUTO04 1010×761 capture PASS, 4563 objects visible; no UI change. Native shapes/Height/recovery remain open. No new imagery acquired.
+
+### T01 native shape export 29.11.2026
+[Actual result](map/T01_NATIVE_SHAPES_RESULT.md). Native export PASS, 2 lines/20 ordered vertices, original ID/ORDER preserved, max delta 6.55098µm, exact geometry/schema equality false; native adds __LAYER/__ID, source PRJ absent. Full strict acceptance PARTIAL, no tolerance silently changed. Own editor success modal closed; tv4p hash unchanged. G1 archived inputs not located in bounded local/Library search, provenance still pending.
+
+### P01 COPDEM pilot 29.11.2026
+[Actual GM/source QC and TB checkpoint](map/P01_COPDEM_PILOT.md): one approved original GLO-30 Public 2021 tile, GM SOURCE_URL native download/export exit0, 64²/30m, 4096 finite/0 NoData, 105–136.2559m, ASC/TIFF max Δ0.000049976m, five independent source bilinear controls max Δ0.000083367m; EGM2008 documented by provider. Empty owned isolated TB launched, last readback zero objects/no modal, MCP init conflicts block import; no WRP/PBO, no production approval.
+
+### P01 COPDEM native TB 29.11.2026
+[Follow-up](map/P01_COPDEM_PILOT.md): actual terrain-only ASC import/save/fresh reopen PASS, zero objects, WGC 1920x1040 twice, core file hashes unchanged across reopen, both owned editors closed. No mapframe/native numeric height verification yet; GIS control values not TB readback. Stage001 PARTIAL.
+
+### S04_03 production height, 29.11.2026
+[Actual first-sector result](map/S04_03_PRODUCTION_HEIGHT.md). Owner-approved EPSG32635 geometry; GM native two-source mosaic (one new N51E029, reused N51E030), TB and GRM 512²/20m, halo 514², 0 NoData, ASC/TIFF max Δ0.00005m, halo interior exact, 9 independent source controls max Δ0.000142005m. Height GIS PASS, all other layers/native consumption NOT RUN. Direct GM batch, not connected Worker. 0 complete sectors, 1 in progress. Stage001 PARTIAL.
+
+### S04_03 native TB staging, 29.11.2026
+[Actual result](map/S04_03_PRODUCTION_HEIGHT.md): real 512² height ASC imported into isolated TB, WGC 1920×1040 confirmed terrain, zero objects, TV4P saved and own editor closed. Both source ASC hashes unchanged. No mapframe, fresh reopen, numeric TB readback or GRM integration yet. Stage001 PARTIAL, 0 fully completed tiles.
+
+### S04_03 native GRM/source block 29.11.2026
+[Actual result](map/S04_03_GRM_SOURCE_BLOCK.md). Reused CC05 bridge bounded to exact approved 512² GM node ASC, native readback 262144/262144 exact Float32, 3328 contour lines/65467 vertices, no raw fallback; original sources unchanged. STAC candidate Sentinel2 2021-08-15 10m footprint covers review bbox; SCL HEAD200, visual HEAD timeout, no imagery download, OAM query found0. Historical OSM request HTTP406, no vector data. No roads/landcover/placement/Worker queue/WRP/PBO; Stage001 PARTIAL.
+
+### S04_03 satellite working base 29.11.2026
+[Actual result](map/S04_03_SATELLITE.md): owner approved 2021/Sentinel2 10m, native GM downloaded original TCI/SCL exactly matching catalog hashes, core1024²/halo1028², EPSG32635, 1048576 opaque, zero black, exact halo interior. SCL 2067 dark/unclassified of265225, no classified clouds; actual visual NE haze/cloud-like patch, final cleanliness PARTIAL. GRM/TB imagery integration NOT RUN, OSM archive remains blocked. No bulk or stage promotion.
+
+### S04_03 satellite native 29.11.2026
+[Actual result](map/S04_03_SATELLITE_NATIVE.md). GRM raw imagery 1024²/10m, independent 4194304/4194304 bytes, no fallback. TB RGBA layer registered but native console rejects mixed bands; copied project rejected. GM RGB24 derivative exact 3145728 RGB bytes and georef. Clean copy opened; exact filename readback showed unexpected prefixes twice, import not confirmed; own dialog left open. OSM ohsome v1 HTTP403, v2 key required. No imagery render PASS or vectors.
+
+### S04_03 RGB24 native resume 29.11.2026
+[Actual result](map/S04_03_SATELLITE_NATIVE.md): owner confirmed accidental input, fresh exact filename readback, native RGB24 import/save PASS, both rasters persisted, no mixed-band console error, source height V4D unchanged. WGC scene still elevation-only with satellite warning icon, full render not accepted; View expand denied via UIA, no input fallback. Own editor closed. OSM remains blocked.
+
+### S04_03 production Worker v03R1 29.11.2026
+[Actual result](automation/S04_03_PRODUCTION_WORKER.md): two real native GRM children under existing Windows Worker v02 job ownership; exact height bytes, exact unordered contour features, exact satellite pixels, 14-file handoff PASS. One foreground invocation exit0, resume 1.245s all SKIP with five hashes and three attempts unchanged, pre-start stop exit2 no changes. Prior v03 order-only difference independently reconciled; old attempt preserved. GM/TB reused, OSM and TB visual/mapframe blocked/pending, full conveyor and multi-sector queue PARTIAL. No raw data, placement, bulk or game build.
+
+### S04_03 production Worker source cache and queue 29.11.2026
+[Actual result](automation/S04_03_WORKER_SOURCE_QUEUE.md). 4 exact original TIFF hashes/headers, 359552430 bytes indexed in place, CC03 64 logical entries/224 directed neighbors/one authorized/zero complete; actual run and repeat exit0, base SKIP and checkpoint hashes unchanged. TB stage candidate launched own blank editor, Open Invoke no dialog, foreground not own after supported restore, stopped and closed own editor; no native reopen/render. Saved core unchanged. No repeated GM acquisition, OSM, other sector, placement or build. Stage001 PARTIAL.
+
+### S04_03 conveyor stage 1, 29.11.2026
+[Actual result](automation/S04_03_STAGE1_GEODATA.md): three actual native GM batch jobs, 16 output/sidecar byte matches, owner GM unchanged, first exit0 22.8s, repeat exit0 6.06s all SKIP and ten hashes/three attempts unchanged. Existing Worker and source cache reused. PARTIAL_OSM_BLOCKED; no missing-source acquisition, actual vector intake, other sector or placement/build. Stage001 PARTIAL.
+
+### Stage 1 intake wiring 29.11.2026
+[Actual result](automation/S04_03_STAGE1_INTAKE.md): known-source recovery and strict OSM XML intake wired into existing stage1_run.py; four real source HIT, prior GM/GRM SKIP, native reader compile and existing fixture 18/5/0 count readback PASS, actual archive inbox empty BLOCKED_ARCHIVE_MISSING. Repeat exit0, current receipt unchanged. Real archive validation, missing-file restoration and new-source discovery NOT RUN. No other sectors or placement/build.
+
+### Stage 2 native asset gate 29.11.2026
+[Actual result](automation/S04_03_STAGE2_ASSETS.md): owner approved transition despite stage1 archive blocker. Exact reconstructed v03 editor-only hash, native parser 163/11/16/9 and 27 registered generators, no Generate. P: 201/203 loose nonempty, 2 missing ice textures, two ZPB model hash matches. Integrated stage2_run first/repeat exit0, previous GM/GRM SKIP, unchanged receipt, identical logs. Runtime asset release, real geometry, full masks, placement remain NOT RUN. Stage001 PARTIAL.
+
+### Modern civilian OSM and natural-cover candidate 29.11.2026
+[Actual result](automation/S04_03_MODERN_OSM.md): owner superseded mandatory 2021 vector date; actual SliceOSM PBF download 837988 bytes, provider snapshot and native count 101495 match; conservative natural-only candidate 197 polygons/3810 vertices, native validity and independent ring/bounds/area QC PASS. First/second attempt distinction documented, actual current modern_run repeat exit0 7.856s unchanged hashes, historical intake bypassed by approved policy (not access bypass). Full masks, other civil geometry, source completeness and cache-miss automation remain PARTIAL. Raw geodata local; no sensitive layer, placement, bulk or game build.
+
+### S04_03 natural material and vegetation eligibility mask 29.11.2026
+[Actual result](automation/S04_03_NATURAL_SURFACES.md): native GRM PolygonDrawHelper on 197 accepted natural polygons, 1024² 10m, 190679 material pixels, 53518 wetland hold, 804379 unknown, 1590 overlap; 190644 vegetation eligibility, not placements. Exact all-pixel palette/precedence/PNG raw parity and 3907 independent interior samples PASS, 189 boundary exclusions. First and repeat exit0, repeat 12.288s SKIP render and unchanged checkpoints. Provisional candidate only, no full IdMap, halo, runtime asset or complete coverage. Stage001 PARTIAL.
+
+### Worker script audit 29.11.2026
+[Actual result](automation/ZONE80_WORKER_SCRIPT_AUDIT.md): 19 root Python + PS1 role audit; source review confirmed stock gentb/BuildersCatalog/renderer/layers; modern_run.py changed to read-only readiness with existing helpers, no custom mask requirement, actual exit0. Legacy surface_run actual guarded exit2, ten protected hashes and one surface attempt unchanged. Native generation NOT RUN; existing config/runtime and vector handoff gates open. Stage001 PARTIAL.
+
+### S04_03 stock native renderer 29.11.2026
+[Actual result](automation/S04_03_STOCK_NATIVE_RENDER.md): existing native IdMapRender/SatMapRender on filtered natural OSM + exact GM/GRM inputs and v03. 1024² all opaque, five native colors, 24 builders once, actual native lake intermediate, GM grid unchanged and raw satellite exact. Native manual and Job Object Worker output 3 files byte-exact; independent palette/count/PNG CRC parity PASS; repeat exit0 8.337s SKIP, 14 hashes/one attempt unchanged. No full geography, ice/base-world closure, object placement, full TB export or runtime. Stage001 PARTIAL.
+
+### Documentation audit 29.11.2026
+[Whole-corpus audit](audits/PROJECT_AUDIT_20261129.md): isolated exact head 81b74d5d53b7c05dd01c606789cfbbf9238ffc9e; 207 text/config files, 9274 lines, 43 automated old-state/current match candidates, zero missing relative targets under literal-link scan. Reconciled authority/profile/CRS/channel instructions, marked high-risk handoffs historical. No new native tests/build/data acquisition/promotion.

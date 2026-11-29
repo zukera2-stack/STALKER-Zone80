@@ -1,36 +1,835 @@
+# Current snapshot, updated only from the cited evidence.
+# A Draft PR is NOT merged into main and a Windows report is not cloud execution.
 project: STALKER-Zone80
-updated_utc: "2026-11-22"
+updated_utc: "2026-11-29"
 stage: "001-foundation"
 status: "PARTIAL"
-main_goal: "Arma 3 geographically grounded single world"
+main_goal: "One geographically grounded Arma 3 world; map production P01–P07, existing pipeline"
+authority:
+  index: "docs/PROJECT_CONTROL.md"
+  requirements: "docs/REQUIREMENTS_MATRIX.md"
+  evidence_ledger: "docs/VERIFICATION_LEDGER.md"
+  decision_log: "docs/PROJECT_DECISIONS.md"
+  active_issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
+  parent_epic: "https://github.com/zukera2-stack/STALKER-Zone80/issues/35"
+  current_assignment: "Conveyor block 2 / S04_03: restore existing A3-first v04 and close remaining vanilla-only gates; see current_package"
+  latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
+  main_contains_map_work: false
 target:
   world_size_m: 81920
   grid_cells: 4096
   cell_size_m: 20
-  sectors: 64
+  sector_rows: 8
+  sector_columns: 8
+  sector_count: 64
+  final_wrp_count_target: 1
+  world_crs_approved: true
+  world_extent_approved: true
+  historical_epoch_approved: false
+# HISTORICAL PILOT ONLY: not current production CRS or sector.
+pilot:
+  location: "Central Pripyat candidate, not production world origin"
+  original_bbox_wgs84_w_s_e_n: [30.045, 51.398, 30.070, 51.414]
+  target_metric_crs: "EPSG:32636 (PILOT ONLY)"
+  ncols: 64
+  nrows: 64
+  cell_size_m: 30
+  xllcorner_m: 294373.084
+  yllcorner_m: 5698122.108
+  xmax_m: 296293.084
+  ymax_m: 5700042.108
+  geographic_tile: "N51 E030"
+  primary_source_tile_id: "Copernicus_DSM_COG_10_N51_00_E030_00_DEM"
+  alternate_source_tile_id: "SRTM N51E030 (only if explicitly selected)"
+  source_online_layer_available_in_gm: "NOT TESTED"
+  global_mapper_online_height_export: "NOT RUN"
+  global_mapper_new_fixed_grid_64_export: "G1 SRTM diagnostic PASS 4096 valid/0 NoData; source/datum/rights pending; old 629 NoData historical Copernicus"
+  terrain_builder_height_only_import: "Real pilot NOT RUN; source/datum/rights acceptance pending"
+  grid_first_rule: true
+  no_data_required_for_tb: 0
 verified:
   repository_initialized: true
-  map_generated: false
-  engine_load_test: false
-  crs_approved: false
-  local_environment_audited: false
+  game_map_generated: false
+  map_generated: false  # Back-compatible: means a playable Arma world, not a 2D preview.
+  game_engine_load_test: false
+  crs_approved: true  # Owner approval 2026-11-29, not final build.
+  local_environment_fully_audited: false
   original_assets_scanned: false
   grm_memory_root_cause: false
-next_gate: "Stage 001 evidence-based foundation audit"
-risks:
-  - "32 GiB RAM and unknown GRM peak"
-  - "single WRP streaming feasibility unproven"
-  - "CRS and full-world extent undetermined"
-  - "third-party asset licenses unknown"
+  global_mapper_26_2_x64_installed: true  # Per PR #38/#41 local Windows evidence.
+  global_mapper_gms_local_batch_pass: true  # Per PR #41 report, old 60x62 GIS export only.
+  local_gm_elevation_pass_for_old_60x62: true
+  osm_road_preview_reported: true
+  building_inventory_reported: true
+  windows_soak_60_pass: false
+  terrain_builder_import_pass: false
+# Historical decision; later scope D05/D09 and current_package govern today.
+owner_decision_2026_11_24:
+  map_first: true
+  current_task: "MAP-003 integrated pilot / Issue #42"
+  heights_acquired_and_exported_by: "Local Global Mapper 26.2 Pro 64-bit only"
+  assistant_role: "Provide precise tile, CRS, bounds and grid assignment; audit evidence"
+  python_gdal_or_github_actions_new_heightmap_generation_authorized: false
+  old_cloud_grid_artifacts_accepted_as_new_input: false
+  buildings_placed_on_map_authorized: false
+  building_models_generation_authorized: false
+  building_geocatalog_authorized: true
+  street_view_google_policy: "verified links only, no batch screenshot/download or geometry extraction"
+  tb_allowed_action: "one terrain-only import in separately proven safe empty TB sandbox"
+  generic_tb_uia_soak_retesting_authorized: false
+  stage_promotion_authorized: false
+  full_world_generation_authorized: false
+  auto_merge_authorized: false
+# Authoritative active package; historical sections below retain their original scope/date.
+current_package:
+  date: "2026-11-29"
+  id: "S04_03 production + remaining dependent gates"
+  branch: "feat/grm-auto01-native-windows"
+  draft_pr: 52
+  issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
+  roadmap: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
+  stage_status: "001 / PARTIAL"
+  center_wgs84_lat_lon: [51.4937905766872, 29.92063548501108]
+  center_evidence: "Owner Zona.grma3m, SHA256 e4f23c2a349d16332bbc296b35395f497e6ccfd0101b2f3ca819cf8f8b38925a; original 8192*10.875 m, owner accepted preserving center at new target size"
+  candidate_crs: "EPSG:32635; native GRM parity PASS; owner approved geographic basis 2026-11-29"
+  geographic_contract: "docs/map/P01_GEOGRAPHIC_CONTRACT.md"
+  candidate_bounds_utm_w_s_e_n_m: [661777.1794401305, 5667823.728932744, 743697.1794401305, 5749743.728932744]
+  candidate_geographic_tiles: ["N51E029", "N51E030"]
+  full_world_download_authorized: false
+  first_sector_authorized: "S04_03 only; owner 2026-11-29"
+  production_tile:
+    id: "S04_03"
+    status: "IN_PROGRESS; height GIS PASS"
+    height: "PASS 512x512 at 20m, 262144 valid TB and GRM each, 514x514 halo, zero NoData"
+    report: "docs/map/S04_03_PRODUCTION_HEIGHT.md"
+    tb_asc_sha256: "17b8c807bc77109d1cff94fdf816f10e91eeed878f1314cee4d94886d46db665"
+    grm_asc_sha256: "86f00551cd1f5031cf607ffe6c956260e1c223b713c8088290be11b8549d3b07"
+    satellite: "Working base owner-approved, actual GM source acquisition and 1024²/10m core + 1028² halo QC PASS; small NE haze visually observed, final cleanliness PARTIAL; GRM native raw imagery PASS; TB RGB24 native import/save PASS; full visual render/mapframe pending"
+    satellite_report: "docs/map/S04_03_SATELLITE.md"
+    satellite_sha256: "6c1886f9b357831b37414e28c22c9e3031a41ceae10cf3a355284b4e8512aad5"
+    working_epoch: "2021 satellite/DEM working base; modern civilian OSM accepted; fictional contemporary Zone, not 1980s reconstruction"
+    source_block: "docs/map/S04_03_GRM_SOURCE_BLOCK.md"
+    grm_height: "PASS native 262144/262144 Float32 equality; 3328 native contour paths, 65467 vertices, no raw builder"
+    grm_height_sha256: "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8"
+    vectors: "Modern OSM acquired and native readback PASS; 197 natural candidate polygons; sensitive/unknown excluded from game candidate, other civil layers pending; historical archive requirement superseded"
+    satellite_native_report: "docs/map/S04_03_SATELLITE_NATIVE.md"
+    satellite_grm_sha256: "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1"
+    tb_satellite_rgb24_sha256: "19c22073852147de5345aa61f99fc2a62aafbc22d44815b3a8a5a5d08814c5d6"
+    surfaces_water_roads_vegetation_buildings: "Stock native IdMap/SatMap natural-only PASS using old v03 technology baseline; custom mask historical; full geography/vanilla v04/placement not accepted"
+    native_integration: "TB terrain and RGB24 satellite native import/save PASS; combined fresh reopen/Mapframe/visual pending; native GRM height/raw imagery and bounded stock renderer PASS on v03 historical baseline"
+    tb_project_sha256: "b6eb843d7b0036bf60df64a2ef2b94ab93f972938c28852e66e6c1a6f7f58372"
+    completed_tiles: 0
+  source_policy: "Select from actual GM26.2 source catalog; maximum lawful confirmed native GSD; source master at native resolution, no upsampling; downsample game derivatives only"
+  g1_height_diagnostic:
+    status: "PASS geometry/QC only; SRTM source/datum/rights pending"
+    valid: 4096
+    nodata: 0
+    asc_tiff_delta_m: 0.000049988
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102"
+  g1_copdem_pilot:
+    status: "Owner-approved actual GM download/export and source/grid QC PASS bounded; native TB import/save/reopen PASS"
+    report: "docs/map/P01_COPDEM_PILOT.md"
+    source: "GLO-30 Public 2021 DGED DSM N51E030; EGM2008 per provider; EPSG32636 pilot"
+    valid: 4096
+    nodata: 0
+    asc_min_m: 105.0
+    asc_max_m: 136.2559
+    asc_tiff_delta_m: 0.000049975586
+    five_source_control_delta_m: 0.000083367251
+    asc_sha256: "907f9e5172e988cf8b6397c6c9eaceff205c7234a5aafd1dbdfb911e48460a87"
+    tb_status: "COPDEM_PILOT native terrain-only import/save/fresh reopen PASS; zero objects, WGC 1920x1040; own editors closed; mapframe/native numeric readback NOT RUN"
+  g2_imagery:
+    status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
+    catalog_inventory: "PASS bounded actual GM26.2 catalog; World Imagery present, exact native GSD/coverage/rights not accepted; no new imagery acquired"
+    native_seam_probe: "PASS synthetic: native RawSatelliteImageData/BuildContext, 1024/1024 whole vs four sectors, 64 seam transitions, 5 denied builder requests; actual GeoTIFF/renderer not tested"
+    native_real_tiff_probe: "PASS bounded existing diagnostic TIFF decode to GRM, 4096/4096 nodes at 20m, 4 tiles, 16384/16384 independent bytes; production source/render not accepted"
+    pilot_export:
+      dimensions: [480, 480]
+      pixel_m: 4
+      epsg: 32636
+      opaque: 230400
+      nonopaque: 0
+      runtime_s: 58.2042168
+      tiff_bytes: 925922
+      tiff_sha256: "7992049dcc8ee919f1e01bcb15595679ab0c9ac31df10068183b7d43938ae7a4"
+      actual_source: "EOX 2016 layer requested and metadata confirmed; native detail about 10m, actual WMTS matrix not captured"
+      qc_report: "docs/map/MAP_003_G2_IMAGERY.md"
+    contract: "docs/map/MAP_003_G2_IMAGERY.md"
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198882228"
+  worker: "S04_03 production v03R1 one-command native GRM height+satellite and handoff PASS, resume all SKIP, pre-start stop PASS; GM and TB reused, full conveyor PARTIAL"
+  worker_production_report: "docs/automation/S04_03_PRODUCTION_WORKER.md"
+  worker_source_queue_report: "docs/automation/S04_03_WORKER_SOURCE_QUEUE.md"
+  source_cache: "PASS 4 original files/359552430 bytes, SHA256 and GeoTIFF headers, indexed in place"
+  source_cache_sha256: "01c67424c1bff60a9d6b852a070d5f7d85061f78ba5df25d14dc092fdc43d30d"
+  sector_queue: "64 logical entries, 224 directed neighbors, one authorized, 0 complete; scheduling other 63 NOT AUTHORIZED"
+  sector_queue_sha256: "0415235aa7057694f02407048885a66f6a7083a40e767a8a4564f2bd03165a6e"
+  worker_tb_reopen: "BLOCKED_NO_FOREGROUND; own blank TB closed, original and copied core unchanged, no native open/save/WGC"
+  worker_current_entry: "modern_run.py existing v03 natural-only native baseline; not approved as production profile; migrate to verified A3-first v04 before extending" 
+  owner_decisions: "docs/PROJECT_DECISIONS.md"
+  target_asset_profile: "A3-first v04; CAWorld/A3_Map_Data already selected and implemented candidate, SHA e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e; EDITOR_ONLY_BLOCKED_FOR_GENERATION; locate/reproduce exact existing candidate; no external runtime dependencies allowed"
+  v03_disposition: "HISTORICAL_TECHNOLOGY_BASELINE only; not target profile; third-party base rejected by D01/D02"
+  stock_native_render_report: "docs/automation/S04_03_STOCK_NATIVE_RENDER.md"
+  stock_native_render: "PASS natural-only 1024x1024/10m, 1048576 opaque pixels, 5 native colors, 24 builders once; exact manual/Worker parity, GM height and satellite unchanged; full geography NOT RUN"
+  native_render_current_sha256: "73765bcacb8fbc7cb73164427ebc70eb99756dcf6be6f75a0495dedfa5c8bef8"
+  worker_script_audit: "docs/automation/ZONE80_WORKER_SCRIPT_AUDIT.md"
+  worker_current_code_sha256: "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baa99fb231a"
+  worker_readiness: "PASS native render natural-only; repeat SKIP, legacy surface entry still guarded; release/placement NOT RUN"
+  native_route: "Actual existing GRM BuildersCatalog/BuildContext + IdMapRender/SatMapRender via minimal local input bridge; no gentb, custom mask or placement"
+  natural_surface_report: "docs/automation/S04_03_NATURAL_SURFACES.md"
+  natural_surface: "HISTORICAL REVIEW_ONLY candidate; not required for native GRM, no full IdMap or placement"
+  surface_current_sha256: "b5b0fddac791186510548ab0fd0de568515495c4277768582f53c9c618d5f218"
+  vector_source_policy: "Owner-approved contemporary public civilian OSM; 2021 imagery retained, fictional adaptation separate; no sensitive infrastructure"
+  modern_osm_report: "docs/automation/S04_03_MODERN_OSM.md"
+  modern_osm: "ACQUIRED SliceOSM 2026-11-29T16:54:51Z, 837988 bytes, native 101495 elements; conservative natural candidate 197 polygons/3810 vertices PASS, actual source completeness/priority/seams pending"
+  modern_current_sha256: "1f496063744ce5f37061ea653d4f8bf4bd1a4694f88679c747c1f3c0de797c37"
+  conveyor_stage2_report: "docs/automation/S04_03_STAGE2_ASSETS.md"
+  conveyor_stage2: "PARTIAL; native v03 catalog and stock render measured, v03 baseline only; A3-first v04 target, gameplay placement/runtime NOT RUN"
+  conveyor_stage2_assets: "201/203 loose files on P: nonempty; two ice textures missing; both ZPB prop MLOD SHA match; runtime/placement gates remain"
+  conveyor_stage2_current_sha256: "daa5314ed5e11d2d5d5c6e76ffc17d0fc5bc5ee2d5dd2e01b3253d1d05c3fe9f"
+  conveyor_stage1_intake_report: "docs/automation/S04_03_STAGE1_INTAKE.md"
+  conveyor_stage1_intake: "HISTORICAL XML fixture and known-original recovery code; historical inbox no longer required, real cache miss NOT RUN"
+  conveyor_stage1_current_sha256: "4cbe99aa195920447426f168a7b0aba1c0b3636b0ee1cd04a6528a05db561c39"
+  conveyor_plan: "docs/automation/ZONE80_CONVEYOR_PLAN.md"
+  conveyor_stage1_report: "docs/automation/S04_03_STAGE1_GEODATA.md"
+  conveyor_stage1: "PARTIAL generic acquisition/recovery; existing four originals and GM export PASS, modern OSM acquired; old PARTIAL_OSM_BLOCKED receipt historical"
+  conveyor_stage1_sha256: "761ffb870d3c7a41ab88dbf631c4c4b1d4817721bf015bc9e935e93f85e39606"
+  worker_production_identity: "3d0f7a6b3927867e9775b9a201a4dfb16e862c863fa826c4849db50f7fb7f555"
+  worker_handoff_manifest_sha256: "6c6fc24767110754d27f7073b11aa0a0e2edeff896ca21639bbd6cc688dcfa29"
+  worker_handoff_files: 14
+  worker_resume_seconds: 1.2451587
+  worker_code_sha256: "ca7a02b919d9919683407c677d31d6b2b98df91d2e3d77947d370b1d53faad0b"
+  grm: "Native synthetic generation PASS; real placement/dependency gates pending"
+  tb:
+    status: "Synthetic native open and object export PASS, full acceptance PARTIAL"
+    fresh_unique_objects: 4563
+    lost: 0
+    extra: 0
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549"
+    native_shapes: "Export PASS actual SHP/SHX/DBF/PRJ; 2 lines/20 vertices/IDs preserved; max 0.00000655098m; strict schema/exact equality PARTIAL; source PRJ absent; docs/map/T01_NATIVE_SHAPES_RESULT.md"
+    remaining: "Strict native shape schema/CRS acceptance, template Height effect, exact probe, fresh recovery"
+  buldozer:
+    status: "Changed-copy center visualization PASS only"
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
+  arma: "NOT RUN"
+  next: "D01/D02: locate or reproduce previously emitted A3-first v04 using existing builder, exact profile check; resolve remaining ice/stock dependency/runtime gates without third-party mods; then native layers. Do not repeat base-world research or extend v03."
+  window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
+  channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
+  owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
 
+# HISTORICAL ONLY: all top-level sections below preserve earlier evidence; NEVER dispatch tasks from them. current_package and PROJECT_DECISIONS win.
+historical_evidence:
+  gm26_old_export:
+    source: "Draft PR #41 / docs/map/MAP_001_PROGRESS.md"
+    local_windows_reported: true
+    batch_exit_code: 0
+    ncols: 60
+    nrows: 62
+    cellsize_m: 30
+    crs: "EPSG:32636"
+    nodata_count: 253
+    assessment: "PASS as GIS intermediate; NOT a ready pilot 64x64 TB heightmap"
+  roads_and_buildings:
+    osm_highway_ways: 446
+    svg_road_polylines_reported: 453
+    building_way_polygons: 439
+    unresolved_osm_relations: 27
+    note: "building=no exists; no model placement, historical validity unknown"
+  tb_automation:
+    autonomous_launch_reported: "PASS in historical Windows test"
+    uia_203_nodes_reported: "PASS read-only; Invoke not executed"
+    real_soak: "PARTIAL: 50/120 cycles, 5/12 UIA inventories"
+    old_stop_cause: "CAUSE_UNKNOWN"
+    synthetic_lifetime: "PASS: 27 min 0.112 sec and exit 0, NOT a real SOAK"
+  cloud_fixed_grid_history:
+    workflow: "https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/45386386065"
+    prior_grid: "64x64 and 0 NoData in GitHub; historical only"
+    policy: "SUPERSEDED: PR #43 closed, do not reuse or regenerate as current height source"
 prior_report_evidence:
   source: "Private ChatGPT Library: /Арма/STALKER-Zone80/03_Отчёты"
   report_date: "2026-11-21"
-  needs_local_reverification: true
-  windows_reported_by_audit: "Windows 10 Pro"
+  context: "A specific Windows 10 Pro audit; user also reports Windows 11 Pro host"
+  os_reverification_required: true
   studio_seen_in_older_logs: "0.9"
   prior_failure_log_signature: "Task disposal of incomplete Task during RawSatelliteImage"
-  private_memory_at_failure_gb_approx: "8.3-8.7 (reported by GRM logs; not measured by this session)"
+  private_memory_at_failure_gb_approx: "8.3-8.7 according to historical GRM logs"
   out_of_memory_confirmed: false
-  microprototype_config_exists_in_library: true
-  microprototype_executed: false
+  old_microprototype_executed: false
+next_gate: "See current_package.next; no replay of historical checkpoints"
+risks:
+  - "Wrong or unavailable GM Online Data source/layer: log actual source and licensing"
+  - "Wrong grid/NoData or pixel centers: block Terrain Builder import"
+  - "Copernicus DSM is not bare-earth or historically validated terrain"
+  - "Production world CRS and extent approved; complete world generation remains gated"
+  - "Main has older docs; many stacked Draft PR are unmerged"
+  - "Arma WRP/PBO and in-game build have never been demonstrated"
+
+integrated_map003_assignment:
+  issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
+  single_large_task_authorized: true
+  separate_small_issues_required: false
+  completed_new_run: false
+  streams:
+    height_source_export_in_gm26: "DIAGNOSTIC PASS; final BLOCKED (629 NoData)"
+    roads_geospatial_alignment_and_preview: "PASS for existing source bbox; coverage incomplete"
+    building_catalog_and_model_family_requirements: "PARTIAL; 449 records, candidate groups not confirmed series"
+    tb_terrain_only_isolated_import: "BLOCKED; NOT RUN; safe sandbox mandatory"
+  consolidated_report_path: "docs/map/MAP_003_INTEGRATED_RESULT.md"
+  building_requirements_report_path: "docs/map/BUILDING_MODEL_NEEDS.md"
+  output_branch_and_pr: "new Draft PR from checked current head; no merge"
+
+map003_local_evidence:
+  report: "docs/map/MAP_003_INTEGRATED_RESULT.md"
+  exact_asc_diagnostic: "64x64 at 30m, 629 NoData; final output BLOCKED"
+  roads: "446 source IDs projected by GM; original OSM extent only"
+  building_catalog: "PARTIAL; 449 records, not independent physical buildings"
+  tb_import: "BLOCKED; height input incomplete"
+
+map003_offline_geocatalog:
+  status: "PASS for offline analysis of existing snapshot; inventory and historical identification PARTIAL"
+  source_pr: 46
+  source_head: "184e8944911bc7fe190ec9a5970b5e3fd2f8c39e"
+  building_records: 449
+  valid_geometries: 449
+  exact_geometry_duplicates: 0
+  positive_overlap_pairs: 12
+  substantive_overlap_pairs: 11
+  records_flagged_for_overlap_review: 18
+  residential_records_screened: 135
+  candidate_repeat_groups: 28
+  grouped_records: 96
+  singleton_records: 39
+  road_source_ids: 446
+  road_line_parts: 453
+  total_source_line_length_km: 69.863
+  geometry_graph_components: 25
+  graph_is_routable: false
+  candidate_groups_are_confirmed_model_families: false
+  original_relation_member_roles_available: false
+  result_document: "docs/map/PRIPYAT_DIGITAL_GEOCATALOG.md"
+  reference_document: "docs/map/PRIPYAT_REFERENCE_REGISTER.md"
+  new_heightmap_generated: false
+  tb_import_performed: false
+
+local_background_automation:
+  handoff: "docs/automation/LUNA_HANDOFF.md"
+  contract: "docs/automation/WORKER_CONTRACT.md"
+  status: "CC-02 bounded Linux synthetic recovery tested; Windows NOT RUN"
+  synthetic_tests: "CC-01 historical PASS; CC-02 13 methods PASS twice, 9 invalid manifest subcases"
+  native_grm_layer: "PASS bounded Linux synthetic CC05P; real generation gated; Worker integration NOT RUN"
+  scheduler_registered: false
+  scheduler_registration_authorized: false
+  full_world_authorized: false
+  height_authority: "GM26.2 only"
+
+current_checkpoint:
+  report: "docs/map/MAP_003_CURRENT_CHECKPOINT.md"
+  evidence_cutoff_sha: "ff84106de719dbb17fd1caa749cf5aa5269b9698"
+  agent_resume: "docs/automation/RESUME_CC05Q.md"
+  date: "2026-11-25"
+grm_configuration:
+  upstream_version: "v0.11.1"
+  upstream_sha: "2aef2040836daa11a8a368bb0c7f9ecd8f405d65"
+  installed_version_verified: false
+  minimal_dependencies_policy: "docs/integration/MINIMAL_DEPENDENCIES.md"
+  source_reference_unique_paths: 204
+  source_reference_stock_candidates: 181
+  source_reference_external: 23
+  owner_base_references: 344
+  owner_base_stock_loose_present: 321
+  owner_base_external_loose_absent: 23
+  ground_color_candidates: 55
+  paired_normal_candidates: 54
+  inventory_errors: 0
+  dependency_closure_verified: false
+  v02_studio_open_save: "PASS editor only; 6/7 changed surfaces restored"
+  v03_status: "EDITOR/REVIEW ONLY for production; strict native parser and synthetic placement PASS CC05P"
+  v03_reference_count: 203
+  v03_inventory_or_pair_covered: 179
+  v03_new_stock_surface_unverified: 22
+  v03_external_ice: 2
+  v03_negative_subcases_passed: 12
+  v03_material_definitions: 11
+  v03_material_usages: 16
+  v03_zip_sha256: "5c1acdf80eaa5e0fd61adddd41845946e8df6e994881c16faaaf2a20cdbee90a"
+  v03_artifact: "Zone80_Config_Preflight_v03.zip (owner copy; not committed)"
+  unresolved_base_world: "arm_world_centraleurope"
+  unresolved_base_dependency: "arm_centraleurope"
+  mud_surface_verified: false
+  production_compiler_ready: false
+  gm_adapter_implemented: true  # Bounded synthetic bridge only; real GM factory disabled.
+  native_generation_authorized: false
+  native_generation_tested: false  # Real generation only; synthetic native probe separately PASS.
+  native_synthetic_generation_tested: true
+  report: "docs/map/GRM_CONFIG_PREFLIGHT_V03.md"
+map003_surface_and_coverage:
+  valid_height_cells: 3467
+  nodata_cells: 629
+  building_records_fully_covered: 444
+  road_ids_fully_covered: 427
+  pedestrian_area_polygons: 45
+  pedestrian_area_m2: 32994.114
+  pedestrian_area_building_overlap_count: 32
+  landcover_complete: false
+  reports:
+    - "docs/map/MAP_003_COVERAGE_AUDIT.md"
+    - "docs/map/MAP_003_ROAD_AUDIT.md"
+    - "docs/map/MAP_003_SURFACE_AUDIT.md"
+
+control_center_roadmap:
+  document: "docs/automation/CONTROL_CENTER_ROADMAP.md"
+  date: "2026-11-25"
+  baseline_sha: "b53d0db35a384efac84b84199bda98c6db8548fe"
+  status: "CC-05P bounded integrated native job/result PASS; production gates BLOCKED"
+  next_proposed_step: "CC-05Q guarded synthetic native child + existing CC02 Worker; CC-06 deferred"
+  stages:
+    CC-01: "PASS bounded Linux synthetic core; Windows and full resource contract pending"
+    CC-02: "PASS bounded Linux synthetic fault injection; hard resource/Windows gates pending"
+    CC-03: "PASS synthetic logical sector planning; native GIS seams NOT RUN"
+    CC-04: "PASS review-only assembly/audit core; production compiler BLOCKED"
+    CC-05: "PARTIAL; through CC05P integrated synthetic job/result PASS; CC05Q next; real generation BLOCKED"
+    CC-06: "DEFERRED until GM-only GRM integration prototype verified"
+    CC-07: "PLANNED; gated Windows integration"
+  actual_windows_validation: false
+  production_generation_authorized: false
+  scheduler_registration_authorized: false
+  overall_stage_unchanged: "001 / PARTIAL"
+
+cc01_result:
+  report: "docs/automation/CC01_RESULT.md"
+  base_sha: "134b07632bfe271a8cc1d3431381e83b26379b83"
+  synthetic_test_methods_passed: 9
+  manifest_negative_subcases_passed: 14
+  linux_cli_demo_jobs_passed: 2
+  linux_cli_resume_jobs_skipped: 2
+  windows_tested: false
+  scheduler_registered: false
+  native_jobs_authorized: false
+
+cc02_result:
+  report: "docs/automation/CC02_RESULT.md"
+  base_sha: "f585327a32849c7c83601a275c4d23a178b54cf0"
+  synthetic_test_methods_passed: 13
+  full_suite_passes: 2
+  invalid_manifest_subcases_passed: 9
+  actual_runner_kill_recovery: true
+  actual_active_cancel_descendant: true
+  linux_cli_demo_jobs_passed: 2
+  linux_cli_resume_jobs_skipped: 2
+  sampled_group_rss_limit_tested: true
+  hard_tree_resource_limit_verified: false
+  windows_tested: false
+  native_jobs_authorized: false
+  scheduler_registered: false
+
+cc03_result:
+  report: "docs/automation/CC03_RESULT.md"
+  base_sha: "0591395c40937fd524d4e9cafc4decf98f54942b"
+  logical_sectors: 64
+  shared_edges: 112
+  positive_core_overlap_pairs: 0
+  synthetic_test_methods_passed: 11
+  full_suite_passes: 2
+  existing_foundation_inputs_blob_verified: 5
+  interior_edit_dirty_sectors: 1
+  boundary_edit_dirty_sectors: 2
+  changed_global_rules_dirty_sectors: 64
+  worker_job_integration_tested: false
+  production_crs_approved: false
+  native_seams_tested: false
+  geographic_height_generation: false
+  placement_performed: false
+
+cc04_result:
+  report: "docs/automation/CC04_RESULT.md"
+  base_sha: "408680a81267647957506170634f73ce930a141d"
+  synthetic_test_methods_passed: 13
+  full_suite_passes: 2
+  module_groups: 6
+  material_definitions: 11
+  material_usages: 16
+  road_profiles: 9
+  v03_review_repeated_identically: true
+  v03_unique_references: 203
+  v03_inventory_present: 179
+  v03_stock_unverified: 22
+  v03_external: 2
+  runtime_approved_resources: 0
+  reference_catalog_unique_paths: 204
+  zpb_reserved_status: "CANDIDATE; not selectable"
+  production_output_enabled: false
+  native_schema_or_runtime_verified: false
+  real_dependency_closure_verified: false
+
+cc05_result:
+  report: "docs/automation/CC05_RESULT.md"
+  base_sha: "3658b56cff0dfab28778da688165dde9ae94d6bc"
+  synthetic_test_methods_passed: 12
+  full_suite_passes: 2
+  actual_archive_reviewed: true
+  actual_control_samples_match: 5
+  actual_valid_cells: 3467
+  actual_nodata_cells: 629
+  actual_cli_exit: 2
+  cell_center_to_node_offset_m_each_axis: 15
+  native_provider_implemented: false
+  native_grm_tested: false
+  real_raster_written: false
+  general_crs_parser_implemented: false
+  current_actual_input_pinned_historical_only: true
+  next: "CC-06 offline Control Center"
+
+cc05b_result:
+  report: "docs/automation/CC05B_RESULT.md"
+  base_sha: "51d364e3b5e6a410412b5ab6da8e04c3094f8902"
+  owner_selected_direct_gm_to_grm: true
+  python_tests_passed: 8
+  python_full_suite_passes: 2
+  historical_node_alignment_rejected: true
+  csharp_candidate_written: true
+  csharp_compiled_locally: false
+  csharp_smoke_tested: false
+  real_context_enabled: false
+  native_layer_tested: false
+  node_aligned_real_export_verified: false
+  upstream_source_license_verified: false
+  ui_deferred: true
+  next: "CC-05C native synthetic smoke test then reviewed offline layer integration"
+
+cc05c_environment:
+  report: "docs/automation/CC05C_ENVIRONMENT.md"
+  sdk_version: "10.0.404"
+  sdk_smoke: "PASS dependency-free net10.0"
+  source_archive_crc: "PASS"
+  nuget_restore: "PASS core from owner offline packages"
+  offline_collector_delivered: true
+  windows_collector_tested: false
+  bridge_compilation: "PASS net10.0 Release; 0 errors; 31 upstream warnings"
+  next: "CC-05D pinned BIS source + Arma3 offline dependencies; synthetic layer integration"
+
+cc05c_result:
+  report: "docs/automation/CC05C_RESULT.md"
+  base_sha: "92feae3bc30f12cda711c3803e3b7071fde8ee46"
+  offline_package_hashes_verified: 34
+  core_resolved_lock_matches: 32
+  upstream_core_files_unchanged: 344
+  build_errors: 0
+  upstream_build_warnings: 31
+  native_core_smoke_passes: 2
+  python_tests_passed: 8
+  arma3_assembly_tested: false
+  real_elevation_input_enabled: false
+  next: "CC-05D Arma3 layer companion; CC-06 deferred"
+
+cc05d_result:
+  report: "docs/automation/CC05D_RESULT.md"
+  base_sha: "aa5d847f1811c0682d1b22210e96eb02f93fe001"
+  offline_package_hashes_verified: 39
+  arma3_resolved_lock_matches: 35
+  bis_core_resolved_lock_matches: 3
+  grm_source_files_unchanged: 530
+  bis_source_files_unchanged: 173
+  arma3_build_errors: 0
+  arma3_build_warnings: 12
+  synthetic_native_tree_probe_passes: 2
+  synthetic_source_tree_points: 3
+  synthetic_selected_counts: [0, 1, 3]
+  actual_gm_input_enabled: false
+  real_layer_generation: false
+  next: "CC-05E offline pilot input/config/coordinate gates; UI deferred"
+
+cc05e_result:
+  report: "docs/automation/CC05E_RESULT.md"
+  base_sha: "7194dafa8c43c02e8484a7f1556f29378bfa3149"
+  native_config_diagnostic_passes: 2
+  strict_unresolved_model_refusal: true
+  unresolved_model_paths: 163
+  material_definitions: 11
+  material_usages: 16
+  material_surfaces: 10
+  road_profiles: 9
+  coordinate_control_corners: 4
+  max_local_corner_error_m: 0.000122
+  max_absolute_utm_error_m: 0.000933
+  modified_input_rejections: 2
+  runtime_approved_resources: 0
+  library_toolchain_archives_confirmed: 5
+  library_input_snapshots_confirmed: 5
+  library_index: "docs/LIBRARY_INDEX.md"
+  real_gm_grid_consumed: false
+  real_layer_generation: false
+  next: "CC-05F model metadata and offline source gates; UI deferred"
+
+cc05f_result:
+  report: "docs/automation/CC05F_RESULT.md"
+  cache_records: 491
+  required_model_paths: 163
+  metadata_covered: 163
+  prior_inventory_present: 141
+  new_clutter_unverified: 22
+  native_strict_parse_passes: 2
+  runtime_approved: 0
+  real_generation: false
+  next: "CC-05G offline layer closure and synthetic v03 layer test"
+
+cc05g_result:
+  report: "docs/automation/CC05G_RESULT.md"
+  actual_v03_synthetic_layer: "PASS bounded"
+  native_builder_types: 7
+  synthetic_tree_records: 26
+  configured_tree_models_used: 4
+  repeat_identical: true
+  elevation_shift_m: 100
+  grid_unchanged: true
+  missing_dependency_refused: true
+  outside_road_clearance_m: 2
+  inside_road_clearance_m: 0
+  production_collision_gate: "FAIL"
+  real_generation: false
+  next: "CC-05H owner-approved policy-aware placement; forest layer closure"
+
+cc05h_result:
+  report: "docs/automation/CC05H_RESULT.md"
+  policy: "docs/map/VEGETATION_SUCCESSION_POLICY.md"
+  owner_approved: true
+  universal_road_exclusion: false
+  synthetic_native_runs: 2
+  state_overlay_scope: "synthetic axis-aligned rectangles"
+  native_selected_counts: [6, 5, 5]
+  native_on_road_counts: [1, 0, 0]
+  observed_abandoned_anchor_preserved: true
+  max_composition_offset_m: 2.3656
+  synthetic_partial_density_selected: 52
+  duplicate_and_invalid_density_refused: true
+  sector_ownership_tested: true
+  local_digest_invalidation_tested: true
+  upstream_source_files_unchanged: 703
+  real_generation: false
+  next: "CC-05I native forest closure and synthetic policy integration"
+
+cc05i_result:
+  report: "docs/automation/CC05I_RESULT.md"
+  native_forest_probe_passes: 2
+  stock_forest_builder_refused: "ElevationWithLakesData"
+  geometry_adapter_scope: "single synthetic forest polygon"
+  native_model_counts: [2829, 2769, 2769]
+  distinct_models: 46
+  on_road_counts: [50, 0, 0]
+  final_review_counts: [3, 5, 5]
+  lake_and_cutline_points: 0
+  relative_records_unchanged_plus_100m: true
+  multi_polygon_determinism_tested: false
+  real_generation: false
+  next: "CC-05J forest edge/radial and scrub closure, polygon policy and final points/seams"
+
+cc05j_result:
+  report: "docs/automation/CC05J_RESULT.md"
+  native_generators_tested: 5
+  native_probe_passes: 2
+  synthetic_forest_source_polygons: 2
+  native_model_counts: [1616, 1692, 1692]
+  on_road_counts: [41, 0, 0]
+  final_review_counts: [21, 33, 33]
+  stock_scrub_radial_elevation_dependency_refused: true
+  global_final_ownership_reconciled: true
+  clip_first_equivalence: "FAIL"
+  full_forest_records: 737
+  clip_first_records: 738
+  common_exact_csv_records: 216
+  full_halo_tested: false
+  cross_layer_collision_tested: false
+  real_generation: false
+  next: "CC-05K native road/rail/infrastructure review and bounded road layer"
+
+cc05k_result:
+  report: "docs/automation/CC05K_RESULT.md"
+  native_probe_passes: 2
+  synthetic_roads: 3
+  native_shape_roundtrip_records: 2
+  road_profiles_checked: 9
+  native_rail_segments: 4
+  bridge_model_records: 4
+  rail_model_records: 9
+  short_isolated_bridge_omitted: true
+  disused_rail_state_preserved: false
+  absolute_z_shift_m: 100
+  grid_unchanged: true
+  physical_grade_and_fit_tested: false
+  real_generation: false
+  next: "CC-05L hydrography and surface dependency review"
+
+cc05l_result:
+  report: "docs/automation/CC05L_RESULT.md"
+  native_probe_passes: 2
+  lake_polygons: 2
+  watercourse_paths: 3
+  native_watercourse_records: 13
+  material_usages_checked: 16
+  material_ids_checked: 11
+  missing_surface_definitions: 1
+  diagnostic_mask_pixels: [480, 480]
+  diagnostic_mask_colors: 3
+  full_native_idmap_tested: false
+  native_radial_elevation_dependency_refused: true
+  stream_tunnel_flag_correct: false
+  canal_emitted: false
+  source_river_width_preserved: false
+  lake_edge_inset_m: 25
+  grid_unchanged: true
+  real_generation: false
+  next: "CC-05M GM-only surface geometry contract and full priority review"
+
+cc05m_result:
+  report: "docs/automation/CC05M_RESULT.md"
+  native_probe_passes: 2
+  fixture_osm_ways: 15
+  material_usages: 16
+  material_ids: 11
+  render_slots_including_default: 18
+  visible_semantic_slots: 15
+  visible_material_colors: 9
+  diagnostic_mask_pixels: [480, 480]
+  semantic_controls_per_run: 17
+  invalid_input_refusals_per_run: 4
+  all_pixels_mapping_checked: true
+  asphalt_candidate_changed_pixels: 2800
+  native_asphalt_excludes_forest: true
+  full_native_idmap_tested: false
+  full_priority_graph_tested: false
+  grid_unchanged: true
+  real_generation: false
+  next: "CC-05N remaining native infrastructure placement and consolidation"
+
+cc05n_result:
+  report: "docs/automation/CC05N_RESULT.md"
+  native_probe_passes: 2
+  fence_model_records: 55
+  oriented_model_records: 5
+  explicit_tree_row_records: 8
+  sidewalk_records: 0
+  procedural_lamp_records: 0
+  explicit_lamp_records: 1
+  total_model_records: 68
+  fence_points_on_road: 1
+  unsupported_fixture_features: ["retaining_wall", "gate", "power_pole"]
+  postbox_unconfigured: true
+  grid_unchanged: true
+  complete_native_catalog_tested: false
+  real_generation: false
+  next: "CC-05O consolidated synthetic pipeline and review contracts"
+
+cc05o_result:
+  report: "docs/automation/CC05O_RESULT.md"
+  integrated_synthetic_probe_passes: 2
+  native_catalog_count: 27
+  native_generators_invoked: 13
+  native_generators_not_run: 14
+  tagged_way_count: 21
+  tagged_node_count: 7
+  native_records: [1015, 1062, 1062]
+  point_review_held: [21, 14, 14]
+  point_pass_records: [994, 1048, 1048]
+  point_pass_road_plants: [31, 0, 0]
+  unknown_source_review_separate: true
+  duplicate_csv_groups: 0
+  road_memory_roundtrip: true
+  surface_pixels_checked_per_run: 230400
+  full_native_idmap_tested: false
+  grid_unchanged: true
+  complete_provenance_and_halo_tested: false
+  worker_integration_tested: false
+  real_generation: false
+  next: "CC-05P catalog disposition and fail-closed common job/input contract"
+
+cc05p_result:
+  report: "docs/automation/CC05P_RESULT.md"
+  verification_suites_passed: 2
+  native_jobs_per_suite: 5
+  input_refusals_per_suite: 20
+  output_refusals_per_suite: 6
+  native_catalog_count: 27
+  enabled_synthetic: 12
+  disabled_verified_empty: 1
+  disabled_zpb: 1
+  pending_review: 13
+  canonical_job_id_tested: true
+  stable_logical_ids_height_shift_tested: true
+  content_hash_height_shift_tested: true
+  per_model_source_lineage_complete: false
+  executable_hash_bound_in_job: false
+  worker_integration_tested: false
+  durable_manifest_tested: false
+  real_generation: false
+  next: "CC-05Q guarded native synthetic child and Worker integration"
+
+agent_handoff_2026_11_25:
+  document: "docs/automation/RESUME_CC05Q.md"
+  working_branch: "audit/map003-digital-geocatalog"
+  draft_pr: 47
+  evidence_cutoff_sha: "ff84106de719dbb17fd1caa749cf5aa5269b9698"
+  last_measured_cloud_block: "CC-05P"
+  next_cloud_block: "CC-05Q"
+  next_cloud_status: "NOT RUN"
+  local_parallel_task: "MAP-003 complete GM-only coverage and read-only asset gates; TB terrain-only after safety"
+  local_grid_nodata: 629
+  cc06_ui: "DEFERRED"
+  stage_promotion: false
+  docs_only_update: true
+
+# Supersedes earlier historical CC05P handoff, not its measured scope.
+cc05q_result:
+  report: "docs/automation/CC05Q_NATIVE_RESULT.md"
+  code_sha: "2c5b696571407b38d2fcf781a0b31a1c6a017a6b"
+  draft_pr: 48
+  native_linux_synthetic_status: "PASS_BOUNDED"
+  overall_status: "PARTIAL"
+  suites_passed: 2
+  checks_per_suite: 12
+  successful_native_starts_per_suite: 4
+  interrupted_or_failed_native_starts_per_suite: 4
+  restored_sdk: "10.0.404"
+  runtime: "10.0.15"
+  native_build_errors: 0
+  native_build_warnings: 43
+  worker_integration_tested: true
+  durable_review_manifest_tested: true
+  windows_tested: false
+  real_generation: false
+  local_grid_nodata: 629
+  next_proposed: "CC-05R Worker to Sector Manager contract"
+  next_status: "NOT RUN"
+  handoff: "docs/automation/RESUME_AFTER_CC05Q.md"
+
+cc05r_result:
+  report: "docs/automation/CC05R_RESULT.md"
+  code_sha: "7954bd57b9d7ca72404b1841204989f906686459"
+  branch: "feat/cc05r-sector-review"
+  status: "PASS_BOUNDED_SYNTHETIC"
+  overall_status: "PARTIAL"
+  suites_passed: 2
+  checks_per_suite: 12
+  native_starts_per_suite: 2
+  logical_review_nodes: 64
+  shared_edges: 112
+  covered_fixture_nodes: 2
+  not_covered_nodes: 62
+  baseline_records: [917, 77, 21]
+  changed_native_total: 1062
+  rebuilt_interior: 1
+  rebuilt_boundary: 2
+  rebuilt_review_rules: 64
+  rebuilt_native_dependency: 2
+  independent_native_sectors_tested: false
+  real_generation: false
+  next_proposed: "CC06A read-only Control Center"
+  next_status: "NOT RUN"
+  handoff: "docs/automation/RESUME_AFTER_CC05R.md"
+
+owner_map_first_2026_11_25:
+  supersedes_next_proposed: "CC06A"
+  cc06_status: "DEFERRED"
+  reason: "Owner requires practical real-map validation first"
+  active_task: "MAP-003 GM26.2 full pilot elevation coverage"
+  last_measured_nodata: 629
+  required_nodata: 0
+  real_native_placement_authorized: false
+  stage_promotion: false

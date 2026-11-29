@@ -1,0 +1,11 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using GameRealisticMap.Osm;
+static string Hash(string p)=>Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(p))).ToLowerInvariant();
+if(args.Length!=2)throw new ArgumentException("exact XML and SHA256 required");
+var path=Path.GetFullPath(args[0]);
+if(Path.GetExtension(path)!=".xml" || new FileInfo(path).Length>30_000_000 || Hash(path)!=args[1])throw new InvalidDataException("source identity");
+var src=OsmDataSource.CreateFromFile(path);
+var n=src.Nodes.Count();var w=src.Ways.Count();var r=src.Relations.Count();
+if(src.All.Count()!=n+w+r || Hash(path)!=args[1])throw new InvalidDataException("native counts or source changed");
+Console.WriteLine(JsonSerializer.Serialize(new{nodes=n,ways=w,relations=r,sha256=args[1]}));

@@ -48,7 +48,12 @@ class FoundationTests(unittest.TestCase):
 
     def test_safety_flags(self):
         terrain, profile, geojson = validate_config.load_configuration(ROOT)
-        self.assertIsNone(terrain["production_crs"])
+        # D09 approves the common CRS without enabling production.
+        self.assertEqual(terrain["status"], "APPROVED_CRS_AND_EXTENT")
+        self.assertEqual(terrain["production_crs"], "EPSG:32635")
+        self.assertIn("EGM2008", terrain["vertical_datum"])
+        self.assertTrue(terrain["crs_approval_evidence"])
+        self.assertFalse(profile["enabled"])
         self.assertFalse(profile["downloads_enabled"])
         self.assertFalse(profile["full_world_generation_enabled"])
         self.assertEqual(geojson["features"], [])
