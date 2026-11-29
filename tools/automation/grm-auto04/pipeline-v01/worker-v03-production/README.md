@@ -21,3 +21,6 @@ Use stage2_run.py in existing WorkerV03R1. See [native asset gate](../../../../.
 
 ## Current approved modern OSM entry
 Run modern_run.py beside existing Worker modules. [Actual modern-source result](../../../../../docs/automation/S04_03_MODERN_OSM.md). This uses the acquired pinned modern PBF and natural-only native candidate; old historical inbox no longer a requirement. Verify existing raster and asset receipts; no new fetch on repeat. NativeCover source/metadata only; raw data and geometry local. Full generator/priority/render/placement and generic acquisition remain pending.
+
+## Current natural surface entry
+Run surface_run.py in the existing WorkerV03R1. [Actual report](../../../../../docs/automation/S04_03_NATURAL_SURFACES.md). Native polygon draw plus explicit candidate class priority and independent QC; no full stock renderer, no guessed default coverage, no placement. Build NativeSurface.csproj with pinned local GRM binaries and offline NuGet.Config. Source data, local raster results and binaries not published.
