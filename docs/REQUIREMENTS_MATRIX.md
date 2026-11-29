@@ -1,17 +1,24 @@
 # REQUIREMENTS MATRIX — проверяемые требования STALKER-Zone80
 
-**Live interpretation 29.11:** matrix below includes historical criterion snapshots; active status is current_package. REQ-102/103/106 GM actual S04_03 512²/20m and 0 NoData PASS; REQ-105 approved EPSG:32635; REQ-107 terrain and RGB24 import/save PASS bounded, combined reopen/Mapframe/visual pending; REQ-112 CRS/extent owner-approved + native parity PASS, full world coverage/seams NOT RUN. G2 10m working imagery and native raw consumer PASS; native natural-only v03 renderer PASS baseline, v04 runtime/placement NOT RUN. No old 629 NoData or 2021-only OSM blocker remains for this sector. [Height](map/S04_03_PRODUCTION_HEIGHT.md), [satellite](map/S04_03_SATELLITE_NATIVE.md), [render](automation/S04_03_STOCK_NATIVE_RENDER.md), [decisions](PROJECT_DECISIONS.md).
+**Действующие требования:** D01–D11, S04_03 grid from [terrain_extent](../config/terrain_extent.json), GM-only height, exact v04 target, native GRM, isolated TB and independent QA. Статусы только [PROJECT_STATE.yaml](PROJECT_STATE.yaml)/current_package и [VERIFICATION_LEDGER](VERIFICATION_LEDGER.md); таблицы ниже — датированные снимки критериев и evidence, не текущие статусы.
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
 
 Актуализация 2026-11-24. **Требование не равно результату.** Значения `PASS` означают, что именно указанный критерий доказан конкретным свидетельством. Статусы `PARTIAL`, `BLOCKED`, `NOT RUN`, `DEFERRED` не дают права объявить весь Stage `GO`.
 
-## Актуальные уточнения к существующим ID (29.11.2026)
+## Исторические уточнения к существующим ID (снимки 29.11.2026)
 - REQ-102/103/106: G1 64²×30 м SRTM diagnostic PASS, 4096 valid/0 NoData; source/datum/rights pending ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102)). 629 NoData — старый Copernicus snapshot; не повторять только ради числа.
 - REQ-107/113: synthetic TB native open/save/reopen/export и Buldozer center имеют ограниченный PASS; реальный пилот и playable world NOT RUN. 4563 exact fresh object records ([evidence](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7252617549)); native shape/template/recovery open.
 - REQ-112: EPSG:32635 common production grid and extent approved 29.11; native parity PASS. World coverage and adjacent-seam checks remain NOT RUN.
 - REQ-004/005: current AGENTS.md defines narrow P and channel exceptions, one Issue #42 with large packages.
 - Imagery G2: S04_03 actual GM Sentinel-2 2021 10m working base and native raw imagery/TB RGB24 import-save PASS; final quality, alternate source rights, Mapframe and seams pending. No bulk.
 - GRM-05: Windows bounded native GRM recovery PASS; TB full runner/reboot not tested. No promotion.
+
+## Соответствие действующих критериев ID
+- REQ-102/103/105/106/112: D09 и точная production grid; контрольные точки, datum, NoData, source/license, hash.
+- REQ-107/113: native TB isolation/import/reopen/Mapframe/visual и Arma runtime — раздельные gates.
+- GRM-01/02/03/04/05: D01/D02/D03, точный профиль и разрешённые зависимости, native outputs и Worker recovery; исторический v03 не release.
+- GRM-06: D06, verified common ZPB contract, реальные approved assets and separate placement gate.
+- REQ-004/005: AGENTS, D10/D11, one active Issue #42.
 
 ## Обязательные инварианты владельца
 
@@ -24,7 +31,7 @@
 | REQ-005 | Рабочие задачи Cursor/Луны выдавать в GitHub Issue, без ручного копирования из чата | Для каждого шага есть Issue, branch/base SHA, деливерабл, stop conditions | **ONGOING**, текущая [#42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) | Решение владельца, [PR #24](https://github.com/zukera2-stack/STALKER-Zone80/pull/24) (Draft) |
 | REQ-006 | Не проводить бесконечные общие TB SOAK/UIA проверки | По умолчанию тесты отменены; узкая проверка лишь для конкретного картографического блокера | **ENFORCED**, 60-мин SOAK не PASS | [#32](https://github.com/zukera2-stack/STALKER-Zone80/issues/32), [#34](https://github.com/zukera2-stack/STALKER-Zone80/issues/34) |
 
-## Реальный пилот Припяти: разрешённое и недоказанное
+## Исторический реальный пилот Припяти (24.11): критерии и тогдашний статус
 
 | ID | Требование | Конкретная проверка | Статус/ограничение | Ответственный / источник |
 |---|---|---|---|---|
@@ -56,7 +63,7 @@
 
 Обнаружив новое требование, обновить **этот ID**, ссылку на решение и критерий приёмки, затем обновить `PROJECT_STATE.yaml`, текущую Issue и доказательство в `VERIFICATION_LEDGER.md`. Новую Issue заводить только для новой самостоятельной работы; уточнения существующей Issue дописывать туда. Не переписывать исторический лог.
 
-## Интеграционный тест MAP-003 (уточнение владельца: максимальное укрупнение)
+## Исторический интеграционный тест MAP-003 (24.11; не поручение)
 
 **Одна [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42)**, один полный локальный прогон, **один сводный отчёт и один Draft PR**. Никаких новых тестовых Issues после каждого этапа. Результат — совместная проверка уже определённых `REQ-102…REQ-111`, **без** повышения Stage и без WRP/PBO/размещения объектов:
 
@@ -69,11 +76,11 @@
 
 **Автономность:** конкретную безопасную ошибку исправлять в рамках того же Issue; не блокировать независимые B/C из-за A/D. Новые Python/GDAL-generated heights, TB-UIA/SOAK, строения, WRP/PBO запрещены.
 
-## MAP-003 — актуализация приёмки
+## Историческая приёмка MAP-003
 
 [Фактический локальный отчёт](map/MAP_003_INTEGRATED_RESULT.md): A BLOCKED (629 NoData), B PASS в пределах исходной выборки, C PARTIAL (449 записей), D BLOCKED (неполная сетка). Stage 001 / PARTIAL.
 
-## GRM / automation acceptance — 25.11.2026
+## Historical GRM / automation acceptance — 25.11.2026
 | Requirement | Acceptance | Current status |
 |---|---|---|
 | GRM-01 minimal runtime deps | Actual CfgPatches and transitive resource closure, no paid entitlement dependency, clean game test | PARTIAL: policy and loose scan, engine NOT RUN |

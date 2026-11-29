@@ -107,7 +107,8 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("D11:", state)
         self.assertIn('branch: "main"', state)
         self.assertIn("current_package", start)
-        self.assertIn("A3-first v04", start)
+        self.assertIn("A3-first v04", decisions)
+        self.assertIn("current_package.next", start)
         self.assertIn("D11", start)
         self.assertIn("Google Drive исключён", workspace)
         self.assertNotIn("drive.google.com/drive/folders/", workspace)
@@ -147,6 +148,77 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("Historical pilot EPSG:32636", contract)
         self.assertIn("only S04_03 authorized", contract)
         self.assertIn("No actual placement authorized now.", contract)
+
+    def test_hierarchical_inheritance(self):
+        for path in sorted((ROOT / ".cursor/rules").glob("*.mdc")):
+            with self.subTest(path=path.name):
+                t = path.read_text(encoding="utf-8")
+                for required in ("AGENT_START.md", "PROJECT_DECISIONS", "AGENTS.md", "current_package", "Issue #42"):
+                    self.assertIn(required, t)
+                for stale in ("bounded MAP-003 only", "Map:** elevation and roads only", "autonomy v2.0", "read docs/automation/LUNA_HANDOFF.md"):
+                    self.assertNotIn(stale, t)
+        skills = sorted((ROOT / ".cursor/skills").glob("*/SKILL.md"))
+        self.assertTrue(skills)
+        for path in skills:
+            with self.subTest(path=path.parent.name):
+                t = path.read_text(encoding="utf-8")
+                self.assertIn("Наследование (метод, не допуск)", t)
+                self.assertIn("PROJECT_DECISIONS", t)
+                self.assertIn("current_package", t)
+                self.assertNotIn("Разрешена запись только в собственный новый каталог", t)
+                self.assertNotIn("**не Desktop Commander**", t)
+                self.assertNotIn("source/production approval pending", t)
+
+    def test_current_package_authority_and_historical_headings(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state)
+        self.assertIsNotNone(current)
+        self.assertIn('roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"', current.group(1))
+        self.assertRegex(current.group(1), r'(?m)^  next: ".+v04')
+        self.assertIn("only current_package", state.lower())
+        for path, phrase in [
+            ("docs/MASTER_PLAN.md", "Текущий исполняемый план"),
+            ("docs/GO_NOGO.md", "## MAP-003 — отдельные практические ворота (актуальное"),
+            ("docs/automation/LUNA_HANDOFF.md", "## ACTIVE — MAP-005"),
+            ("docs/REQUIREMENTS_MATRIX.md", "## Актуальные уточнения"),
+        ]:
+            self.assertNotIn(phrase, read(path))
+        self.assertIn("Cold-start acceptance", read("docs/HANDOFF.md"))
+        self.assertIn("NOT RUN", read("docs/HANDOFF.md"))
+
+    def test_cold_start_exact_builder_and_receipt_route(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        def field(name):
+            m = re.search(r'(?m)^  ' + name + r': "([^"]+)"', current)
+            self.assertIsNotNone(m, name)
+            return m.group(1)
+        for key in ("target_profile_builder", "target_profile_report", "stock_native_render_report", "worker_source_queue_report"):
+            self.assertTrue((ROOT / field(key)).is_file(), key)
+        self.assertIn("EDITOR_ONLY_BLOCKED_FOR_GENERATION", field("target_asset_profile"))
+        self.assertIn("HISTORICAL_TECHNOLOGY_BASELINE", field("v03_disposition"))
+        self.assertIn("only", field("first_sector_authorized").lower())
+        for key in ("source_cache_sha256", "sector_queue_sha256", "native_render_current_sha256", "worker_current_code_sha256"):
+            self.assertRegex(field(key), r"^[0-9a-f]{64}$")
+        import hashlib
+        runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_current_code_sha256"))
+        self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
+        self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
+
+    def test_cursor_metadata_is_safe_yaml_scalar_subset(self):
+        # JSON-quoted strings are valid YAML, including colons in descriptions.
+        # Keep this CI test stdlib-only; native YAML parsing is also checked in cold-start QA.
+        import json
+        paths = list((ROOT / ".cursor/skills").glob("*/SKILL.md")) + list((ROOT / ".cursor/rules").glob("*.mdc"))
+        for path in paths:
+            with self.subTest(path=path):
+                text = path.read_text(encoding="utf-8")
+                self.assertTrue(text.startswith("---\n"))
+                front = text.split("---", 2)[1]
+                desc = re.search(r"(?m)^description: (.+)$", front)
+                self.assertIsNotNone(desc)
+                self.assertIsInstance(json.loads(desc.group(1)), str)
 
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
