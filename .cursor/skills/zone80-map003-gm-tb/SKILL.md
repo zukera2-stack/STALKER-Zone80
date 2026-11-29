@@ -62,3 +62,5 @@ WGC — получение изображения окна, UIA — семант
 
 ### P01 SAT TIFF + T01 WGC — 29.11.2026
 [Code and bounded result](../../../tools/gm26/imagery/native-tiff-probe/README.md): existing diagnostic TIFF readback into actual native GRM, 64² nodes/20m, four 32² tiles, independent 16384 bytes equal, 2176 colors, source hash unchanged. No production source/GSD/render acceptance. Shared WGC v1 actual own TB GRMAUTO04 1010×761 capture PASS, 4563 objects visible; no UI change. Native shapes/Height/recovery remain open. No new imagery acquired.
+
+**P01 COPDEM actual:** [report/script](../../../docs/map/P01_COPDEM_PILOT.md). Native GM26.2 `IMPORT FILENAME="<new local tif>" SOURCE_URL="<approved URL>" TYPE=GEOTIFF` downloads original source; use exact token placeholders, verify command names (first script typo failed with no source). GLO-30 pilot source/geometry/format/five bilinear controls PASS, no download replay. Empty own stable TB launched; MCP initialization prevented actual import. Resume fresh identity/zero object/empty project checks, one pinned ASC import, native readback/save/WGC only. No expansion of scope.

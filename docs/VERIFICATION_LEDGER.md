@@ -170,3 +170,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### T01 native shape export 29.11.2026
 [Actual result](map/T01_NATIVE_SHAPES_RESULT.md). Native export PASS, 2 lines/20 ordered vertices, original ID/ORDER preserved, max delta 6.55098µm, exact geometry/schema equality false; native adds __LAYER/__ID, source PRJ absent. Full strict acceptance PARTIAL, no tolerance silently changed. Own editor success modal closed; tv4p hash unchanged. G1 archived inputs not located in bounded local/Library search, provenance still pending.
+
+### P01 COPDEM pilot 29.11.2026
+[Actual GM/source QC and TB checkpoint](map/P01_COPDEM_PILOT.md): one approved original GLO-30 Public 2021 tile, GM SOURCE_URL native download/export exit0, 64²/30m, 4096 finite/0 NoData, 105–136.2559m, ASC/TIFF max Δ0.000049976m, five independent source bilinear controls max Δ0.000083367m; EGM2008 documented by provider. Empty owned isolated TB launched, last readback zero objects/no modal, MCP init conflicts block import; no WRP/PBO, no production approval.
