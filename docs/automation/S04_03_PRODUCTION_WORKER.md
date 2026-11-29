@@ -15,3 +15,6 @@ Local profile already installed in S04_03/WorkerV03R1 under existing Zone80 prod
 
 ## Remaining production gates
 PARTIAL, zero complete tiles. Actual GRM native height/contours and raw satellite processing automated; GM acquisition/export and native TB import/save are existing evidence only, not new Worker-executed stages. OSM 2021 archival access unavailable, surface/road/vegetation/building generation not run; real placement remains gated. TB mapframe and visual render unaccepted; no automatic native UI runner in profile, no full-world assembly, no WRP/PBO. This is one-sector pinned profile, not yet a parameterized queue for all 64. Next: attach legitimate archived OSM input and existing GRM layer generators to this same Worker, then TB mapframe/native visual step as a bounded stage. Do not restart from tiny pilot or make another scheduler. No new permission for other sectors or stage promotion.
+
+## Follow-up — shared source cache and queue
+[Actual extension](S04_03_WORKER_SOURCE_QUEUE.md). New local entry source_cache_run.py composes unchanged v03R1 and verifies original sources and 64-entry logical queue. TB native stage candidate BLOCKED_NO_FOREGROUND, own blank editor closed, no project changed. This does not yet execute whole-world or native GM/TB stages.
