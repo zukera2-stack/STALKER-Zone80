@@ -24,3 +24,27 @@ datasets:
     attribution: "Use exact source/modified-data attribution required by official Copernicus DEM terms"
     rights_review: "Reused hash-verified input, reviewed P01_COPDEM_PILOT; first-sector height production only"
     local_path: "P01_COPDEM_be0c722e9cd84473b9faa6e99cb66e8b/source.tif (relative to project local data root)"
+
+  - id: sentinel2-s2b-t35uqt-20210815-tci
+    source_url: "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/QT/2021/8/S2B_T35UQT_20210815T085845_L2A/TCI.tif"
+    source_date: "2021-08-15; L2A baseline 05.00"
+    downloaded_utc: "2026-11-29 (date only)"
+    sha256: "7f6bd8d257daf58f521e59421c372b6c57119ede5c772af976024b574297e53b"
+    source_crs: "EPSG:32635"
+    native_gsd_m: 10
+    license: "Copernicus Sentinel open data, source/modified-data attribution required"
+    attribution: "Contains modified Copernicus Sentinel data (2021) for derived products; follow exact official legal notice"
+    rights_review: "Owner-approved first-sector working base; docs/map/S04_03_SATELLITE.md; no raw publication"
+    local_path: "Production/S04_03/Satellite_dc326fc20f3e4a3fa46d0d6063586211/TCI.tif (relative to project local data root)"
+
+  - id: sentinel2-s2b-t35uqt-20210815-scl
+    source_url: "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/35/U/QT/2021/8/S2B_T35UQT_20210815T085845_L2A/SCL.tif"
+    source_date: "2021-08-15; L2A baseline 05.00"
+    downloaded_utc: "2026-11-29 (date only)"
+    sha256: "ad674e5a99fc5a9c8e4005b7162b07653705fbf958aaf4e28a9251f34813e5bc"
+    source_crs: "EPSG:32635"
+    native_gsd_m: 20
+    license: "Copernicus Sentinel open data, source/modified-data attribution required"
+    attribution: "Contains modified Copernicus Sentinel data (2021) for derived products; follow exact official legal notice"
+    rights_review: "Owner-approved first-sector working base; docs/map/S04_03_SATELLITE.md; no raw publication"
+    local_path: "Production/S04_03/Satellite_dc326fc20f3e4a3fa46d0d6063586211/SCL.tif (relative to project local data root)"

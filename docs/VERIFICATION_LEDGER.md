@@ -185,3 +185,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 native GRM/source block 29.11.2026
 [Actual result](map/S04_03_GRM_SOURCE_BLOCK.md). Reused CC05 bridge bounded to exact approved 512² GM node ASC, native readback 262144/262144 exact Float32, 3328 contour lines/65467 vertices, no raw fallback; original sources unchanged. STAC candidate Sentinel2 2021-08-15 10m footprint covers review bbox; SCL HEAD200, visual HEAD timeout, no imagery download, OAM query found0. Historical OSM request HTTP406, no vector data. No roads/landcover/placement/Worker queue/WRP/PBO; Stage001 PARTIAL.
+
+### S04_03 satellite working base 29.11.2026
+[Actual result](map/S04_03_SATELLITE.md): owner approved 2021/Sentinel2 10m, native GM downloaded original TCI/SCL exactly matching catalog hashes, core1024²/halo1028², EPSG32635, 1048576 opaque, zero black, exact halo interior. SCL 2067 dark/unclassified of265225, no classified clouds; actual visual NE haze/cloud-like patch, final cleanliness PARTIAL. GRM/TB imagery integration NOT RUN, OSM archive remains blocked. No bulk or stage promotion.
