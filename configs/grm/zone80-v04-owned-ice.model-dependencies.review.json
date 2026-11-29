@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "NATIVE_MODEL_MATERIAL_REFERENCE_AND_OWNER_METADATA_PASS_RUNTIME_PARTIAL",
+  "approved_for_generation": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "prior_dependency_manifest_sha256": "bc144e6945673f3d9757e8ab4416309119ae4db321371968b9c16dfbbd6fa873",
+  "model_reference_receipt_sha256": "c59addaf1cfb16ba9c87358597831a3c54868ae157e08e3971a4e070d64cac19",
+  "extra_metadata_receipt_sha256": "0e87c39fd61491a53ff8c1517aaf55e27416577fdceaa64a05e99c764e3f9ec4",
+  "scope": "Bounded native ODOL all parsed LOD GetTextures/GetMaterials and parsed proxy references; RVMAT native ParamFile recursive texture/surfaceInfo/material keys; BISURF entry existence only. Not arbitrary config properties, procedural embedded references, sound/animation/config inheritance, entitlement or runtime proof.",
+  "counts": {
+    "seed_models": 163,
+    "parsed_models": 164,
+    "parsed_lods": 1468,
+    "proxy_records": 6,
+    "parsed_rvmat": 300,
+    "paa_paths": 585,
+    "p3d_paa_rvmat_paths": 1049,
+    "bisurf_entries": 25,
+    "stock_total_paths": 1074,
+    "archive_owners": 29,
+    "new_nearest_config_entries": 38,
+    "new_resource_paths": 873,
+    "direct_and_reference_patch_candidates": 42,
+    "new_patch_candidates": 8,
+    "procedural_texture_count": 95
+  },
+  "candidate_patch_leaf_counts": {
+    "A3_Data_F": 63,
+    "A3_Data_F_Exp": 2,
+    "A3_Map_Data": 8,
+    "A3_Map_Data_Exp": 2,
+    "A3_Map_Enoch_Data": 10,
+    "A3_Plants_F": 37,
+    "A3_Plants_F_Bush": 10,
+    "A3_Props_F_Enoch_Civilian_Camping": 5,
+    "A3_Props_F_Enoch_Infrastructure_Traffic": 2,
+    "A3_Roads_F": 19,
+    "A3_Rocks_F_Enoch": 40,
+    "A3_Rocks_F_Sharp": 31,
+    "A3_Structures_F_Argo_Cultural_Statues": 28,
+    "A3_Structures_F_Argo_Industrial_Agriculture": 10,
+    "A3_Structures_F_Bridges": 22,
+    "A3_Structures_F_Civ_Dead": 9,
+    "A3_Structures_F_Civ_InfoBoards": 7,
+    "A3_Structures_F_Civ_Lamps": 7,
+    "A3_Structures_F_Civ_Statues": 7,
+    "A3_Structures_F_Data": 11,
+    "A3_Structures_F_Enoch_Civilian_Accessories": 19,
+    "A3_Structures_F_Enoch_Cultural_Calvary_03": 11,
+    "A3_Structures_F_Enoch_Cultural_Calvary_04": 8,
+    "A3_Structures_F_Enoch_Cultural_Statues": 16,
+    "A3_Structures_F_Enoch_Data": 17,
+    "A3_Structures_F_Enoch_Infrastructure_Bridges": 22,
+    "A3_Structures_F_Enoch_Infrastructure_Railways": 24,
+    "A3_Structures_F_Enoch_Walls": 2,
+    "A3_Structures_F_Enoch_Walls_Brick": 2,
+    "A3_Structures_F_EPB_Civ_Garbage": 6,
+    "A3_Structures_F_EPC_Civ_Accessories": 13,
+    "A3_Structures_F_EPC_Civ_Garbage": 6,
+    "A3_Structures_F_Exp_Civilian_Accessories": 44,
+    "A3_Structures_F_Exp_Data": 12,
+    "A3_Structures_F_Exp_Walls_Hedges": 10,
+    "A3_Structures_F_Heli_Civ_Garbage": 5,
+    "A3_Structures_F_Mil_Flags": 7,
+    "A3_Structures_F_Walls": 11,
+    "A3_Vegetation_F_Argo": 11,
+    "A3_Vegetation_F_Enoch": 490,
+    "A3_Vegetation_F_Exp": 7,
+    "A3_Weapons_F": 1
+  },
+  "new_patch_candidates": [
+    "A3_Data_F",
+    "A3_Data_F_Exp",
+    "A3_Plants_F_Bush",
+    "A3_Props_F_Enoch_Infrastructure_Traffic",
+    "A3_Structures_F_Data",
+    "A3_Structures_F_Enoch_Data",
+    "A3_Structures_F_Enoch_Walls",
+    "A3_Weapons_F"
+  ],
+  "new_config_required_addons": {
+    "A3_Data_F": [
+      "A3_Functions_F"
+    ],
+    "A3_Data_F_Exp": [
+      "A3_Data_F_Exp_B_Loadorder"
+    ],
+    "A3_Plants_F": [
+      "A3_Data_F"
+    ],
+    "A3_Plants_F_Bush": [
+      "A3_Plants_F",
+      "A3_Structures_F"
+    ],
+    "A3_Props_F_Enoch_Civilian_Camping": [
+      "A3_Props_F_Enoch_Civilian"
+    ],
+    "A3_Props_F_Enoch_Infrastructure_Traffic": [
+      "A3_Props_F_Enoch_Infrastructure"
+    ],
+    "A3_Roads_F": [
+      "A3_Data_F"
+    ],
+    "A3_Rocks_F_Enoch": [
+      "A3_Data_F_Enoch"
+    ],
+    "A3_Rocks_F_Sharp": [
+      "A3_Rocks_F"
+    ],
+    "A3_Structures_F_Argo_Cultural_Statues": [
+      "A3_Structures_F_Argo_Cultural"
+    ],
+    "A3_Structures_F_Argo_Industrial_Agriculture": [
+      "A3_Structures_F_Argo_Industrial"
+    ],
+    "A3_Structures_F_Bridges": [
+      "A3_Structures_F"
+    ],
+    "A3_Structures_F_Civ_Dead": [
+      "A3_Structures_F_Civ"
+    ],
+    "A3_Structures_F_Civ_InfoBoards": [
+      "A3_Structures_F_Civ"
+    ],
+    "A3_Structures_F_Civ_Lamps": [
+      "A3_Structures_F_Civ"
+    ],
+    "A3_Structures_F_Civ_Statues": [
+      "A3_Structures_F_Civ"
+    ],
+    "A3_Structures_F_Data": [
+      "A3_Structures_F"
+    ],
+    "A3_Structures_F_Enoch_Civilian_Accessories": [
+      "A3_Structures_F_Enoch_Civilian"
+    ],
+    "A3_Structures_F_Enoch_Cultural_Calvary_03": [
+      "A3_Structures_F_Enoch_Cultural"
+    ],
+    "A3_Structures_F_Enoch_Cultural_Calvary_04": [
+      "A3_Structures_F_Enoch_Cultural"
+    ],
+    "A3_Structures_F_Enoch_Cultural_Statues": [
+      "A3_Structures_F_Enoch_Cultural"
+    ],
+    "A3_Structures_F_Enoch_Data": [
+      "A3_Structures_F_Enoch"
+    ],
+    "A3_Structures_F_Enoch_Infrastructure_Bridges": [
+      "A3_Structures_F_Enoch_Infrastructure"
+    ],
+    "A3_Structures_F_Enoch_Infrastructure_Railways": [
+      "A3_Structures_F_Enoch_Infrastructure"
+    ],
+    "A3_Structures_F_Enoch_Walls": [
+      "A3_Structures_F_Enoch"
+    ],
+    "A3_Structures_F_EPB_Civ_Garbage": [
+      "A3_Structures_F_Civ_Garbage",
+      "A3_Structures_F_EPB"
+    ],
+    "A3_Structures_F_EPC_Civ_Accessories": [
+      "A3_Structures_F_EPB_Civ_Accessories",
+      "A3_Structures_F_EPC"
+    ],
+    "A3_Structures_F_EPC_Civ_Garbage": [
+      "A3_Structures_F_EPB_Civ_Garbage",
+      "A3_Structures_F_EPC"
+    ],
+    "A3_Structures_F_Exp_Civilian_Accessories": [
+      "A3_Structures_F_Exp_Civilian"
+    ],
+    "A3_Structures_F_Exp_Data": [
+      "A3_Structures_F_Exp"
+    ],
+    "A3_Structures_F_Exp_Walls_Hedges": [
+      "A3_Structures_F_Exp_Walls"
+    ],
+    "A3_Structures_F_Heli_Civ_Garbage": [
+      "A3_Structures_F_Heli"
+    ],
+    "A3_Structures_F_Mil_Flags": [
+      "A3_Structures_F_Mil"
+    ],
+    "A3_Structures_F_Walls": [
+      "A3_Structures_F"
+    ],
+    "A3_Vegetation_F_Argo": [
+      "A3_Data_F_Argo"
+    ],
+    "A3_Vegetation_F_Enoch": [
+      "A3_Data_F_Enoch"
+    ],
+    "A3_Vegetation_F_Exp": [
+      "A3_Data_F_Exp"
+    ],
+    "A3_Weapons_F": [
+      "A3_Anims_F_Config_Sdr",
+      "A3_Data_F",
+      "A3_Ui_F"
+    ]
+  },
+  "missing_model_material_paths": [],
+  "missing_bisurf": [],
+  "metadata_errors": {},
+  "remaining_gates": {
+    "global_stock_surface_character_provider_and_inheritance": "NOT_RUN",
+    "full_config_requiredAddons_recursive_closure": "PARTIAL",
+    "clean_client_entitlement_runtime": "NOT_RUN",
+    "production_generation": "FORBIDDEN"
+  },
+  "policy": "Not a production requiredAddons list. Preserve prior reviewed direct manifest; complete independent remaining gates before enabling generation."
+}

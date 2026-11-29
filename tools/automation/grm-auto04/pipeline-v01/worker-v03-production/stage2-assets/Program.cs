@@ -30,14 +30,16 @@ static IEnumerable<string> Paths(JsonElement e) {
 }
 try {
  // Historical v03 invocation stays byte-compatible. Explicit v04 review only.
+ bool reviewExtra=args.Length==7&&args[0]=="--review-model-extra-deps";
+ bool reviewModels=args.Length==6&&args[0]=="--review-model-deps";
  bool reviewPbo=args.Length==6&&args[0]=="--review-pbo-deps";
  bool reviewWorld=args.Length==4&&args[0]=="--review-world-config";
  bool bindIce=args.Length==7&&args[0]=="--bind-v04-ice";
  bool reviewV04=(args.Length==3&&args[0]=="--review-v04")||bindIce;
- Check(args.Length==2||reviewV04||reviewWorld||reviewPbo,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
- int offset=reviewV04||reviewWorld||reviewPbo?1:0;
+ Check(args.Length==2||reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
+ int offset=reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra?1:0;
  var config=File.ReadAllBytes(args[offset]); var cache=File.ReadAllBytes(args[offset+1]);
- var expectedConfig=reviewWorld||reviewPbo?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
+ var expectedConfig=reviewWorld||reviewPbo||reviewModels||reviewExtra?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
  Check(Hash(config)==expectedConfig,"config hash");
  Check(Hash(cache)=="1177ec6d4618f198bd40f79880d3434ecbd7e0b8414881e23159c3e2a4cd9e94","cache hash");
  using var json=JsonDocument.Parse(cache); using var cfg=JsonDocument.Parse(config);
@@ -71,6 +73,14 @@ try {
   Check(cfg.RootElement.GetProperty("BaseWorldName").GetString()=="CAWorld"&&cfg.RootElement.GetProperty("BaseDependency").GetString()=="A3_Map_Data","v04 base");
   var definitions=cfg.RootElement.GetProperty("Materials").GetProperty("Definitions");
   Check(definitions.EnumerateArray().All(d=>!d.TryGetProperty("Data",out var data)||data.ValueKind==JsonValueKind.Null),"stock material Data must be absent/null");
+ }
+ if(reviewExtra) {
+  ReviewExtraDependencies(args,config);
+  return 0;
+ }
+ if(reviewModels) {
+  ReviewModelDependencies(args,config,requested);
+  return 0;
  }
  if(reviewPbo) {
   ReviewPbo(args,config);
@@ -313,6 +323,167 @@ static void ReviewPbo(string[] args,byte[] config) {
  Directory.CreateDirectory(output);
  using(var f=new FileStream(Path.Combine(output,"pbo-dependency-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
  Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.stock_references,report.stock_resolved,report.stock_missing,report.stock_archives,report.native_archive_metadata_errors,nearest_config_count=leafConfigs.Count,missing_nearest_config=noNearestConfig,selected_config_count=configClasses.Count,report.direct_patch_names,report.direct_unique,report.previously_unresolved_names,report.previously_unresolved_unique,report.generation}));
+}
+
+static void ReviewModelDependencies(string[] args,byte[] config,HashSet<string> requested) {
+ var manifest=File.ReadAllBytes(args[3]);
+ Check(Hash(manifest)=="bc144e6945673f3d9757e8ab4416309119ae4db321371968b9c16dfbbd6fa873","exact prior dependency manifest");
+ using var prior=JsonDocument.Parse(manifest);using var profile=JsonDocument.Parse(config);
+ Check(prior.RootElement.GetProperty("profile_sha256").GetString()==Hash(config)&&!prior.RootElement.GetProperty("approved_for_generation").GetBoolean(),"review identity");
+ var game=Path.GetFullPath(args[4]);var output=Path.GetFullPath(args[5]);
+ Check(File.Exists(Path.Combine(game,"arma3_x64.exe")),"installed game");
+ Check(Path.GetFileName(output)=="model-dependency-export"&&String.Equals(Path.GetDirectoryName(output),Directory.GetCurrentDirectory(),StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(output)&&!File.Exists(output),"fresh own model review output required");
+ var fs=new PboFileSystem(PboFileSystem.GetArma3Paths(game).Where(Directory.Exists),Array.Empty<string>());
+ var library=new ModelInfoLibrary(fs);
+ var todo=new Queue<string>();var visited=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ var owners=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ var missing=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);var unsupported=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+ var procedural=new HashSet<string>(StringComparer.OrdinalIgnoreCase);var extras=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+ var errors=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ var edges=new SortedDictionary<string,SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
+ var models=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);var materials=new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+ var seeds=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ var watch=System.Diagnostics.Stopwatch.StartNew();bool limit=false;int lods=0,proxies=0;
+ void Enqueue(string raw,string? parent,string kind) {
+  if(string.IsNullOrWhiteSpace(raw))return;
+  if(raw.TrimStart().StartsWith("#")){procedural.Add(raw);return;}
+  var p=raw.Trim().Replace('/','\\').TrimStart('\\').ToLowerInvariant();
+  if(kind=="proxy"&&p.StartsWith("proxy:"))p=p.Substring(6);
+  if(kind=="proxy"&&!p.EndsWith(".p3d"))p+=".p3d";
+  if(!p.StartsWith(@"a3\")||p.Contains(':')||p.Split('\\').Any(x=>x.Length==0||x==".."||x==".")){unsupported.Add(raw);return;}
+  if(!new[]{".p3d",".paa",".rvmat"}.Any(s=>p.EndsWith(s))){extras.Add(p);return;}
+  if(parent!=null){if(!edges.TryGetValue(parent,out var e))edges[parent]=e=new(StringComparer.OrdinalIgnoreCase);e.Add(p);}
+  else seeds.Add(p);
+  if(visited.Add(p))todo.Enqueue(p);
+ }
+ IEnumerable<string> Leaves(JsonElement e) {
+  if(e.ValueKind==JsonValueKind.String){var v=e.GetString()!;if(v.StartsWith(@"a3\",StringComparison.OrdinalIgnoreCase)&&new[]{".p3d",".paa",".rvmat"}.Any(x=>v.EndsWith(x,StringComparison.OrdinalIgnoreCase)))yield return v;}
+  else if(e.ValueKind==JsonValueKind.Array){foreach(var a in e.EnumerateArray())foreach(var x in Leaves(a))yield return x;}
+  else if(e.ValueKind==JsonValueKind.Object){foreach(var a in e.EnumerateObject())foreach(var x in Leaves(a.Value))yield return x;}
+ }
+ foreach(var p in Leaves(profile.RootElement).Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(p=>p,StringComparer.OrdinalIgnoreCase))Enqueue(p,null,"declared");
+ Check(seeds.Count==201&&seeds.Where(p=>p.EndsWith(".p3d")).ToHashSet(StringComparer.OrdinalIgnoreCase).SetEquals(requested),"exact stock seeds");
+ var proxyProperty=typeof(BIS.P3D.ODOL.LOD).GetProperty("Proxies",BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public);
+ Check(proxyProperty!=null,"native proxy metadata available");
+ void ScanMaterial(ParamClass c,string parent) {
+  foreach(var key in new[]{"texture","surfaceInfo","material"}){var v=c.GetValue<string>(key);if(!String.IsNullOrEmpty(v))Enqueue(v,parent,"material");}
+  foreach(var child in c.Entries.OfType<ParamClass>())ScanMaterial(child,parent);
+ }
+ while(todo.Count>0) {
+  if(owners.Count+missing.Count>=5000||models.Count>=500||materials.Count>=1500||watch.Elapsed.TotalSeconds>90){limit=true;break;}
+  var p=todo.Dequeue();
+  try {
+   var archive=fs.GetPboFile(p);
+   if(archive==null){missing.Add(p);continue;}
+   var rel=Path.GetRelativePath(game,Path.GetFullPath(archive));
+   Check(!Path.IsPathRooted(rel)&&!rel.StartsWith(".."+Path.DirectorySeparatorChar)&&rel!="..","archive containment");
+   owners.Add(p,rel.Replace('\\','/'));
+   if(p.EndsWith(".p3d")) {
+    var odol=library.ReadODOL(p);if(odol==null){errors[p]="NATIVE_ODOL_NOT_AVAILABLE";continue;}
+    Check(odol.Lods!=null&&odol.Lods.Length>0,"native LOD list");
+    foreach(var lod in odol.Lods!) {
+     foreach(var t in lod.GetTextures())Enqueue(t,p,"texture");
+     foreach(var m in lod.GetMaterials())Enqueue(m,p,"material");
+     var arr=(Array?)proxyProperty!.GetValue(lod);Check(arr!=null,"native proxy array");
+     foreach(var proxy in arr!){var prop=proxy!.GetType().GetProperty("ProxyModel");Check(prop!=null,"native proxy property");Enqueue((string?)prop!.GetValue(proxy)??"",p,"proxy");proxies++;}
+     lods++;
+    }
+    models.Add(p);
+   } else if(p.EndsWith(".rvmat")) {
+    using var stream=fs.OpenFileIfExists(p);Check(stream!=null,"native material stream");
+    var rv=new ParamFile(stream!);ScanMaterial(rv.Root,p);materials.Add(p);
+   }
+  } catch(Exception ex){errors[p]=ex.GetType().Name+":"+ex.GetBaseException().GetType().Name;}
+ }
+ var report=new{status="MODEL_MATERIAL_NATIVE_REFERENCE_REVIEW_ONLY",approved_for_generation=false,profile_sha256=Hash(config),prior_manifest_sha256=Hash(manifest),declared_count=seeds.Count,seed_models=requested.Count,seed_models_parsed=requested.Count(p=>models.Contains(p)),models_parsed=models.Count,lods_parsed=lods,proxy_records=proxies,materials_parsed=materials.Count,stock_paths_resolved=owners.Count,archives=owners.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count(),unresolved_paths=missing,unclassified_references=unsupported,other_extension_references=extras,native_parse_errors=errors,procedural_texture_count=procedural.Count,queued_remaining=todo.Count,limit_hit=limit,owners,reference_edges=edges,parsed_models=models,parsed_materials=materials,stock_character_inheritance="NOT_RUN",config_dependency_closure="PARTIAL",runtime="NOT_RUN",generation="FORBIDDEN"};
+ Directory.CreateDirectory(output);
+ using(var f=new FileStream(Path.Combine(output,"model-dependency-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.seed_models,report.seed_models_parsed,report.models_parsed,report.lods_parsed,report.proxy_records,report.materials_parsed,report.stock_paths_resolved,report.archives,missing=missing.Count,unclassified=unsupported.Count,other_extensions=extras.Count,errors=errors.Count,report.procedural_texture_count,report.queued_remaining,report.limit_hit,report.generation}));
+}
+
+static void ReviewExtraDependencies(string[] args,byte[] config) {
+ var models=File.ReadAllBytes(args[3]);var direct=File.ReadAllBytes(args[4]);
+ Check(Hash(models)=="c59addaf1cfb16ba9c87358597831a3c54868ae157e08e3971a4e070d64cac19"&&Hash(direct)=="fa63dfc7189ae9adbe1eecdfce3dadb953d29a98c2191d5485ccbcb3f6f21fb1","exact reviewed receipts");
+ using var m=JsonDocument.Parse(models);using var d=JsonDocument.Parse(direct);
+ Check(m.RootElement.GetProperty("profile_sha256").GetString()==Hash(config)&&d.RootElement.GetProperty("profile_sha256").GetString()==Hash(config),"same profile");
+ var game=Path.GetFullPath(args[5]);var output=Path.GetFullPath(args[6]);
+ Check(File.Exists(Path.Combine(game,"arma3_x64.exe")),"installed game");
+ Check(Path.GetFileName(output)=="model-extra-export"&&String.Equals(Path.GetDirectoryName(output),Directory.GetCurrentDirectory(),StringComparison.OrdinalIgnoreCase)&&!Directory.Exists(output)&&!File.Exists(output),"fresh own extra review output required");
+ var owners=m.RootElement.GetProperty("owners").EnumerateObject().ToDictionary(x=>x.Name,x=>x.Value.GetString()!,StringComparer.OrdinalIgnoreCase);
+ var seeds=d.RootElement.GetProperty("actual_owners").EnumerateObject().ToDictionary(x=>x.Name,x=>x.Value.GetString()!,StringComparer.OrdinalIgnoreCase);
+ Check(owners.Count==1049&&seeds.Count==201&&seeds.All(kv=>owners.TryGetValue(kv.Key,out var o)&&o==kv.Value),"original seed archive parity");
+ var extras=m.RootElement.GetProperty("other_extension_references").EnumerateArray().Select(x=>x.GetString()!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+ Check(extras.Count==25&&extras.All(p=>p.StartsWith(@"a3\")&&p.EndsWith(".bisurf")),"exact extra extension scope");
+ var archives=owners.Values.Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n=>n,StringComparer.OrdinalIgnoreCase).ToArray();
+ Check(archives.Length==29,"exact archive scope");
+ var bisurfMatches=new SortedDictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+ var leafConfigs=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ var configClasses=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var required=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var errors=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ var missingNearest=new List<string>();
+ var candidatePatchCounts=new SortedDictionary<string,int>(StringComparer.OrdinalIgnoreCase);
+ var multi=new SortedDictionary<string,string[]>(StringComparer.OrdinalIgnoreCase);
+ var noPatch=new List<string>();
+ foreach(var rel in archives) {
+  var full=Path.GetFullPath(Path.Combine(game,rel));var check=Path.GetRelativePath(game,full);
+  Check(!Path.IsPathRooted(check)&&!check.StartsWith(".."+Path.DirectorySeparatorChar)&&check!="..","archive containment");
+  using var pbo=new PBO(full);
+  var prefix=pbo.Prefix.TrimEnd('\\')+"\\";
+  var entries=pbo.Files.GroupBy(e=>e.FileName,StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.ToArray(),StringComparer.OrdinalIgnoreCase);
+  var refs=owners.Where(kv=>kv.Value.Equals(rel,StringComparison.OrdinalIgnoreCase)&&!seeds.ContainsKey(kv.Key)).Select(kv=>kv.Key).ToList();
+  foreach(var extra in extras.Where(p=>p.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))) {
+   var name=extra.Substring(prefix.Length);
+   if(entries.TryGetValue(name,out var found)) {
+    if(!bisurfMatches.TryGetValue(extra,out var matches))bisurfMatches[extra]=matches=new();
+    foreach(var e in found){Check(e.Size>0,"nonempty BISURF entry");matches.Add(rel);}
+    refs.Add(extra);
+   }
+  }
+  var selected=new Dictionary<string,List<string>>(StringComparer.OrdinalIgnoreCase);
+  foreach(var leaf in refs) {
+   if(!leaf.StartsWith(prefix,StringComparison.OrdinalIgnoreCase)){missingNearest.Add(leaf);continue;}
+   var inner=leaf.Substring(prefix.Length);
+   if(!entries.ContainsKey(inner)){errors[leaf]="OWNER_ENTRY_MISMATCH";continue;}
+   var dir=Path.GetDirectoryName(inner)??"";string? nearest=null;
+   while(true) {
+    var name=dir.Length==0?"config.bin":dir+"\\config.bin";
+    if(entries.ContainsKey(name)){nearest=name;break;}
+    if(dir.Length==0)break;
+    dir=Path.GetDirectoryName(dir)??"";
+   }
+   if(nearest==null){missingNearest.Add(leaf);continue;}
+   if(!selected.TryGetValue(nearest,out var refsForConfig))selected[nearest]=refsForConfig=new();
+   refsForConfig.Add(leaf);
+   if(!leafConfigs.TryAdd(leaf,rel+"#"+nearest))errors[leaf]="AMBIGUOUS_EXTRA_OWNER";
+  }
+  foreach(var item in selected) {
+   var loc=rel+"#"+item.Key;
+   try {
+    Check(entries[item.Key].Length==1,"unique config entry");
+    var patches=entries[item.Key][0].ReadAsConfig()?.Root.GetClass("CfgPatches");
+    var classes=patches?.Entries.OfType<ParamClass>().ToArray()??Array.Empty<ParamClass>();
+    var names=classes.Select(c=>c.Name).ToArray();
+    configClasses.Add(loc,names);
+    foreach(var c in classes) {
+     var req=c.GetArray<string>("requiredAddons")??Array.Empty<string>();
+     if(required.TryGetValue(c.Name,out var old)){if(!old.SequenceEqual(req))errors[loc+"#"+c.Name]="PATCH_REQUIREMENTS_CONFLICT";}
+     else required.Add(c.Name,req);
+    }
+    if(names.Length==1)candidatePatchCounts[names[0]]=candidatePatchCounts.GetValueOrDefault(names[0])+item.Value.Count;
+    else if(names.Length==0)noPatch.AddRange(item.Value);
+    else foreach(var leaf in item.Value)multi.Add(leaf,names);
+   }catch(Exception ex){errors[loc]=ex.GetType().Name;}
+  }
+ }
+ var missingBisurf=extras.Where(p=>!bisurfMatches.ContainsKey(p)).OrderBy(p=>p).ToArray();
+ var ambiguousBisurf=bisurfMatches.Where(kv=>kv.Value.Count!=1).Select(kv=>kv.Key).ToArray();
+ var seedPatchNames=d.RootElement.GetProperty("direct").EnumerateArray().Select(x=>x.GetProperty("name").GetString()!).ToHashSet(StringComparer.OrdinalIgnoreCase);
+ var newCandidates=candidatePatchCounts.Keys.Where(n=>!seedPatchNames.Contains(n)).OrderBy(n=>n,StringComparer.OrdinalIgnoreCase).ToArray();
+ var report=new{status="MODEL_EXTRA_PBO_METADATA_REVIEW_ONLY",approved_for_generation=false,profile_sha256=Hash(config),model_receipt_sha256=Hash(models),direct_receipt_sha256=Hash(direct),new_p3d_paa_rvmat=owners.Count-seeds.Count,bisurf_expected=extras.Count,bisurf_unique=bisurfMatches.Count(kv=>kv.Value.Count==1),bisurf_matches=bisurfMatches,bisurf_missing=missingBisurf,bisurf_ambiguous=ambiguousBisurf,nearest_leaf_configs=leafConfigs,missing_nearest_config=missingNearest,config_patch_classes=configClasses,required_addons_by_patch=required,unique_patch_leaf_counts=candidatePatchCounts,new_patch_candidates=newCandidates,multiple_patch_candidates=multi,no_patch_declaration=noPatch,metadata_errors=errors,stock_character_inheritance="NOT_RUN",config_dependency_closure="PARTIAL",runtime="NOT_RUN",generation="FORBIDDEN"};
+ Directory.CreateDirectory(output);
+ using(var f=new FileStream(Path.Combine(output,"model-extra-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.new_p3d_paa_rvmat,report.bisurf_expected,report.bisurf_unique,report.bisurf_missing,report.bisurf_ambiguous,nearest_count=leafConfigs.Count,missing_nearest=missingNearest.Count,configs=configClasses.Count,single_class_leaves=candidatePatchCounts.Values.Sum(),multi=multi.Count,no_patch=noPatch.Count,report.new_patch_candidates,report.metadata_errors,report.generation}));
 }
 sealed class WorldReviewMap:IArma3MapConfig {
  public float SizeInMeters=>81920;public int TileSize=>512;public double Resolution=>10;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80";public float FakeSatBlend=>0;public string WorldName=>"zone80";public bool UseColorCorrection=>false;

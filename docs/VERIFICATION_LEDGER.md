@@ -244,3 +244,7 @@ D11 supersedes prior transfer channel. Library root redirect replaced, previous 
 ## 30.11.2026 — native world config and installed archive metadata
 
 [Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): synthetic full-size config fixture seven files, 35 local clutter bindings, native base-only requiredAddons. Actual 201 stock references in 24 archives, 76 selected configs, 34 direct and 28 formerly unresolved classes confirmed. [Successor manifest](../configs/grm/zone80-v04-owned-ice.dependencies.review.json) is review-only; global stock inheritance, recursive resource closure and runtime NOT RUN. No real generation.
+
+## 30.11.2026 — native model/material reference closure
+
+[Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): 163/163 seed models, 164 total, 1468 LOD, 300 RVMAT, 585 PAA, 25 BISURF entries, 1074 stock references and 42 candidate classes. [Model metadata manifest](../configs/grm/zone80-v04-owned-ice.model-dependencies.review.json) is bounded review only; recursive config closure, stock inheritance, entitlement/runtime still open.

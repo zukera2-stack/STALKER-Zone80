@@ -266,6 +266,23 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for marker in ("--review-world-config", "--review-pbo-deps", "PboFileSystem", "ReadAsConfig", "nearest_leaf_configs", "PBO_METADATA_REVIEW_ONLY"):
             self.assertIn(marker, parser)
 
+    def test_model_reference_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.model-dependencies.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["counts"]["stock_total_paths"], 1074)
+        self.assertEqual(sum(m["candidate_patch_leaf_counts"].values()), 1074)
+        self.assertEqual(len(m["candidate_patch_leaf_counts"]), 42)
+        self.assertEqual(len(m["new_patch_candidates"]), 8)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--review-model-deps", "--review-model-extra-deps", "ReadODOL", "GetTextures()", "GetMaterials()", "MODEL_EXTRA_PBO_METADATA_REVIEW_ONLY"):
+            self.assertIn(marker, parser)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")
