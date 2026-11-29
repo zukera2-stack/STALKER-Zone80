@@ -1,4 +1,5 @@
 # S04_03 — natural surface and vegetation eligibility candidate
+**HISTORICAL REVIEW_ONLY:** [owner-directed audit](ZONE80_WORKER_SCRIPT_AUDIT.md) supersedes this custom mask as production prerequisite. Do not extend or run surface_run.py; native GRM/config owns surface generation. Measured evidence below remains unchanged.
 29.11.2026 | Stage001 PARTIAL | Plan block 2. Existing first-sector natural-only candidate and exact editor-only v03 assets consumed; no new geography/download, no object placement, other sectors, P: writes, WRP/PBO or promotion.
 
 ## Implementation and policy

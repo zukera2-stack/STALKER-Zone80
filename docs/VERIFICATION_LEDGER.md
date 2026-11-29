@@ -215,3 +215,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 natural material and vegetation eligibility mask 29.11.2026
 [Actual result](automation/S04_03_NATURAL_SURFACES.md): native GRM PolygonDrawHelper on 197 accepted natural polygons, 1024² 10m, 190679 material pixels, 53518 wetland hold, 804379 unknown, 1590 overlap; 190644 vegetation eligibility, not placements. Exact all-pixel palette/precedence/PNG raw parity and 3907 independent interior samples PASS, 189 boundary exclusions. First and repeat exit0, repeat 12.288s SKIP render and unchanged checkpoints. Provisional candidate only, no full IdMap, halo, runtime asset or complete coverage. Stage001 PARTIAL.
+
+### Worker script audit 29.11.2026
+[Actual result](automation/ZONE80_WORKER_SCRIPT_AUDIT.md): 19 root Python + PS1 role audit; source review confirmed stock gentb/BuildersCatalog/renderer/layers; modern_run.py changed to read-only readiness with existing helpers, no custom mask requirement, actual exit0. Legacy surface_run actual guarded exit2, ten protected hashes and one surface attempt unchanged. Native generation NOT RUN; existing config/runtime and vector handoff gates open. Stage001 PARTIAL.

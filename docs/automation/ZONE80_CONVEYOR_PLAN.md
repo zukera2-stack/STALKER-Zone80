@@ -15,3 +15,6 @@
 
 ## Блок 2 — природные поверхности
 [Фактическая кандидатная маска](S04_03_NATURAL_SURFACES.md), 1024²/10 м, native draw и независимый QC PASS. 18.18% с назначенным материалом; wetland hold, неизвестное прозрачное. Пригодность растительности — не размещение. Текущий вход surface_run.py. Полная маска и остальные слои PARTIAL.
+
+## Коррекция архитектуры владельцем — native-first
+[Аудит скриптов](ZONE80_WORKER_SCRIPT_AUDIT.md). Не расширять самодельную классификацию/маску: GRM штатно применяет конфиги, Default и приоритеты. Worker orchestrates only. Current entry modern_run.py read-only readiness, native generator next (local-source bridge, dependencies, approved scope). Предыдущие candidate masks — review evidence. Не запускать stock gentb вслепую. Все шесть блоков и допуски сохраняются.
