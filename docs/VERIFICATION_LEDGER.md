@@ -148,3 +148,6 @@ Document revision only; no new native run, no stage promotion.
 
 ### P01_G2_REAL_01 — 29.11.2026, bounded actual online GM imagery
 [G2 report](map/MAP_003_G2_IMAGERY.md): exact historical EOX 2016 WMTS layer metadata success, separate native GM26.2 batch exit0 in 58.204 s, owner GM session preserved. TIFF 925922 B SHA256 7992049dcc8ee919f1e01bcb15595679ab0c9ac31df10068183b7d43938ae7a4. Existing pinned QC exit0, 480², 4m, EPSG32636, PixelIsArea, 230400 opaque/0 nonopaque, valid TFW and PRJ. Visual diagnostic preview nonuniform landscape. Nominal source GSD 10m, actual matrix/coverage/rights and GRM alignment pending, no final production source approval. GM warnings invalid extended-extent layer definitions; persistent settings side effects not audited. No real full-world imagery, WRP/PBO or T01 progress. Supersedes G2 real NOT RUN only for this bounded pilot.
+
+### P01_G2_CATALOG_01 — 29.11.2026
+Actual installed GM26.2 catalog inspected through supported UIA, 4 expanded categories; World Imagery, Sentinel, Landsat8, NAIP and regional offerings observed. Main owner session preserved; catalog restored and closed, 132/0 nodes/errors final. Bounded catalog inventory PASS; source detail/rights/coverage NOT ESTABLISHED, no new imagery downloaded. [G2 result](map/MAP_003_G2_IMAGERY.md). No stage promotion.

@@ -103,6 +103,7 @@ current_package:
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7198350102"
   g2_imagery:
     status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
+    catalog_inventory: "PASS bounded actual GM26.2 catalog; World Imagery present, exact native GSD/coverage/rights not accepted; no new imagery acquired"
     pilot_export:
       dimensions: [480, 480]
       pixel_m: 4
@@ -129,7 +130,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "Reuse G2 successful bounded route; review lawful archival high-resolution coverage, exact source/datum and distribution rights; prepare native GM/GRM image alignment on approved input. No identical pilot replay. Production approval before bulk. T01 independent remaining native QC when safe."
+  next: "Catalog inspected; select lawful archival/native-GSD imagery source and confirm actual coverage, rights and dates; prepare GM/GRM alignment on approved input; no repeated inventory or pilot. Review exact elevation source/datum. Production approval before bulk. T01 independent remaining native QC when safe."
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "Production CRS/extent/epoch, exact real source rights/access, bulk acquisition, WRP/PBO and stage promotion"
 
