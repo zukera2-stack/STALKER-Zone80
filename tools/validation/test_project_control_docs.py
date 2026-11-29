@@ -54,7 +54,15 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("heights_acquired_and_exported_by:", state)
         self.assertIn("Local Global Mapper 26.2 Pro 64-bit only", state)
         self.assertIn("python_gdal_or_github_actions_new_heightmap_generation_authorized: false", state)
-        self.assertIn("map/MAP_003_GM26_TILES.md", read("docs/PROJECT_CONTROL.md"))
+        # Current authority is D09 and the measured first production sector.
+        decisions = read("docs/PROJECT_DECISIONS.md")
+        self.assertIn("D09", decisions)
+        self.assertIn("EPSG:32635/EGM2008", decisions)
+        self.assertIn("map/S04_03_PRODUCTION_HEIGHT.md", decisions)
+        self.assertIn("GM-only", decisions)
+        height = read("docs/map/S04_03_PRODUCTION_HEIGHT.md")
+        self.assertIn("GM Pro 26.2", height)
+        self.assertIn("EPSG:32635", height)
         self.assertIn("Copernicus_DSM_COG_10_N51_00_E030_00_DEM", read("docs/map/MAP_003_GM26_TILES.md"))
 
     def test_pilot_and_world_grids_never_conflated(self):
