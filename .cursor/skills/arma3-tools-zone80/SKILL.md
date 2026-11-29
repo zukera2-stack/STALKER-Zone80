@@ -1,6 +1,6 @@
 ---
 name: arma3-tools-zone80
-description: Safe Arma 3 Tools workflows for Cursor in STALKER-Zone80. Use for Terrain Builder, Work Drive, Object Builder, Addon Builder, Binarize, CfgConvert, Terrain Processor, Buldozer, environment inventory, and synthetic TB ASC/CSV validation.
+description: "Safe Arma 3 Tools workflows for Cursor in STALKER-Zone80. Use for Terrain Builder, Work Drive, Object Builder, Addon Builder, Binarize, CfgConvert, Terrain Processor, Buldozer, environment inventory, and synthetic TB ASC/CSV validation."
 ---
 
 # Arma 3 Tools — STALKER-Zone80 / Cursor

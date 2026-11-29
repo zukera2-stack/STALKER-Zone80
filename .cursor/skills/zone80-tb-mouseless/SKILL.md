@@ -1,6 +1,6 @@
 ---
 name: zone80-tb-mouseless
-description: Управление Arma 3 Terrain Builder stable 1.32 и Buldozer из локального Cursor/Codex через PowerShell, Win32 read-only inspection и Windows UI Automation без имитации ввода; канал исполнения наследуется из AGENTS.
+description: "Управление Arma 3 Terrain Builder stable 1.32 и Buldozer из локального Cursor/Codex через PowerShell, Win32 read-only inspection и Windows UI Automation без имитации ввода; канал исполнения наследуется из AGENTS."
 ---
 
 # Terrain Builder без мыши — Zone80

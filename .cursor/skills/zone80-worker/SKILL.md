@@ -1,6 +1,6 @@
 ---
 name: zone80-worker
-description: Build and test the local Windows queue worker for safe resumable background processing. Use for process execution, scheduling, checkpoints and crash recovery.
+description: "Build and test the local Windows queue worker for safe resumable background processing. Use for process execution, scheduling, checkpoints and crash recovery."
 ---
 # Zone80 Worker
 

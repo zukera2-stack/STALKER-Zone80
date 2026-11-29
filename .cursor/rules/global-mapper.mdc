@@ -1,5 +1,5 @@
 ---
-description: Zone80 Global Mapper method routing
+description: "Zone80 Global Mapper method routing"
 globs:
   - "tools/gm26/**"
   - "docs/MAP_001_TASK.md"

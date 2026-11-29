@@ -1,6 +1,6 @@
 ---
 name: zone80-sector-pipeline
-description: Plan deterministic sector jobs, coordinate conversion, seams and output validation for one Zone80 world.
+description: "Plan deterministic sector jobs, coordinate conversion, seams and output validation for one Zone80 world."
 ---
 # Sector pipeline
 

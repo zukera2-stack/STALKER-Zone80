@@ -1,6 +1,6 @@
 ---
 name: zone80-map003-gm-tb
-description: Zone80 GIS и Terrain Builder — производственный метод, scope из current_package, GM 26.2, GRM, mapframe, импорт и сохранение; исторический MAP-003 только как база проверенных результатов.
+description: "Zone80 GIS и Terrain Builder — производственный метод, scope из current_package, GM 26.2, GRM, mapframe, импорт и сохранение; исторический MAP-003 только как база проверенных результатов."
 ---
 # GM → GRM → Terrain Builder — производственный цикл v2.0
 

@@ -200,8 +200,25 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("only", field("first_sector_authorized").lower())
         for key in ("source_cache_sha256", "sector_queue_sha256", "native_render_current_sha256", "worker_current_code_sha256"):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
+        import hashlib
+        runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_current_code_sha256"))
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
+
+    def test_cursor_metadata_is_safe_yaml_scalar_subset(self):
+        # JSON-quoted strings are valid YAML, including colons in descriptions.
+        # Keep this CI test stdlib-only; native YAML parsing is also checked in cold-start QA.
+        import json
+        paths = list((ROOT / ".cursor/skills").glob("*/SKILL.md")) + list((ROOT / ".cursor/rules").glob("*.mdc"))
+        for path in paths:
+            with self.subTest(path=path):
+                text = path.read_text(encoding="utf-8")
+                self.assertTrue(text.startswith("---\n"))
+                front = text.split("---", 2)[1]
+                desc = re.search(r"(?m)^description: (.+)$", front)
+                self.assertIsNotNone(desc)
+                self.assertIsInstance(json.loads(desc.group(1)), str)
 
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.

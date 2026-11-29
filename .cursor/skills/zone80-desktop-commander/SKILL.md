@@ -1,6 +1,6 @@
 ---
 name: zone80-desktop-commander
-description: Контролируемый локальный доступ Zukera Desktop Commander только при явном разрешении владельца; ограничения AGENTS и AI_WORKSPACE.
+description: "Контролируемый локальный доступ Zukera Desktop Commander только при явном разрешении владельца; ограничения AGENTS и AI_WORKSPACE."
 ---
 # Луна — Desktop Commander, основной локальный исполнитель v1.0
 

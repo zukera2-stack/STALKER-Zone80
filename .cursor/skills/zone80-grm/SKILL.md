@@ -1,6 +1,6 @@
 ---
 name: zone80-grm
-description: Audit and automate the pinned ArmaRealMap GRM CLI, project and asset configurations for MAP-003. Use before any GRM layer or configuration task.
+description: "Audit and automate the pinned ArmaRealMap GRM CLI, project and asset configurations for MAP-003. Use before any GRM layer or configuration task."
 ---
 # Zone80 GRM
 
