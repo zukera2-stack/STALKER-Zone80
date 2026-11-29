@@ -47,7 +47,12 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn('status: "PARTIAL"', state)
         self.assertIn('game_engine_load_test: false', state)
         self.assertIn('terrain_builder_import_pass: false', state)
-        self.assertIn('main_contains_map_work: false', state)
+        self.assertIn('main_contains_map_work: true', state)
+        self.assertIn('integrated_baseline_sha: "306c3b3166daf0f82711645fc155c2752f6243ce"', state)
+        self.assertIn('auto_merge_authorized: false', state)
+        self.assertIn('stage_promotion_authorized: false', state)
+        self.assertFalse((ROOT / ".github/workflows/map001-public-geodata.yml").exists(),
+                         "Retired cloud acquisition workflow must not be dispatchable")
 
     def test_heightmap_method_is_owner_approved_local_gm(self):
         state = read("docs/PROJECT_STATE.yaml")

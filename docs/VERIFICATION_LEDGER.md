@@ -224,3 +224,7 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### Documentation audit 29.11.2026
 [Whole-corpus audit](audits/PROJECT_AUDIT_20261129.md): isolated exact head 81b74d5d53b7c05dd01c606789cfbbf9238ffc9e; 207 text/config files, 9274 lines, 43 automated old-state/current match candidates, zero missing relative targets under literal-link scan. Reconciled authority/profile/CRS/channel instructions, marked high-risk handoffs historical. No new native tests/build/data acquisition/promotion.
+
+## 29.11.2026 — repository integration (T0 only)
+
+Owner approved merge of PR #52; GitHub confirmed merge commit 306c3b3166daf0f82711645fc155c2752f6243ce. Foundation CI [46298758737](https://github.com/zukera2-stack/STALKER-Zone80/actions/runs/46298758737) SUCCESS on exact pre-merge head 8d00a31fce8ef737c5a0887b51b133fd319cc424; 17/17 local checks. History retained. Stage001 PARTIAL; no native or runtime acceptance from merge. See [repository archive index](audits/GITHUB_ARCHIVE_20261129.md).

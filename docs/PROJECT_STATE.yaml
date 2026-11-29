@@ -14,7 +14,9 @@ authority:
   parent_epic: "https://github.com/zukera2-stack/STALKER-Zone80/issues/35"
   current_assignment: "Conveyor block 2 / S04_03: restore existing A3-first v04 and close remaining vanilla-only gates; see current_package"
   latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
-  main_contains_map_work: false
+  main_contains_map_work: true
+  integrated_baseline_sha: "306c3b3166daf0f82711645fc155c2752f6243ce"
+  integration_status: "PR #52 merged; code baseline only, not game release"
 target:
   world_size_m: 81920
   grid_cells: 4096
@@ -84,8 +86,8 @@ owner_decision_2026_11_24:
 current_package:
   date: "2026-11-29"
   id: "S04_03 production + remaining dependent gates"
-  branch: "feat/grm-auto01-native-windows"
-  draft_pr: 52
+  branch: "main"
+  draft_pr: null
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   roadmap: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
   stage_status: "001 / PARTIAL"
