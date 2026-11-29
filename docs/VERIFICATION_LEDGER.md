@@ -191,3 +191,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### S04_03 satellite native 29.11.2026
 [Actual result](map/S04_03_SATELLITE_NATIVE.md). GRM raw imagery 1024²/10m, independent 4194304/4194304 bytes, no fallback. TB RGBA layer registered but native console rejects mixed bands; copied project rejected. GM RGB24 derivative exact 3145728 RGB bytes and georef. Clean copy opened; exact filename readback showed unexpected prefixes twice, import not confirmed; own dialog left open. OSM ohsome v1 HTTP403, v2 key required. No imagery render PASS or vectors.
+
+### S04_03 RGB24 native resume 29.11.2026
+[Actual result](map/S04_03_SATELLITE_NATIVE.md): owner confirmed accidental input, fresh exact filename readback, native RGB24 import/save PASS, both rasters persisted, no mixed-band console error, source height V4D unchanged. WGC scene still elevation-only with satellite warning icon, full render not accepted; View expand denied via UIA, no input fallback. Own editor closed. OSM remains blocked.
