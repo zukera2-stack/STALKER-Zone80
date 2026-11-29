@@ -94,7 +94,7 @@ current_package:
   candidate_bounds_utm_w_s_e_n_m: [661777.1794401305, 5667823.728932744, 743697.1794401305, 5749743.728932744]
   candidate_geographic_tiles: ["N51E029", "N51E030"]
   full_world_download_authorized: false
-  source_policy: "Global Mapper Pro 26.2 for real GIS inputs; maximum lawful native imagery detail; no artificial upsampling as quality"
+  source_policy: "Select from actual GM26.2 source catalog; maximum lawful confirmed native GSD; source master at native resolution, no upsampling; downsample game derivatives only"
   g1_height_diagnostic:
     status: "PASS geometry/QC only; SRTM source/datum/rights pending"
     valid: 4096
