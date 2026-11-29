@@ -11,6 +11,7 @@
 | Как производить | [Production Pipeline](automation/ZONE80_PRODUCTION_PIPELINE.md), профильные skills | При проверенном изменении технологии |
 | Что считать принятым | [REQUIREMENTS_MATRIX](REQUIREMENTS_MATRIX.md), [GO_NOGO](GO_NOGO.md) | При изменении требования/допуска |
 | Где доказательство | [VERIFICATION_LEDGER](VERIFICATION_LEDGER.md), исходные Issue/PR/QA | Добавлять, не переписывать историю |
+| Как использовать инструменты | [TOOL_KNOWLEDGE](TOOL_KNOWLEDGE.md) — единая база проверенных методов, [Library path](LIBRARY_INDEX.md) | После проверенного нового метода |
 | Где данные | [AI_WORKSPACE](AI_WORKSPACE.md), [LIBRARY_INDEX](LIBRARY_INDEX.md) | Подтверждённая передача/исторический индекс |
 
 ## Рабочая последовательность

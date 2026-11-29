@@ -1,6 +1,6 @@
 # Project reference library
 
-**Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка, Desktop Commander не использовать. Локальная sandbox и технические ограничения сохраняются.
+**Действующий регламент передачи (28.11.2026):** [AI_WORKSPACE / Google Drive](AI_WORKSPACE.md). ChatGPT ведёт разработку, анализ и доступные тесты, Cursor/Codex исполняет локально через PowerShell и разрешённые нативные API. GitHub — код и задания; Drive — разрешённые архивы и доказательства с уникальным именем, манифестом и SHA256. Library — историческая справка и база знаний по инструментам по отдельному решению владельца; каналы исполнения по актуальному AGENTS.md. Локальная sandbox и технические ограничения сохраняются.
 
 Two distinct locations serve different purposes:
 
@@ -13,6 +13,7 @@ Two distinct locations serve different purposes:
 |---|---|---|
 | `01_Исследование` | Deep Research 2026-11-22, original project plan | Research, not in-game test evidence |
 | `02_Агент` | Historical project skill, copy of AGENT_START and navigation index | If conflicting, prefer current GitHub entrypoint |
+| `06_База_знаний_инструменты` | Проверенные рабочие маршруты инструментов, актуальное GitHub-зеркало | Справка, не расширяет допуск |
 | `03_Отчёты` | Environment and GRM memory audits from 2026-11-21, Task001 ZIP, prototype config and draft GRM project | Local machine paths and unverified drafts; **do not upload publicly without review** |
 
 ## Retrieval order for a new engineer
@@ -62,3 +63,6 @@ Start with AGENT_START and current draft PR HEAD. If authorized, browse personal
 
 ## Resume after CC-05P (verified Library listing, 25.11.2026)
 [Current handoff](automation/RESUME_CC05Q.md) and root GitHub AGENT_START take precedence over historical copies of AGENT_START/START_АГЕНТ/SKILL in Library. Exact private paths under 02_Агент: Zone80_CC05J_source_transfer.md, Zone80_CC05K_source_transfer.md, Zone80_CC05L_source_transfer.md, Zone80_CC05M_source_transfer.md, Zone80_CC05N_source_transfer.md, Zone80_CC05O_source_transfer.md, Zone80_CC05P_source_transfer.md. Listing confirmed these seven entries and all five toolchain archives plus six input snapshots above; no independent byte rehash in this handoff. Source transfers are backup text; GitHub source/log blob IDs and reports remain canonical. Prior H/G/F transfer ZIPs are not confirmed in current Library listing, do not assume unavailable chat attachments are persistent. For latest code use tools/automation/cc05p from current PR #47. Exact inner v03 filename Zone80_v03_EDITOR_ONLY.grma3a, SHA256 418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e. BIS pin 5e406d5021ba19ced8babcadd89ed26119f71f48. Reuse offline packages and verified scratch if present; rebuild from reviewed snapshots when necessary. No redistribution of owner assets.
+
+## База знаний по инструментам — 29.11.2026
+В существующей personal ChatGPT Library реально создана папка `/Арма/STALKER-Zone80/06_База_знаний_инструменты/` и загружен `ZONE80_TOOL_KNOWLEDGE.md` (21193 B, SHA256 исходного экспортированного snapshot `fe5ec89e40e7e3513938b783cbd06f4f22970fca56a64782987757c7416c0a03`; upload и listing/readback успешны, stored bytes отдельно не rehash). [GitHub-зеркало](TOOL_KNOWLEDGE.md) — для агентов без доступа к Library. Начинать с AGENT_START/AGENTS/current_package/Issue #42, затем база + нужный skill. Новый доказанный метод фиксировать в профильном skill, зеркале и Library snapshot; обновлять здесь дату/хеш. Не использовать библиотеку как live checkout, замену разрешённому каналу передачи или самостоятельный источник текущего задания. Не предполагать автоматическое подключение Library к Project или Cursor.
