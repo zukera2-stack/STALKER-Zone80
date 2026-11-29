@@ -209,3 +209,6 @@ Owner asked to test the v1 minimum-size restriction. Original shared source/exe 
 
 ### Stage 2 native asset gate 29.11.2026
 [Actual result](automation/S04_03_STAGE2_ASSETS.md): owner approved transition despite stage1 archive blocker. Exact reconstructed v03 editor-only hash, native parser 163/11/16/9 and 27 registered generators, no Generate. P: 201/203 loose nonempty, 2 missing ice textures, two ZPB model hash matches. Integrated stage2_run first/repeat exit0, previous GM/GRM SKIP, unchanged receipt, identical logs. Runtime asset release, real geometry, full masks, placement remain NOT RUN. Stage001 PARTIAL.
+
+### Modern civilian OSM and natural-cover candidate 29.11.2026
+[Actual result](automation/S04_03_MODERN_OSM.md): owner superseded mandatory 2021 vector date; actual SliceOSM PBF download 837988 bytes, provider snapshot and native count 101495 match; conservative natural-only candidate 197 polygons/3810 vertices, native validity and independent ring/bounds/area QC PASS. First/second attempt distinction documented, actual current modern_run repeat exit0 7.856s unchanged hashes, historical intake bypassed by approved policy (not access bypass). Full masks, other civil geometry, source completeness and cache-miss automation remain PARTIAL. Raw geodata local; no sensitive layer, placement, bulk or game build.

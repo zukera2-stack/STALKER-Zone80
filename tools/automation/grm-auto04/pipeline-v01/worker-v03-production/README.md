@@ -18,3 +18,6 @@ Use stage1_run.py in existing WorkerV03R1; [actual report](../../../../../docs/a
 
 ## Stage 2 entry
 Use stage2_run.py in existing WorkerV03R1. See [native asset gate](../../../../../docs/automation/S04_03_STAGE2_ASSETS.md). It calls stage1_run and checks the accepted native catalog and exact resource/transfer candidates. No actual geometry generator calls or production asset approval. Existing editor-only config still has two missing ice textures and runtime dependency gates.
+
+## Current approved modern OSM entry
+Run modern_run.py beside existing Worker modules. [Actual modern-source result](../../../../../docs/automation/S04_03_MODERN_OSM.md). This uses the acquired pinned modern PBF and natural-only native candidate; old historical inbox no longer a requirement. Verify existing raster and asset receipts; no new fetch on repeat. NativeCover source/metadata only; raw data and geometry local. Full generator/priority/render/placement and generic acquisition remain pending.
