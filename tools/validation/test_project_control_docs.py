@@ -234,6 +234,16 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("Check(Hash(config)==expectedConfig", parser)
         self.assertIn("stock material Data must be absent/null", parser)
 
+    def test_owned_ice_native_review_only(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        self.assertIn("OWNED_ICE_NATIVE_EXPORT_PASS_REVIEW_ONLY", current)
+        for key in ("target_owned_ice_profile_sha256", "target_owned_ice_receipt_sha256", "target_owned_ice_conversion_receipt_sha256"):
+            self.assertRegex(current, key + r': "[0-9a-f]{64}"')
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--bind-v04-ice", "TerrainMaterialDataFormat.PAA", "UnpackEmbeddedFiles", "MaterialConfigGenerator.GenerateConfigFiles", "ImageryCompiler.MakeRvMat", "Zone80Ice", "approved_for_generation=false", "native output whitelist"):
+            self.assertIn(marker, parser)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

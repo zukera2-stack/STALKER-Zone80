@@ -236,3 +236,7 @@ D11 supersedes prior transfer channel. Library root redirect replaced, previous 
 ## 29.11.2026 — exact v04 recovery and native catalog
 
 [Measured review](map/GRM_CONFIG_PREFLIGHT_V04.md): exact recovered output, 10 builder negative cases, native parser 163/11/16/9/27 and historical semantic parity, 3 native negative cases. Review only; stock config emission, ice/runtime dependency closure, full layers and game NOT RUN/BLOCKED. No new map, no production approval.
+
+## 30.11.2026 — own ice material
+
+[Measured native binding and export](map/GRM_CONFIG_PREFLIGHT_V04.md): exact PAA unpack, only unique Zone80Ice surface, unchanged stock clutter, synthetic RVMAT resolved own paths, historical parser modes preserved and three native rejects. Review-only; engine/physics, remaining stock runtime and full generation NOT RUN.
