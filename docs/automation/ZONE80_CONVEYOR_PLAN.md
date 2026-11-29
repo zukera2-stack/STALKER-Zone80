@@ -21,3 +21,6 @@
 
 ## Блок 2 — штатный рендерер
 [Фактический native result](S04_03_STOCK_NATIVE_RENDER.md): штатный GRM IdMap/SatMap по точному v03, 1024² opaque, native Default, 24 builders, natural-only scope, repeat SKIP. Custom mask не используется. Не считать полную географию и runtime принятыми; оставшиеся зависимости и игровые слои open.
+
+## Обязательные решения владельца
+[PROJECT_DECISIONS](../PROJECT_DECISIONS.md) D01/D02: целевой профиль A3-first v04, без сторонних runtime модов. Штатный v03 render — только технологическое доказательство. Использовать уже выполненный v04 vanilla base/stock audit, не повторять исследование; оставшиеся ice/runtime gates закрывать в рамках vanilla-only.
