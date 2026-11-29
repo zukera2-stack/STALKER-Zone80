@@ -151,3 +151,6 @@ Document revision only; no new native run, no stage promotion.
 
 ### P01_G2_CATALOG_01 — 29.11.2026
 Actual installed GM26.2 catalog inspected through supported UIA, 4 expanded categories; World Imagery, Sentinel, Landsat8, NAIP and regional offerings observed. Main owner session preserved; catalog restored and closed, 132/0 nodes/errors final. Bounded catalog inventory PASS; source detail/rights/coverage NOT ESTABLISHED, no new imagery downloaded. [G2 result](map/MAP_003_G2_IMAGERY.md). No stage promotion.
+
+### P01 SAT NATIVE — 29.11.2026
+Synthetic native imagery injection and seam probe PASS, 1024/1024 samples, 64 seam transitions, 5 denied builder lookups; final build 0 warnings/errors, exit0. Real TIFF decode, georeferenced seams, render and production source gates not run. [Probe and report](../tools/gm26/imagery/native-seam-probe/README.md).

@@ -104,6 +104,7 @@ current_package:
   g2_imagery:
     status: "Real EOX 2016 diagnostic export + geometry/alpha QC PASS; production source rights, high-res coverage, and GRM alignment pending"
     catalog_inventory: "PASS bounded actual GM26.2 catalog; World Imagery present, exact native GSD/coverage/rights not accepted; no new imagery acquired"
+    native_seam_probe: "PASS synthetic: native RawSatelliteImageData/BuildContext, 1024/1024 whole vs four sectors, 64 seam transitions, 5 denied builder requests; actual GeoTIFF/renderer not tested"
     pilot_export:
       dimensions: [480, 480]
       pixel_m: 4
