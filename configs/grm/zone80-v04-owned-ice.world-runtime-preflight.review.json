@@ -1,0 +1,48 @@
+{
+  "status": "BLOCKED_GPU_HEADROOM_PREPARED_NOT_RUN",
+  "approved_for_generation": false,
+  "pbo_sha256": "462cc8f4fe6e16ca772b38a1167a03516851fbf7e759da020648343beaad1fa2",
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "probe_sha256": "b2d5b9994c624c93b3e7bf16cf108bec9aff2d1952bd1c77c3060290a95851d4",
+  "checks": 39,
+  "surface_samples": 33,
+  "gpu_observations": [
+    {
+      "total_mib": 12288,
+      "used_mib": 10158,
+      "load_pct": 2
+    },
+    {
+      "total_mib": 12288,
+      "used_mib": 10154,
+      "load_pct": 5
+    },
+    {
+      "total_mib": 12288,
+      "used_mib": 10351,
+      "load_pct": 0
+    },
+    {
+      "total_mib": 12288,
+      "used_mib": 10238,
+      "load_pct": 0
+    },
+    {
+      "total_mib": 12288,
+      "used_mib": 10390,
+      "load_pct": 0
+    }
+  ],
+  "start_free_vram_mib_min": 3072,
+  "reserve_basis": "Previous base-client preflight threshold retained; own-world rendering not yet measured. Not a universal hardware requirement. Do not disturb other workloads.",
+  "launch": "NOT_RUN",
+  "rpt": "NOT_CREATED",
+  "visual_clutter": "NOT_RUN",
+  "slope_sliding": "NOT_RUN",
+  "entitlement": "NOT_VERIFIED",
+  "binarize_residual_no_entry": 73,
+  "last_good_unchanged": true,
+  "preflight_receipt_sha256": "28de6a5220dd2313098ce98abdd19964717cfad656f128cc707d152058d397e8",
+  "staged_manifest_sha256": "54fcc8f6daafdd3136137ab5237b769e3d4e4c2f12316e8092248d0c2c43a370",
+  "probe_tool_sha256": "64425915b5c58d53de29c9a31d6c13a19b0169d1d52e0a64b0236de6aba0d4e8"
+}

@@ -276,3 +276,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — authorized own-prefix staging
 
 [Successor evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 144 own files staged, no missing models/materials/textures or asserts, 73 residual config messages. 85 PBO entries exact, only WRP changed; native 16384 cells exact. [Manifest](../configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json). Actual world runtime NOT RUN.
+
+## 30.11.2026 — staged own-world runtime preflight
+
+[Own-world probe](map/GRM_CONFIG_PREFLIGHT_V04.md): 39 config checks/33 terrain samples prepared, seven synthetic parser tests, 46/46 foundation. VRAM headroom below previous 3072 MiB preflight threshold; launch NOT RUN, no RPT. [Preflight manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-preflight.review.json). No production authorization.
