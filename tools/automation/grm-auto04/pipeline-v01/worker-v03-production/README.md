@@ -20,3 +20,5 @@ NativeRender.csproj builds with existing pinned local binaries and offline NuGet
 **30.11 migration:** PR57 merged; actual mission terrain PASS. Existing modern_run.py --prepare-v04 and NativeRender --prepare-v04-inputs measured on real S04_03, review only; [migration report](../../../../../docs/automation/S04_03_WORKER_V04_MIGRATION.md). Distinct identity and preserved deployed v03, no rendering or new scheduler. Next bounded native v04 generation scope and successor Worker QC; no automatic production authorization.
 
 **30.11 natural candidate:** existing modern_run.py --render-v04-natural uses same migration input checks and native Job Object, 4 GiB cap, bounded natural mask on S04_03 only, exact new runtime/source pins. [Actual report](../../../../../docs/automation/S04_03_V04_NATURAL_RENDER.md). Candidate-only output; old input migration and v03 receipts preserved; no production release. Existing route blocks duplicate/uncertain attempt.
+
+**Delivery entry:** modern_run.py --assemble-v04-sector assembles exact measured pair and existing source data; repeat SKIP verified. Native TB import is not yet accepted.

@@ -11,6 +11,9 @@ if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("--prepare-v04",
 if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1]=="--adopt-v04-pair":
     from v04_pair_checkpoint import main as pair_main
     raise SystemExit(pair_main(sys.argv[2:]))
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1]=="--assemble-v04-sector":
+    from v04_sector_handoff import main as assemble_main
+    raise SystemExit(assemble_main(sys.argv[2:]))
 import production_resume as worker
 import source_cache_run as cache
 import stage1_geodata as gis

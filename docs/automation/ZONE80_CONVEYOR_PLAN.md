@@ -66,3 +66,7 @@
 ## 30.11 — native state and polygon repair
 
 [Actual native state restore](S04_03_V04_NATIVE_STATE_REPAIR.md) PASS local byte-identical package through compatibility adapter; ordered geometry repair PASS in memory. Final native grid differs from intermediate, 24 edge cells changed; integrate same-final-grid mask/state checkpoint and boundary contract, no placement or release.
+
+## 30.11 — owner delivery priority
+
+Stop independent diagnostic variants. [First sector handoff](S04_03_V04_SECTOR_HANDOFF.md) assembled through existing Worker. Next actual TB material bindings and Mapframe import/save/visual; do not replace pair with separate final grid. Road/placement/build gates remain.

@@ -324,3 +324,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11 — native state restore and ordered geometry repair
 
 [Actual local review](automation/S04_03_V04_NATIVE_STATE_REPAIR.md): native reader constructor mismatch reproduced; strict lake compatibility read with native byte-identical write-back, no regeneration. Native final grid 3844 changed cells, 24 on boundary. Ordered repair 3/3, 473 valid bounded in-memory polygons, area delta zero. Same-final-grid mask/seams and placement NOT RUN; prior pair/GM unchanged. [Manifest](../configs/grm/zone80-v04-owned-ice.native-state-repair.review.json).
+
+## 30.11 — first-sector assembled handoff
+
+[Actual assembled native handoff](automation/S04_03_V04_SECTOR_HANDOFF.md): 11 files plus manifest, lossless ASC/BMP conversion, repeat SKIP. Exact pair/master/legacy preserved. Two base RVMAT and Mapframe registration pending; TB import/placement/game NOT RUN.

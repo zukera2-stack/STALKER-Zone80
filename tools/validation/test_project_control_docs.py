@@ -202,7 +202,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
         import hashlib
         runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
-        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_pair_checkpoint_entry_sha256"))
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_sector_handoff_entry_sha256"))
         self.assertEqual(field("worker_current_code_sha256"), "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a")
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
@@ -589,6 +589,26 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"
         for name,h in m["patches"].items():
             self.assertEqual(hashlib.sha256((w/name).read_bytes()).hexdigest(),h)
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
+    def test_first_sector_handoff_is_not_tb_acceptance(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.sector-handoff.review.json"
+        m=json.loads(p.read_bytes())
+        self.assertEqual(len(m["files"]),11)
+        self.assertEqual(m["measured_repeat"],"SKIP_VERIFIED_HANDOFF")
+        self.assertEqual(m["native_tb_import"],"NOT_RUN")
+        self.assertEqual(m["native_tb_mapframe"],"NOT_RUN")
+        self.assertEqual(len(m["materials"]),6)
+        self.assertEqual(len(m["missing_base_rvmat_colors"]),2)
+        self.assertEqual(m["files"]["game-height.f32"],m["game_height_sha256"])
+        self.assertEqual(m["files"]["gm-master.f32"],m["source_master_sha256"])
+        self.assertEqual(m["files"]["idmap.rgba"],m["mask_sha256"])
+        for k in ("approved_for_generation","production_release","placement"):
+            self.assertFalse(m[k])
+        w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
+        self.assertEqual(hashlib.sha256((w/"v04_sector_handoff.py").read_bytes()).hexdigest(),m["module_sha256"])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
     def test_history_not_silently_rewritten(self):
