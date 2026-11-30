@@ -264,3 +264,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual base-game config probe
 
 [Runtime evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): actual Arma 2.22.154089, 46/46 fresh RPT records, normal exit 0; official platform only. [Runtime manifest](../configs/grm/zone80-v04-owned-ice.runtime-config.review.json). Effective 3DEN/Editor/UI edges PASS, installed binary byte parity NOT RUN. Own-world inheritance and no-paid-DLC entitlement NOT RUN; parallel coexistence not exercised. No generation authorization.
+
+## 30.11.2026 — own synthetic WRP/PBO build
+
+[Own fixture evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): native 2048m/11 material source, 52 PAA, CfgConvert 25 RVMAT roundtrip, OPRW exact height/material cell readback, 85 own PBO entries exact. Binarize 35 named model/933 No entry diagnostics OPEN. [Fixture manifest](../configs/grm/zone80-v04-owned-ice.world-fixture.review.json) review only; world runtime/entitlement/visual/physics NOT RUN.

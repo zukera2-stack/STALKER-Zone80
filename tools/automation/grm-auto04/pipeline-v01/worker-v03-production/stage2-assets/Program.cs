@@ -8,6 +8,8 @@ using GameRealisticMap.Nature.Ocean;
 using GameRealisticMap.ElevationModel;
 using GameRealisticMap.Nature.Weather;
 using Pmad.HugeImages.Storage;
+using Pmad.HugeImages;
+using BIS.WRP;
 using System.Text.Json.Nodes;
 using System.Reflection;
 using System.Text;
@@ -29,7 +31,77 @@ static IEnumerable<string> Paths(JsonElement e) {
  else if(e.ValueKind==JsonValueKind.Object) { foreach(var a in e.EnumerateObject()) foreach(var p in Paths(a.Value)) yield return p; }
 }
 try {
+ if(args.Length==1&&args[0]=="--pack-own-fixture") {
+  var root=Directory.GetCurrentDirectory();var exp=Path.Combine(root,"fixture-export");var src=Path.Combine(exp,"zone80_qa_surface");
+  var bin=Path.Combine(root,"binarized","zone80_qa_surface");
+  string FileHash(string p)=>Hash(File.ReadAllBytes(p));
+  var conv=Path.Combine(root,"conversion.json");var rv=Path.Combine(root,"rvmat-conversion.json");
+  Check(FileHash(conv)=="50e6ef57fa1a60bc3049fa3c716f35d82f1133e1c1096d3c827cb0dc5abdb19f"&&FileHash(rv)=="280bbe3f6369fdd288300c93f020773896a7de08e8e678cbf3e7959e657dc323","exact conversion receipts");
+  Check(FileHash(Path.Combine(root,"wrp-readback.json"))=="54d24a9f4ac3b4a63cda82a5486f25c2afc7153e3fc28526aad69331f50147c7","exact WRP readback");
+  using var cv=JsonDocument.Parse(File.ReadAllBytes(conv));using var rm=JsonDocument.Parse(File.ReadAllBytes(rv));
+  var sourceReport=Path.Combine(exp,"fixture-source.json");Check(FileHash(sourceReport)==cv.RootElement.GetProperty("source_sha256").GetString(),"exact source receipt");
+  using var original=JsonDocument.Parse(File.ReadAllBytes(sourceReport));
+  foreach(var row in original.RootElement.GetProperty("files").EnumerateObject())Check(FileHash(Path.Combine(exp,row.Name))==row.Value.GetString(),"source intact "+row.Name);
+  var entries=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+  void Add(string name,string path,string sha) {
+   Check(!Path.IsPathRooted(name)&&!name.Split('\\').Any(n=>n==".."||n=="."||n.Length==0)&&FileHash(path)==sha,"own exact entry "+name);
+   entries.Add(name,path);
+  }
+  Add("config.bin",Path.Combine(src,"config.bin"),cv.RootElement.GetProperty("cfg_sha256").GetString()!);
+  Add("zone80_qa_surface.wrp",Path.Combine(bin,"zone80_qa_surface.wrp"),"0ce2b8408b4d9c3ecc7b949485c78542fa265eba81f62845301e1817974842ba");
+  foreach(var row in cv.RootElement.GetProperty("paa").EnumerateArray())Add(row[0].GetString()!,Path.Combine(src,row[0].GetString()!),row[1].GetString()!);
+  foreach(var row in rm.RootElement.GetProperty("rvmats").EnumerateArray()) {
+   var name=@"data\layers\"+row[0].GetString();Add(name,Path.Combine(bin,name),row[1].GetString()!);
+  }
+  foreach(var row in original.RootElement.GetProperty("files").EnumerateObject()) {
+   var rel=row.Name.Substring("zone80_qa_surface\\".Length);
+   if(rel.StartsWith(@"data\gdt\")&&rel.EndsWith(".paa")||rel.StartsWith(@"data\roads\"))Add(rel,Path.Combine(src,rel),row.Value.GetString()!);
+  }
+  Check(entries.Count==85&&entries.Keys.Count(n=>n.EndsWith(".paa"))==54&&entries.Keys.Count(n=>n.EndsWith(".rvmat"))==25,"own package entry count");
+  Check(entries.Keys.All(n=>!n.StartsWith("a3\\",StringComparison.OrdinalIgnoreCase)),"no stock assets packed");
+  var outDir=Path.Combine(root,"mod-review","addons");Check(!Directory.Exists(outDir),"fresh output");Directory.CreateDirectory(outDir);
+  var target=Path.Combine(outDir,"zone80_qa_surface.pbo");
+  using(var pbo=new PBO()) {
+   pbo.PropertiesPairs.Add(new KeyValuePair<string,string>("prefix","zone80_qa_surface"));
+   foreach(var kv in entries)pbo.Files.Add(new PBOFileToAdd(new FileInfo(kv.Value),kv.Key));
+   pbo.SaveTo(target);
+  }
+  var hashes=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+  using(var pbo=new PBO(target)) {
+   Check(pbo.Prefix=="zone80_qa_surface"&&pbo.Files.Count==entries.Count,"PBO prefix/count");
+   foreach(var e in pbo.Files) {using var f=e.OpenRead();using var mem=new MemoryStream();f.CopyTo(mem);var hash=Hash(mem.ToArray());Check(hash==FileHash(entries[e.FileName]),"PBO entry byte equality "+e.FileName);hashes.Add(e.FileName,hash);}
+   var packConfig=pbo.GetRootConfig();Check(packConfig!=null,"native PBO config");
+   var patch=packConfig!.Root.GetClass("CfgPatches")?.GetClass("arm_zone80_qa_surface");
+   Check(patch!=null&&patch.GetArray<string>("requiredAddons")?.Length==42,"native PBO 42 requiredAddons");
+  }
+  var result=new{status="OWN_SYNTHETIC_PBO_PACKED_READBACK_PASS_BINARIZE_DIAGNOSTICS_OPEN",approved_for_generation=false,game_runtime="NOT_RUN",prefix="zone80_qa_surface",pbo_sha256=FileHash(target),bytes=new FileInfo(target).Length,entries=hashes,source_receipt_sha256=FileHash(sourceReport),conversion_receipt_sha256=FileHash(conv),rvmat_receipt_sha256=FileHash(rv),wrp_readback_sha256=FileHash(Path.Combine(root,"wrp-readback.json")),binarize_receipt_sha256=FileHash(Path.Combine(root,"binarize-review.json"))};
+  using(var f=new FileStream(Path.Combine(root,"package-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(result,new JsonSerializerOptions{WriteIndented=true}));
+  Console.WriteLine(JsonSerializer.Serialize(new{result.status,result.pbo_sha256,result.bytes,entries=hashes.Count,result.source_receipt_sha256}));
+  return 0;
+ }
+ if(args.Length==1&&args[0]=="--verify-own-wrp") {
+  var root=Directory.GetCurrentDirectory();
+  var src=Path.Combine(root,"fixture-export","zone80_qa_surface","zone80_qa_surface.wrp");
+  var dst=Path.Combine(root,"binarized","zone80_qa_surface","zone80_qa_surface.wrp");
+  Check(Hash(File.ReadAllBytes(src))=="3a88ea8405c4da53dee8b82e5fe730056e5a250c0cbd77095bfa7f31449ddaf9","source WRP");
+  Check(Hash(File.ReadAllBytes(dst))=="0ce2b8408b4d9c3ecc7b949485c78542fa265eba81f62845301e1817974842ba","binary WRP");
+  AnyWrp ReadWrp(string p){using var f=File.OpenRead(p);var w=new AnyWrp();w.Read(new BIS.Core.Streams.BinaryReaderEx(f));return w;}
+  var a=ReadWrp(src);var b=ReadWrp(dst);
+  var ma=a.MaterialIndex.Select(i=>a.MatNames[i]).ToArray();var mb=b.MaterialIndex.Select(i=>b.MatNames[i]).ToArray();
+  var result=new{status="NATIVE_WRP_READBACK",source_dims=new[]{a.LandRangeX,a.LandRangeY,a.TerrainRangeX,a.TerrainRangeY},binary_dims=new[]{b.LandRangeX,b.LandRangeY,b.TerrainRangeX,b.TerrainRangeY},source_cell=a.CellSize,binary_cell=b.CellSize,elevation_exact=a.Elevation.SequenceEqual(b.Elevation),source_height_min=a.Elevation.Min(),binary_height_min=b.Elevation.Min(),binary_height_max=b.Elevation.Max(),source_materials=a.MatNames,binary_materials=b.MatNames,material_cells_exact=ma.SequenceEqual(mb,StringComparer.OrdinalIgnoreCase),source_cells=ma.Length,binary_cells=mb.Length,source_objects=a.ObjectsCount,binary_objects=b.ObjectsCount};
+  Console.WriteLine(JsonSerializer.Serialize(result));
+  using var f=new FileStream(Path.Combine(root,"wrp-readback.json"),FileMode.CreateNew);
+  f.Write(JsonSerializer.SerializeToUtf8Bytes(result,new JsonSerializerOptions{WriteIndented=true}));
+  return 0;
+ }
+ if(args.Length==1&&args[0]=="--inspect-wrp-api") {
+  foreach(var t in typeof(EditableWrp).Assembly.GetExportedTypes().Where(t=>t.Name.Contains("Wrp",StringComparison.OrdinalIgnoreCase))) {
+   Console.WriteLine(t.FullName+" "+string.Join(";",t.GetConstructors().Select(c=>c.ToString()))+" PROPS="+string.Join(",",t.GetProperties().Select(p=>p.Name+":"+p.PropertyType.Name))+" METHODS="+string.Join(";",t.GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly).Select(m=>m.ToString())));
+  }
+  return 0;
+ }
  // Historical v03 invocation stays byte-compatible. Explicit v04 review only.
+ bool buildFixture=args.Length==5&&args[0]=="--build-own-world-fixture";
  bool reviewClosure=(args.Length==7||args.Length==8)&&args[0]=="--review-patch-closure";
  bool reviewExtra=args.Length==7&&args[0]=="--review-model-extra-deps";
  bool reviewModels=args.Length==6&&args[0]=="--review-model-deps";
@@ -37,10 +109,10 @@ try {
  bool reviewWorld=args.Length==4&&args[0]=="--review-world-config";
  bool bindIce=args.Length==7&&args[0]=="--bind-v04-ice";
  bool reviewV04=(args.Length==3&&args[0]=="--review-v04")||bindIce;
- Check(args.Length==2||reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
- int offset=reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure?1:0;
+ Check(args.Length==2||reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure||buildFixture,"Expected historical v03 paths, --review-v04 config modelinfo, --bind-v04-ice config modelinfo co nopx preview-tga output or --review-world-config profile modelinfo output or --review-pbo-deps profile modelinfo prior-manifest game-root output");
+ int offset=reviewV04||reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure||buildFixture?1:0;
  var config=File.ReadAllBytes(args[offset]); var cache=File.ReadAllBytes(args[offset+1]);
- var expectedConfig=reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
+ var expectedConfig=reviewWorld||reviewPbo||reviewModels||reviewExtra||reviewClosure||buildFixture?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":reviewV04?"e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e";
  Check(Hash(config)==expectedConfig,"config hash");
  Check(Hash(cache)=="1177ec6d4618f198bd40f79880d3434ecbd7e0b8414881e23159c3e2a4cd9e94","cache hash");
  using var json=JsonDocument.Parse(cache); using var cfg=JsonDocument.Parse(config);
@@ -74,6 +146,10 @@ try {
   Check(cfg.RootElement.GetProperty("BaseWorldName").GetString()=="CAWorld"&&cfg.RootElement.GetProperty("BaseDependency").GetString()=="A3_Map_Data","v04 base");
   var definitions=cfg.RootElement.GetProperty("Materials").GetProperty("Definitions");
   Check(definitions.EnumerateArray().All(d=>!d.TryGetProperty("Data",out var data)||data.ValueKind==JsonValueKind.Null),"stock material Data must be absent/null");
+ }
+ if(buildFixture) {
+  await BuildFixture(args,assets,config);
+  return 0;
  }
  if(reviewClosure) {
   ReviewPatchClosure(args,config);
@@ -593,6 +669,76 @@ static void ReviewPatchClosure(string[] args,byte[] config) {
  Directory.CreateDirectory(output);
  using(var f=new FileStream(Path.Combine(output,"patch-closure-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(report,new JsonSerializerOptions{WriteIndented=true}));
  Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.archive_headers,header_errors=headerErrors.Count,report.new_configs_read,report.config_errors,reachable=reachable.Count,known=reachable.Count-frontier.Count,report.unresolved,report.cycles,report.limit_hit}));
+}
+
+static async Task BuildFixture(string[] args,Arma3Assets assets,byte[] config) {
+ var manifest=File.ReadAllBytes(args[3]);
+ Check(Hash(manifest)=="35465df3aec522bd5184c35a42b31c8e0796cc86816c9ab5b1873d8b72471a4a","exact candidate manifest");
+ using var m=JsonDocument.Parse(manifest);
+ var required=m.RootElement.GetProperty("candidate_requiredAddons").EnumerateArray().Select(e=>e.GetString()!).ToArray();
+ Check(required.Length==42&&required.All(n=>System.Text.RegularExpressions.Regex.IsMatch(n,@"^A3_\w+$")),"candidate patches");
+ var output=Path.GetFullPath(args[4]);Check(Path.GetFileName(output)=="fixture-export"&&Path.GetDirectoryName(output)==Directory.GetCurrentDirectory()&&!Directory.Exists(output),"fresh own fixture");
+ Check(assets.BaseWorldName=="CAWorld"&&assets.Dependencies.Count==0&&assets.Materials.Definitions.Count==11,"profile contract");
+ var map=new OwnFixtureMap();var writer=new OwnFixtureWriter(output);var progress=new NoProgress();
+ var area=TerrainAreaUTM.CreateFromSouthWest(new CoordinateSharp.Coordinate(0.5,3.0),16,128);
+ var type=typeof(Arma3Assets).Assembly.GetType("GameRealisticMap.Arma3.GameEngine.GameConfigGenerator",true)!;
+ type.GetMethod("Generate")!.Invoke(Activator.CreateInstance(type,assets,writer),new object[]{map,new WorldReviewContext(),area});
+ var cfg=Path.Combine(output,map.PboPrefix,"config.cpp");
+ var text=File.ReadAllText(cfg);
+ Check(text.Contains("requiredAddons[] = { \"A3_Map_Data\" };"),"native base-only config");
+ File.WriteAllText(cfg,text.Replace("requiredAddons[] = { \"A3_Map_Data\" };","requiredAddons[] = { "+string.Join(", ",required.Select(n=>"\""+n+"\""))+" };"),new UTF8Encoding(false));
+ var roads=new RoadsCompiler(progress,writer,((IArma3RegionAssets)assets).RoadTypeLibrary);
+ roads.Write(map,Array.Empty<GameRealisticMap.ManMade.Roads.Road>());
+ var source=new OwnFixtureImagery(assets.Materials);
+ var imagery=new ImageryCompiler(assets.Materials,progress,writer);
+ var tiles=await imagery.Compile(map,source);
+ var grid=new ElevationGrid(128,16);grid.Fill(50);
+ var wrp=new WrpCompiler(progress,writer);
+ wrp.Write(map,grid,tiles,Array.Empty<EditableWrpObject>());
+ Check(wrp.UsedModels.Count==0,"no placement");
+ var paths=Directory.GetFiles(output,"*",SearchOption.AllDirectories).OrderBy(n=>n,StringComparer.Ordinal).ToArray();
+ var report=new{status="OWN_SYNTHETIC_FIXTURE_SOURCE_EXPORTED",approved_for_generation=false,profile_sha256=Hash(config),world=map.WorldName,size=2048,grid=128,cell=16,synthetic_flat_height=50,material_strips=source.Strips,tiles=tiles.Segments.Length,required_addons=required,objects=0,files=paths.ToDictionary(p=>Path.GetRelativePath(output,p),p=>Hash(File.ReadAllBytes(p)))};
+ File.WriteAllText(Path.Combine(output,"fixture-source.json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));
+ Console.WriteLine(JsonSerializer.Serialize(new{report.status,report.tiles,report.objects,count=paths.Length}));
+}
+sealed class OwnFixtureMap:IArma3MapConfig {
+ public float SizeInMeters=>2048;public int TileSize=>256;public double Resolution=>2;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80_qa_surface";public float FakeSatBlend=>0;public string WorldName=>"zone80_qa_surface";public bool UseColorCorrection=>false;
+}
+sealed class OwnFixtureImagery:IImagerySource {
+ readonly TerrainMaterialLibrary lib;
+ readonly MemoryHugeImageStorage storage=new();
+ public OwnFixtureImagery(TerrainMaterialLibrary l){lib=l;}
+ public object[] Strips=>lib.Definitions.Select((d,i)=>(object)new{index=i,usages=d.Usages.Select(u=>u.ToString()),rgb=new[]{d.Material.Id.R,d.Material.Id.G,d.Material.Id.B},x0=i*2048d/11,x1=(i+1)*2048d/11}).ToArray();
+ async Task<HugeImage<Rgba32>> Make(bool mask){
+  var huge=new HugeImage<Rgba32>(storage,mask?"fixture-mask":"fixture-sat",new Size(1024,1024));
+  foreach(var part in huge.Parts){using var token=await part.AcquireAsync();var img=token.GetImageReadWrite();for(int y=0;y<part.RealRectangle.Height;y++)for(int x=0;x<part.RealRectangle.Width;x++){
+   var i=Math.Min(10,(part.RealRectangle.X+x)*11/1024);var c=lib.Definitions[i].Material.Id;
+   img[x,y]=mask?new Rgba32(c.R,c.G,c.B,255):new Rgba32(100,110,95,255);
+  }}
+  return huge;
+ }
+ public Task<HugeImage<Rgba32>> CreateIdMap()=>Make(true);
+ public Task<HugeImage<Rgba32>> CreateSatMap()=>Make(false);
+ public Task<Image> CreatePictureMap()=>Task.FromResult<Image>(new Image<Rgba32>(256,256,new Rgba32(100,110,95,255)));
+ public Image CreateSatOut()=>new Image<Rgba32>(256,256,new Rgba32(100,110,95,255));
+}
+sealed class OwnFixtureWriter:IGameFileSystemWriter {
+ readonly string root;
+ public OwnFixtureWriter(string r){root=r;Directory.CreateDirectory(r);}
+ string Resolve(string p){
+  if(!p.StartsWith(@"zone80_qa_surface\",StringComparison.Ordinal)&&p!="zone80_qa_surface")throw new InvalidDataException("outside fixture prefix "+p);
+  var f=Path.GetFullPath(Path.Combine(root,p));if(!f.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("path escape");
+  return f;
+ }
+ public void CreateDirectory(string p)=>Directory.CreateDirectory(Resolve(p));
+ public Stream Create(string p){var f=Resolve(p);Directory.CreateDirectory(Path.GetDirectoryName(f)!);return new FileStream(f,FileMode.CreateNew);}
+ public void WriteTextFile(string p,string text){using var s=Create(p);s.Write(Encoding.UTF8.GetBytes(text));}
+ public void WritePngImage(string p,Image image){using var s=Create(p);image.SaveAsPng(s);}
+ public bool FileExists(string p)=>File.Exists(Resolve(p));
+ public Stream? OpenFileIfExists(string p)=>File.Exists(Resolve(p))?File.OpenRead(Resolve(p)):null;
+ public IEnumerable<string> FindAll(string p)=>throw new NotSupportedException();
+ public DateTime? GetLastWriteTimeUtc(string p)=>null;
+ public string? GetLocationInfoForError(string p)=>null;
 }
 sealed class WorldReviewMap:IArma3MapConfig {
  public float SizeInMeters=>81920;public int TileSize=>512;public double Resolution=>10;public int IdMapMultiplier=>1;public string PboPrefix=>"zone80";public float FakeSatBlend=>0;public string WorldName=>"zone80";public bool UseColorCorrection=>false;

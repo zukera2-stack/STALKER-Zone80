@@ -313,6 +313,26 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertIn(path, read(".cursor/skills/" + skill + "/SKILL.md"))
         self.assertIn("Native launch only separately authorized", read("docs/integration/MINIMAL_DEPENDENCIES.md"))
 
+    def test_own_world_fixture_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.world-fixture.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertTrue(m["synthetic_geography"])
+        self.assertEqual((m["size_m"], m["grid"], m["cell_m"], m["materials"]), (2048, 128, 16, 11))
+        self.assertEqual(m["objects"], 0)
+        self.assertEqual(m["packed_entries"], 85)
+        self.assertEqual(m["required_addons"], 42)
+        self.assertTrue(m["wrp_readback"]["material_cells_exact"])
+        self.assertEqual(m["binarize"]["status"], "DIAGNOSTICS_OPEN_NOT_CLEAN_BUILD")
+        self.assertEqual(m["remaining_gates"]["world_runtime"], "NOT_RUN")
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+        source = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--build-own-world-fixture", "--verify-own-wrp", "--pack-own-fixture", "new WrpCompiler", "new ImageryCompiler", "no stock assets packed"):
+            self.assertIn(marker, source)
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")
