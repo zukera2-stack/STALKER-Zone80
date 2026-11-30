@@ -260,3 +260,7 @@ D11 supersedes prior transfer channel. Library root redirect replaced, previous 
 ## 30.11.2026 — parallel Arma runtime policy
 
 Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified protocol](automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) applies isolated profiles/logs, full port reservation for network tests, resource budgets, process identity and own-only cleanup. Prior diagnostic launch was blocked before creation by concurrent dedicated server ([Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7278605710)); current policy replaces empty-host requirement with actual conflict checks. Runtime coexistence and 46-check probe NOT RUN in this documentation package.
+
+## 30.11.2026 — actual base-game config probe
+
+[Runtime evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): actual Arma 2.22.154089, 46/46 fresh RPT records, normal exit 0; official platform only. [Runtime manifest](../configs/grm/zone80-v04-owned-ice.runtime-config.review.json). Effective 3DEN/Editor/UI edges PASS, installed binary byte parity NOT RUN. Own-world inheritance and no-paid-DLC entitlement NOT RUN; parallel coexistence not exercised. No generation authorization.
