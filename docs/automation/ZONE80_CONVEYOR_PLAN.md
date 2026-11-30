@@ -54,3 +54,7 @@
 ## 30.11 — paired natural/water candidate
 
 [Native pair](S04_03_V04_NATURAL_WATER_PAIR.md) PASS within admitted scope. 2/2 eligible lakes, 7 small contours unresolved; no road admission. Same-run game height/mask checkpoint, independent delta/PNG checks, master immutable. Integrate pair recovery into existing Worker and continue independent vegetation contract review; no real placement or release.
+
+## 30.11 — paired Worker checkpoint
+
+[Pair adoption/recovery](S04_03_V04_PAIR_CHECKPOINT.md) measured, no rerender. Next native geometry-only vegetation closure, D08 policy review and game-grid linkage; no real placement.

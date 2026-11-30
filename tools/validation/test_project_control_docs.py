@@ -202,7 +202,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
         import hashlib
         runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
-        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_natural_entry_sha256"))
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_pair_checkpoint_entry_sha256"))
         self.assertEqual(field("worker_current_code_sha256"), "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a")
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
@@ -424,7 +424,10 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
         worker=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
         for file,key in (("modern_run.py","entry"),("v04_migration.py","gate"),("v04_natural_qc.py","qc_source"),("native-render/v04-natural-runtime-pins.json","runtime")):
-            self.assertEqual(hashlib.sha256((worker/file).read_bytes()).hexdigest(),m["identity_inputs"][key])
+            if key=="entry":
+                self.assertIn(m["identity_inputs"][key],read("docs/PROJECT_STATE.yaml"))
+            else:
+                self.assertEqual(hashlib.sha256((worker/file).read_bytes()).hexdigest(),m["identity_inputs"][key])
 
     def test_road_water_review_is_partial_and_preserves_candidate(self):
         import json
@@ -523,6 +526,23 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(patch.read_bytes()).hexdigest(),m["review_patch_sha256"])
         ident={"master":c["master_sha256"],"game":c["game_sha256"],"mask":c["idmap_sha256"],"satellite":c["satmap_sha256"],"input":c["combined_input_sha256"],"runtime":c["native_dll_sha256"]}
         self.assertEqual(hashlib.sha256(json.dumps(ident,sort_keys=True,separators=(",",":")).encode()).hexdigest(),c["pair_identity"])
+
+    def test_pair_checkpoint_review(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.pair-checkpoint.review.json"
+        m=json.loads(p.read_bytes())
+        self.assertFalse(m["approved_for_generation"])
+        self.assertFalse(m["production_release"])
+        self.assertFalse(m["placement"])
+        self.assertEqual(m["actual_process_interruption"]["exit_code"],79)
+        self.assertEqual(m["actual_process_interruption"]["recovery"],"RECOVERED_VERIFIED_PAIR")
+        self.assertEqual(m["pointer_sha256"],m["journal_sha256"])
+        self.assertEqual(m["tests"]["mixed_pair_metadata"],"REJECTED")
+        self.assertEqual(len(m["vegetation_contract"]["groups"]),7)
+        w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
+        self.assertEqual(hashlib.sha256((w/"v04_pair_checkpoint.py").read_bytes()).hexdigest(),m["module_sha256"])
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.

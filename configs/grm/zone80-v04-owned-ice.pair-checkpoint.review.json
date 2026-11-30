@@ -1,0 +1,102 @@
+{
+  "actual_process_interruption": {
+    "exit_code": 79,
+    "phase": "after_current",
+    "recovery": "RECOVERED_VERIFIED_PAIR",
+    "repeat": "SKIP_VERIFIED_PAIR"
+  },
+  "approved_for_generation": false,
+  "entry_sha256": "45bf0f99052add9ce039f46a9a15188cf122efbbbcfbf0dc442c83cface86bf7",
+  "journal_sha256": "174db7dd907f445a80e989c8c9f77519f26d9dcee557633b5686b72ea56c28f1",
+  "module_sha256": "f4d3622b04ab4e2216c9fc74bb9329f760b454a00fc697fd71b9612b230cf921",
+  "native_render_repeated": false,
+  "original_native_pair_unchanged": true,
+  "pair_identity": "5c32d1aa78dc6c26db06980e8e57facd99d943dd1dd3102b76f1c7d77a5a3e7a",
+  "pair_manifest_sha256": "c9dcf1e99c3c998a1900765df2ca890ea71e2c8af0d856518cd578db91953b6b",
+  "placement": false,
+  "pointer_sha256": "174db7dd907f445a80e989c8c9f77519f26d9dcee557633b5686b72ea56c28f1",
+  "power_loss": "NOT_TESTED",
+  "production_release": false,
+  "receipt_sha256": "0462b9f98802f44989abda87ebe08f95fce8c8fa63b5fd2c9a39c06a0ecf0401",
+  "schema_version": 1,
+  "status": "PAIR_CHECKPOINT_RECOVERY_PASS_REVIEW_ONLY",
+  "tests": {
+    "after_intent_recovery": "PASS",
+    "mixed_pair_metadata": "REJECTED",
+    "tampered_pointer": "REJECTED",
+    "unowned_pointer": "REJECTED"
+  },
+  "vegetation_contract": {
+    "groups": {
+      "Forest": {
+        "bush_named": 0,
+        "collections": 1,
+        "fallen_named": 0,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 26,
+        "unique_paths": 26
+      },
+      "ForestAdditional": {
+        "bush_named": 5,
+        "collections": 1,
+        "fallen_named": 3,
+        "stem_named": 3,
+        "stump_named": 4,
+        "tree_named": 1,
+        "unique_paths": 21
+      },
+      "ForestEdge": {
+        "bush_named": 7,
+        "collections": 1,
+        "fallen_named": 0,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 0,
+        "unique_paths": 7
+      },
+      "ForestRadial": {
+        "bush_named": 3,
+        "collections": 1,
+        "fallen_named": 0,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 4,
+        "unique_paths": 7
+      },
+      "Scrub": {
+        "bush_named": 6,
+        "collections": 1,
+        "fallen_named": 0,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 0,
+        "unique_paths": 8
+      },
+      "ScrubAdditional": {
+        "bush_named": 0,
+        "collections": 1,
+        "fallen_named": 1,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 0,
+        "unique_paths": 6
+      },
+      "ScrubRadial": {
+        "bush_named": 4,
+        "collections": 1,
+        "fallen_named": 0,
+        "stem_named": 0,
+        "stump_named": 0,
+        "tree_named": 0,
+        "unique_paths": 6
+      }
+    },
+    "native_upstream": "2aef2040836daa11a8a368bb0c7f9ecd8f405d65",
+    "note": "Path-name category counts only; no visual/density or species acceptance. D08 unknown road state review; prior synthetic clip-first seam equivalence failed.",
+    "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+    "real_placement": "NOT_RUN",
+    "status": "PROFILE_AND_SOURCE_REVIEW_ONLY",
+    "unique_model_paths": 60
+  }
+}

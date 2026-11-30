@@ -8,6 +8,9 @@ from pathlib import Path
 if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("--prepare-v04","--render-v04-natural"):
     from v04_migration import main as migration_main
     raise SystemExit(migration_main(sys.argv[2:],render=sys.argv[1]=="--render-v04-natural"))
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1]=="--adopt-v04-pair":
+    from v04_pair_checkpoint import main as pair_main
+    raise SystemExit(pair_main(sys.argv[2:]))
 import production_resume as worker
 import source_cache_run as cache
 import stage1_geodata as gis
