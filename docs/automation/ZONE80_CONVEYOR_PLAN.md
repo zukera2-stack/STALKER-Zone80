@@ -58,3 +58,7 @@
 ## 30.11 — paired Worker checkpoint
 
 [Pair adoption/recovery](S04_03_V04_PAIR_CHECKPOINT.md) measured, no rerender. Next native geometry-only vegetation closure, D08 policy review and game-grid linkage; no real placement.
+
+## 30.11 — vegetation geometry diagnostic
+
+[Native review](S04_03_V04_VEGETATION_GEOMETRY.md) PARTIAL: five layers measured, 3 invalid polygons; game context not equal to paired grid. Next native lake/elevation serializer and supported polygon validity repair, no placement or release.

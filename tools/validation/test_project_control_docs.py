@@ -544,6 +544,27 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((w/"v04_pair_checkpoint.py").read_bytes()).hexdigest(),m["module_sha256"])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
+    def test_vegetation_geometry_diagnostic_is_not_accepted(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.vegetation-geometry.review.json"
+        m=json.loads(p.read_bytes())
+        self.assertEqual(m["geometry_acceptance"],"PARTIAL_INVALID_AND_CONTEXT_MISMATCH")
+        self.assertEqual(sum(v["polygons"] for v in m["zones"].values()),467)
+        self.assertEqual(sum(v["invalid"] for v in m["zones"].values()),3)
+        self.assertEqual(sum(v["outside"] for v in m["zones"].values()),0)
+        self.assertEqual(len(m["builder_calls"]),21)
+        self.assertEqual(m["strict_attempt"]["exit_code_observed"],2)
+        self.assertFalse(m["prior_pair_game_hash_equal"])
+        self.assertFalse(m["same_attempt_attachment"])
+        for k in ("approved_for_generation","production_release","placement","rendered","geometry_exported","full_geography"):
+            self.assertFalse(m[k])
+        self.assertTrue(m["pair_unchanged"] and m["legacy_unchanged"])
+        w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"
+        for name,key in (("vegetation-geometry-review.patch","strict_patch_sha256"),("vegetation-diagnostic-review.patch","diagnostic_patch_sha256")):
+            self.assertEqual(hashlib.sha256((w/name).read_bytes()).hexdigest(),m[key])
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

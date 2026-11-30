@@ -16,3 +16,6 @@ tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/gam
 
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/lake-eligibility-review.patch text eol=lf
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/natural-water-paired-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-geometry-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-diagnostic-review.patch text eol=lf

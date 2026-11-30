@@ -1,0 +1,36 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -14,0 +15,2 @@
++using GameRealisticMap.Nature.Forests;
++using GameRealisticMap.Nature.Scrubs;
+@@ -36 +38 @@
+- bool combinedV04=args.Length==7&&args[0]=="--render-v04-natural-water";
++ bool combinedV04=args.Length==7&&args[0]=="--review-v04-vegetation-geometry";
+@@ -174,0 +177,24 @@
++  }
++  if(combinedV04){
++   Check(combinedFingerprint=="727ff970e30b03a92fffae2cc6990cdbdba004da27aaad75221f468585de1884","exact paired admission");
++   string before=GridHash();
++   Check(gameLakeData!=null&&ReferenceEquals(gameLakeData.Elevation,grid),"native lake context");
++   var zones=new Dictionary<string,List<TerrainPolygon>>{
++    ["Forest"]=(await ctx.GetDataAsync<ForestData>()).Polygons,
++    ["ForestEdge"]=(await ctx.GetDataAsync<ForestEdgeData>()).Polygons,
++    ["ForestRadial"]=(await ctx.GetDataAsync<ForestRadialData>()).Polygons,
++    ["Scrub"]=(await ctx.GetDataAsync<ScrubData>()).Polygons,
++    ["ScrubRadial"]=(await ctx.GetDataAsync<ScrubRadialData>()).Polygons
++   };
++   var stats=zones.ToDictionary(k=>k.Key,k=>new{
++    polygons=k.Value.Count,
++    invalid=k.Value.Count(p=>!p.AsPolygon.IsValid||!double.IsFinite(p.Area)||p.Area<=0),
++    outside=k.Value.Count(p=>p.MinPoint.X<-.1f||p.MinPoint.Y<-.1f||p.MaxPoint.X>10240.1f||p.MaxPoint.Y>10240.1f),
++    area_m2=k.Value.Sum(p=>p.Area)
++   });
++   Check(GridHash()==before,"geometry must not modify game grid");
++   Check(Hash(File.ReadAllBytes(args[0]))==Hash(config)&&Hash(File.ReadAllBytes(args[1]))==Hash(cache)&&Hash(File.ReadAllBytes(args[2]))==Hash(raw)&&Hash(File.ReadAllBytes(args[3]))==Hash(h)&&Hash(File.ReadAllBytes(args[4]))==Hash(sat),"inputs unchanged");
++   var vegetationResult=new{status="V04_VEGETATION_GEOMETRY_REVIEW_ONLY",approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="NOT_RUN"};
++   Directory.CreateDirectory(args[5]);
++   using(var f=new FileStream(Path.Combine(args[5],"result.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(vegetationResult));
++   Console.WriteLine(JsonSerializer.Serialize(vegetationResult));return 0;
+@@ -241 +267 @@
+- static readonly HashSet<string> Allowed=new(){"CategoryAreaData","OceanData","CoastlineData","OrchardData","VineyardData","ForestData","MeadowsData","FarmlandsData","IceSurfaceData","SandSurfacesData","GrassData","WatercoursesData","ElevationWithLakesData","ScreeData","RocksData","AsphaltData","RoadsData","RailwaysData","BuildingsData","LakesData","AerowaysData","AirportData","CutlinesData","ScrubData"};
++ static readonly HashSet<string> Allowed=new(){"CategoryAreaData","OceanData","CoastlineData","OrchardData","VineyardData","ForestData","MeadowsData","FarmlandsData","IceSurfaceData","SandSurfacesData","GrassData","WatercoursesData","ElevationWithLakesData","ScreeData","RocksData","AsphaltData","RoadsData","RailwaysData","BuildingsData","LakesData","AerowaysData","AirportData","CutlinesData","ScrubData","ForestEdgeData","ForestRadialData","ScrubRadialData"};

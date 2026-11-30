@@ -1,0 +1,19 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -38 +38 @@
+- bool combinedV04=args.Length==7&&args[0]=="--review-v04-vegetation-geometry";
++ bool combinedV04=args.Length==7&&args[0]=="--diagnose-v04-vegetation-geometry";
+@@ -169,0 +170 @@
++  int actualLakes=0,actualPaths=0,actualWaterPolygons=0;
+@@ -173 +174,4 @@
+-   Check(lakes.Polygons.Count==9&&water.Paths.Count==12&&water.Polygons.Count==12,"native water geometry counts");
++   actualLakes=lakes.Polygons.Count;actualPaths=water.Paths.Count;actualWaterPolygons=water.Polygons.Count;
++   Check(lakes.Polygons.Concat(water.Polygons).All(p=>p.AsPolygon.IsValid&&p.Area>0&&double.IsFinite(p.Area)),"diagnostic water polygons valid");
++   // Independent diagnostic only. Never publish or attach geometry to previous pair. Record actual counts.
++   Console.WriteLine(JsonSerializer.Serialize(new{actualLakes,actualPaths,actualWaterPolygons,expected_lakes=9,expected_paths=12,expected_polygons=12}));
+@@ -176 +180 @@
+-   Check(ReferenceEquals(gameLakeData.Elevation,grid)&&gameLakeData.Lakes.Count==2,"native paired game grid and detected lakes");
++   Check(ReferenceEquals(gameLakeData.Elevation,grid)&&gameLakeData.Lakes.All(l=>l.TerrainPolygon.AsPolygon.IsValid&&l.TerrainPolygon.Area>0),"native diagnostic game grid and detected lakes");
+@@ -197 +201 @@
+-   var vegetationResult=new{status="V04_VEGETATION_GEOMETRY_REVIEW_ONLY",approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="NOT_RUN"};
++   var vegetationResult=new{status="V04_VEGETATION_GEOMETRY_DIAGNOSTIC_ONLY",water_counts=new{lake_contours=actualLakes,paths=actualPaths,polygons=actualWaterPolygons},water_counts_match_prior=actualLakes==9&&actualPaths==12&&actualWaterPolygons==12,approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="NOT_RUN"};
