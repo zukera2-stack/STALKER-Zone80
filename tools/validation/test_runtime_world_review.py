@@ -1,3 +1,4 @@
+from runtime_world_review import ready_probe
 """Offline synthetic record tests, never engine evidence."""
 import unittest
 from runtime_world_review import probe, read_log
@@ -44,3 +45,16 @@ class RuntimeWorldReviewTests(unittest.TestCase):
 
     def test_invalid_token_rejected(self):
         with self.assertRaises(ValueError):probe("bad",ROWS,BINDINGS)
+
+    def test_readiness_wait_is_bounded_and_gates_samples(self):
+        code, keys = ready_probe(TOKEN, ROWS, BINDINGS)
+        self.assertIn("diag_tickTime + 40", code)
+        self.assertIn("worldSize > 0", code)
+        self.assertIn("READINESS_TIMEOUT", code)
+        self.assertLess(code.index("waitUntil"), code.index("surfaceTexture"))
+        self.assertEqual(keys, probe(TOKEN, ROWS, BINDINGS)[1])
+
+    def test_readiness_timeout_not_pass(self):
+        raw = ('16:00:00 "ZONE80_WORLDQA|'+TOKEN+'|READINESS_TIMEOUT|zone80_qa_surface|0"').encode()
+        with self.assertRaisesRegex(ValueError, "active terrain readiness timeout"):
+            read_log(raw,TOKEN,ROWS,BINDINGS)

@@ -280,3 +280,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — staged own-world runtime preflight
 
 [Own-world probe](map/GRM_CONFIG_PREFLIGHT_V04.md): 39 config checks/33 terrain samples prepared, seven synthetic parser tests, 46/46 foundation. VRAM headroom below previous 3072 MiB preflight threshold; launch NOT RUN, no RPT. [Preflight manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-preflight.review.json). No production authorization.
+
+## 30.11.2026 — actual own-world menu probe
+
+38/39 config, 35/35 own clutter, 0/33 terrain samples; active landscape not confirmed. Normal own cleanup and parallel client coexistence PASS. [Attempt manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-attempt.review.json). Guarded next probe prepared; no new run or production authorization.

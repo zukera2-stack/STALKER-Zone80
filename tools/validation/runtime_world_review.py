@@ -83,10 +83,29 @@ def probe(token, rows, bindings):
     return "\n".join(lines)+"\n", keys
 
 
+def ready_probe(token, rows, bindings):
+    """Retry only after active landscape readiness; bounded scheduled wait."""
+    code, keys = probe(token, rows, bindings)
+    # A positive (but wrong) size still runs the original assertions, never
+    # accepts a wrong world size. This is not a substitute for in-mission QA.
+    return (
+        '[] spawn {\n'
+        'private _deadline = diag_tickTime + 40;\n'
+        'waitUntil {uiSleep 0.25; ((toLower worldName) isEqualTo "zone80_qa_surface" && {worldSize > 0}) || {diag_tickTime >= _deadline}};\n'
+        'if ((toLower worldName) isEqualTo "zone80_qa_surface" && {worldSize > 0}) then {\n'
+        + code +
+        '} else {\n'
+        + f'diag_log format ["ZONE80_WORLDQA|{token}|READINESS_TIMEOUT|%1|%2",worldName,worldSize];\n'
+        '};\n};\n'
+    ), keys
+
+
 def read_log(raw, token, rows, bindings):
     _, keys = probe(token, rows, bindings)
     pattern = r'\s*(?:\d{1,2}:\d{2}:\d{2}(?:\.\d+)?\s+)?' + re.escape('"ZONE80_WORLDQA|'+token+'|') + r'([^"\r\n]+)"\s*'
     records = [m[1] for l in raw.decode("utf-8-sig", errors="replace").splitlines() if (m := re.fullmatch(pattern, l))]
+    if len(records) == 1 and records[0].startswith("READINESS_TIMEOUT|"):
+        raise ValueError("active terrain readiness timeout: " + records[0])
     if len(records) != len(keys)+len(rows)+2 or records[0] != "BEGIN" or records[-1] != "END":
         raise ValueError("incomplete or duplicate records")
     checks = {}
@@ -119,15 +138,15 @@ def read_log(raw, token, rows, bindings):
 
 def main():
     a=argparse.ArgumentParser(description=__doc__)
-    a.add_argument("action",choices=("prepare","verify-log"))
+    a.add_argument("action",choices=("prepare","prepare-ready","verify-log"))
     a.add_argument("--token",required=True)
     a.add_argument("--profile",type=Path,required=True)
     a.add_argument("--clutter",type=Path,required=True)
     a.add_argument("--file",type=Path,required=True)
     v=a.parse_args()
     rows,bindings=contract(v.profile,v.clutter)
-    if v.action=="prepare":
-        code,keys=probe(v.token,rows,bindings)
+    if v.action in ("prepare","prepare-ready"):
+        code,keys=(ready_probe if v.action=="prepare-ready" else probe)(v.token,rows,bindings)
         with v.file.open("x",encoding="utf-8",newline="\n") as f:f.write(code)
         print(json.dumps({"status":"PREPARED_NOT_RUN","checks":len(keys),"samples":len(rows),"sha256":sha(v.file.read_bytes())}))
     else:
