@@ -31,6 +31,51 @@ static IEnumerable<string> Paths(JsonElement e) {
  else if(e.ValueKind==JsonValueKind.Object) { foreach(var a in e.EnumerateObject()) foreach(var p in Paths(a.Value)) yield return p; }
 }
 try {
+ if(args.Length==1&&args[0]=="--pack-staged-own-fixture") {
+  var root=Directory.GetCurrentDirectory();var d=Path.Combine(root,"binarize-staged-review-01");
+  string FH(string p)=>Hash(File.ReadAllBytes(p));
+  var receipt=Path.Combine(d,"receipt.json");Check(FH(receipt)=="062082db6226a864d57b6b86c6e52cca83d1737bf1565f2d19f309c2c2f69b4c","exact staged receipt");
+  using var rd=JsonDocument.Parse(File.ReadAllBytes(receipt));var r=rd.RootElement;
+  foreach(var k in new[]{"all_model_errors","material_errors","texture_errors","asserts","exit"})Check(r.GetProperty(k).GetInt32()==0,"staged diagnostic gate "+k);
+  var source=Path.Combine(root,"fixture-export","zone80_qa_surface");
+  var binary=Path.Combine(d,"zone80_qa_surface","zone80_qa_surface.wrp");
+  var sourceWrp=Path.Combine(source,"zone80_qa_surface.wrp");
+  Check(FH(sourceWrp)=="3a88ea8405c4da53dee8b82e5fe730056e5a250c0cbd77095bfa7f31449ddaf9","source WRP");
+  Check(FH(binary)=="fa086332ca51e1780a26310f8e4f703edd9143a997d775463a67611d7d5ac79a","staged WRP");
+  AnyWrp ReadWrp(string p){using var f=File.OpenRead(p);var w=new AnyWrp();w.Read(new BIS.Core.Streams.BinaryReaderEx(f));return w;}
+  var a=ReadWrp(sourceWrp);var b=ReadWrp(binary);
+  var ma=a.MaterialIndex.Select(i=>a.MatNames[i]).ToArray();var mb=b.MaterialIndex.Select(i=>b.MatNames[i]).ToArray();
+  Check(a.LandRangeX==b.LandRangeX&&a.LandRangeY==b.LandRangeY&&a.TerrainRangeX==b.TerrainRangeX&&a.TerrainRangeY==b.TerrainRangeY&&a.CellSize==b.CellSize&&a.Elevation.SequenceEqual(b.Elevation)&&ma.SequenceEqual(mb,StringComparer.OrdinalIgnoreCase)&&ma.Length==16384&&b.ObjectsCount==0,"native WRP readback");
+  var old=Path.Combine(root,"package-review.json");
+  Check(FH(old)=="b6b528deba3a0d95beb9c1ae18d67923bf152a78aa32eedaff61a37ebef42397","original package receipt");
+  Check(FH(Path.Combine(root,"mod-review","addons","zone80_qa_surface.pbo"))=="7db9ecd3fe30db8f81c0c3f353e25e7273745ac3e3b511041733a46fe234a4f2","original PBO");
+  using var prior=JsonDocument.Parse(File.ReadAllBytes(old));
+  var entries=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+  foreach(var row in prior.RootElement.GetProperty("entries").EnumerateObject()){
+   var n=row.Name;Check(!Path.IsPathRooted(n)&&!n.Split('\\').Any(x=>x==".."||x=="."||x.Length==0)&&!n.StartsWith("a3\\",StringComparison.OrdinalIgnoreCase),"own entry");
+   var path=n.EndsWith(".wrp")?binary:n.EndsWith(".rvmat")?Path.Combine(root,"binarized","zone80_qa_surface",n):Path.Combine(source,n);
+   if(!n.EndsWith(".wrp"))Check(FH(path)==row.Value.GetString(),"unchanged entry "+n);
+   entries.Add(n,path);
+  }
+  Check(entries.Count==85,"exact count");
+  var dest=Path.Combine(d,"mod-review","addons");Check(!Directory.Exists(dest),"fresh successor");Directory.CreateDirectory(dest);
+  var target=Path.Combine(dest,"zone80_qa_surface.pbo");
+  using(var pbo=new PBO()){
+   pbo.PropertiesPairs.Add(new KeyValuePair<string,string>("prefix","zone80_qa_surface"));
+   foreach(var kv in entries)pbo.Files.Add(new PBOFileToAdd(new FileInfo(kv.Value),kv.Key));
+   pbo.SaveTo(target);
+  }
+  var hashes=new SortedDictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+  using(var pbo=new PBO(target)){
+   Check(pbo.Prefix=="zone80_qa_surface"&&pbo.Files.Count==85,"native prefix/count");
+   foreach(var e in pbo.Files){using var f=e.OpenRead();using var mem=new MemoryStream();f.CopyTo(mem);var h=Hash(mem.ToArray());Check(h==FH(entries[e.FileName]),"exact entry "+e.FileName);hashes.Add(e.FileName,h);}
+   var pc=pbo.GetRootConfig();Check(pc?.Root.GetClass("CfgPatches")?.GetClass("arm_zone80_qa_surface")?.GetArray<string>("requiredAddons")?.Length==42,"42 patches");
+  }
+  var result=new{status="STAGED_OWN_FIXTURE_PACKAGE_PASS_RESIDUAL_CONFIG_DIAGNOSTICS_OPEN",approved_for_generation=false,game_runtime="NOT_RUN",pbo_sha256=FH(target),bytes=new FileInfo(target).Length,entries=hashes,changed_entry="zone80_qa_surface.wrp",source_cells=ma.Length,elevation_exact=true,material_cells_exact=true,objects=0,staged_receipt_sha256=FH(receipt),original_package_receipt_sha256=FH(old)};
+  using(var f=new FileStream(Path.Combine(d,"package-review.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(result,new JsonSerializerOptions{WriteIndented=true}));
+  Console.WriteLine(JsonSerializer.Serialize(new{result.status,result.pbo_sha256,result.bytes,entries=hashes.Count,result.source_cells}));
+  return 0;
+ }
  if(args.Length==1&&args[0]=="--pack-own-fixture") {
   var root=Directory.GetCurrentDirectory();var exp=Path.Combine(root,"fixture-export");var src=Path.Combine(exp,"zone80_qa_surface");
   var bin=Path.Combine(root,"binarized","zone80_qa_surface");

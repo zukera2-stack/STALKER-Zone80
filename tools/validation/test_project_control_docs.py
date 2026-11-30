@@ -349,6 +349,21 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("Explicit owner approval", m["remaining_action"])
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
 
+    def test_staged_fixture_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["staged_files"], 144)
+        self.assertEqual(m["pbo_entries"], 85)
+        self.assertEqual(m["unchanged_entries"], 84)
+        self.assertEqual(m["wrp_cells"], 16384)
+        self.assertEqual([m[k] for k in ("model_errors", "material_errors", "texture_errors", "asserts")], [0, 0, 0, 0])
+        self.assertEqual(m["no_entry"], 73)
+        self.assertEqual(m["runtime"], "NOT_RUN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

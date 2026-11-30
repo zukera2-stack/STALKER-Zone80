@@ -272,3 +272,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — Binarize environment diagnosis
 
 [Measured four-pass result](map/GRM_CONFIG_PREFLIGHT_V04.md): named stock model errors 35->0, No entry 933->73, asserts 60->0, own RVMAT 25 OPEN. [Investigation manifest](../configs/grm/zone80-v04-owned-ice.binarize-investigation.review.json). Original PBO unchanged; corrected successor blocked pending explicit own P: staging permission, no shared config changes.
+
+## 30.11.2026 — authorized own-prefix staging
+
+[Successor evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 144 own files staged, no missing models/materials/textures or asserts, 73 residual config messages. 85 PBO entries exact, only WRP changed; native 16384 cells exact. [Manifest](../configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json). Actual world runtime NOT RUN.
