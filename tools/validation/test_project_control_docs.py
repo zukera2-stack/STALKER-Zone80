@@ -220,6 +220,150 @@ class ProjectControlDocumentsTests(unittest.TestCase):
                 self.assertIsNotNone(desc)
                 self.assertIsInstance(json.loads(desc.group(1)), str)
 
+    def test_v04_recovery_remains_review_only(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        self.assertIn("exact recovery on disk and native catalog review PASS", current)
+        self.assertIn("EDITOR_ONLY_BLOCKED_FOR_GENERATION", current)
+        for key in ("target_profile_recovery_receipt_sha256", "target_profile_native_review_receipt_sha256", "target_profile_native_catalog_sha256"):
+            self.assertRegex(current, key + r': "[0-9a-f]{64}"')
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        self.assertIn('args[0]=="--review-v04"', parser)
+        self.assertIn("V04_NATIVE_ASSET_REVIEW_ONLY_BLOCKED_FOR_GENERATION", parser)
+        self.assertIn("e2c4963027c0d8da854511772c91ca23db7238feb608136c836f8e10ac58c27e", parser)
+        self.assertIn("Check(Hash(config)==expectedConfig", parser)
+        self.assertIn("stock material Data must be absent/null", parser)
+
+    def test_owned_ice_native_review_only(self):
+        state = read("docs/PROJECT_STATE.yaml")
+        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        self.assertIn("OWNED_ICE_NATIVE_EXPORT_PASS_REVIEW_ONLY", current)
+        for key in ("target_owned_ice_profile_sha256", "target_owned_ice_receipt_sha256", "target_owned_ice_conversion_receipt_sha256"):
+            self.assertRegex(current, key + r': "[0-9a-f]{64}"')
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--bind-v04-ice", "TerrainMaterialDataFormat.PAA", "UnpackEmbeddedFiles", "MaterialConfigGenerator.GenerateConfigFiles", "ImageryCompiler.MakeRvMat", "Zone80Ice", "approved_for_generation=false", "native output whitelist"):
+            self.assertIn(marker, parser)
+
+    def test_owned_ice_installed_dependencies_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.dependencies.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["native_required_addons_emitted"], ["A3_Map_Data"])
+        self.assertEqual((m["stock_references"], m["native_archive_owners"], m["selected_config_count"]), (201, 24, 76))
+        self.assertEqual(len(m["direct_required_addons_candidate"]), 34)
+        self.assertEqual(sum(r["leaf_count"] for r in m["direct_required_addons_candidate"]), 201)
+        self.assertEqual(len(m["formerly_unresolved_declared_classes"]), 28)
+        self.assertTrue(all(len(r["providers"]) == 1 for r in m["direct_required_addons_candidate"] + m["formerly_unresolved_declared_classes"]))
+        self.assertTrue(m["world_config_fixture"]["synthetic_geography"])
+        self.assertEqual(len(m["world_config_fixture"]["native_outputs"]), 7)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        state = read("docs/PROJECT_STATE.yaml")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), state)
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--review-world-config", "--review-pbo-deps", "PboFileSystem", "ReadAsConfig", "nearest_leaf_configs", "PBO_METADATA_REVIEW_ONLY"):
+            self.assertIn(marker, parser)
+
+    def test_model_reference_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.model-dependencies.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["counts"]["stock_total_paths"], 1074)
+        self.assertEqual(sum(m["candidate_patch_leaf_counts"].values()), 1074)
+        self.assertEqual(len(m["candidate_patch_leaf_counts"]), 42)
+        self.assertEqual(len(m["new_patch_candidates"]), 8)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+        parser = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--review-model-deps", "--review-model-extra-deps", "ReadODOL", "GetTextures()", "GetMaterials()", "MODEL_EXTRA_PBO_METADATA_REVIEW_ONLY"):
+            self.assertIn(marker, parser)
+
+    def test_patch_closure_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.patch-closure.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["profile_sha256"], "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179")
+        self.assertEqual(m["counts"]["reachable_classes"], 1001)
+        self.assertEqual(m["counts"]["installed_metadata_or_prior_verified_classes"], 998)
+        self.assertEqual(len(m["static_reconciliation"]), 3)
+        self.assertEqual(m["mixed_graph_unresolved"], [])
+        self.assertEqual(m["mixed_graph_cycles"], [])
+        self.assertEqual(len(set(m["candidate_requiredAddons"])), 42)
+        self.assertEqual(m["synthetic_config"]["readback_addons"], 42)
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertEqual(m["remaining_gates"]["installed_parity_three_config_classes"], "NOT_RUN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
+    def test_parallel_runtime_policy_inherited_without_waiving_gates(self):
+        path = "docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md"
+        protocol = read(path)
+        for marker in ("dedicated server", "headless client", "Само наличие чужого процесса Arma НЕ блокер", "отдельный предметный допуск", "TCP/UDP", "run receipt", "PID + start time", "только при отдельном разрешении", "NOT RUN"):
+            self.assertIn(marker, protocol)
+        self.assertIn("automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md", read("docs/PROJECT_DECISIONS.md"))
+        self.assertIn(path, read("AGENTS.md"))
+        self.assertIn(path, read("docs/PROJECT_STATE.yaml"))
+        for skill in ("zone80-desktop-commander", "zone80-luna-autonomous", "zone80-grm", "arma3-tools-zone80"):
+            self.assertIn(path, read(".cursor/skills/" + skill + "/SKILL.md"))
+        self.assertIn("Native launch only separately authorized", read("docs/integration/MINIMAL_DEPENDENCIES.md"))
+
+    def test_own_world_fixture_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.world-fixture.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertTrue(m["synthetic_geography"])
+        self.assertEqual((m["size_m"], m["grid"], m["cell_m"], m["materials"]), (2048, 128, 16, 11))
+        self.assertEqual(m["objects"], 0)
+        self.assertEqual(m["packed_entries"], 85)
+        self.assertEqual(m["required_addons"], 42)
+        self.assertTrue(m["wrp_readback"]["material_cells_exact"])
+        self.assertEqual(m["binarize"]["status"], "DIAGNOSTICS_OPEN_NOT_CLEAN_BUILD")
+        self.assertEqual(m["remaining_gates"]["world_runtime"], "NOT_RUN")
+        self.assertEqual(m["remaining_gates"]["production_generation"], "FORBIDDEN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+        source = read("tools/automation/grm-auto04/pipeline-v01/worker-v03-production/stage2-assets/Program.cs")
+        for marker in ("--build-own-world-fixture", "--verify-own-wrp", "--pack-own-fixture", "new WrpCompiler", "new ImageryCompiler", "no stock assets packed"):
+            self.assertIn(marker, source)
+
+    def test_binarize_investigation_does_not_promote_incomplete_build(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.binarize-investigation.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["baseline"]["named_stock_models"], 35)
+        self.assertEqual([x["no_entry_lines"] for x in m["passes"]], [933, 416, 77, 73])
+        self.assertEqual(m["passes"][-1]["named_stock_models"], 0)
+        self.assertEqual(m["passes"][-1]["assert_rls"], 0)
+        self.assertEqual(m["final_residual"]["own_rvmat_path_resolution"], 25)
+        self.assertFalse(m["p_prefix_exists"])
+        self.assertEqual(m["successor_pbo"], "NOT_BUILT")
+        self.assertIn("Explicit owner approval", m["remaining_action"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
+    def test_staged_fixture_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["staged_files"], 144)
+        self.assertEqual(m["pbo_entries"], 85)
+        self.assertEqual(m["unchanged_entries"], 84)
+        self.assertEqual(m["wrp_cells"], 16384)
+        self.assertEqual([m[k] for k in ("model_errors", "material_errors", "texture_errors", "asserts")], [0, 0, 0, 0])
+        self.assertEqual(m["no_entry"], 73)
+        self.assertEqual(m["runtime"], "NOT_RUN")
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

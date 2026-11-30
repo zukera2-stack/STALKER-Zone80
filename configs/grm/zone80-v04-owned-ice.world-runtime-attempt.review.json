@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "OWN_WORLD_MENU_PROBE_FAILED_TERRAIN_NOT_CONFIRMED",
+  "approved_for_generation": false,
+  "pbo_sha256": "462cc8f4fe6e16ca772b38a1167a03516851fbf7e759da020648343beaad1fa2",
+  "run_receipt_sha256": "c6033419748164c7ca699ddfc2b1b1ee6cea4d42adc966f1673c780dc1ffc115",
+  "rpt_sha256": "d0335e57605ca17ff61eeba3fa057f8c51c1082f301ab572bc73f6fb29d82f95",
+  "probe_sha256": "20f1cbd98cd9327302feff7e23a5e8e3c52686c0703dfd4de681aa86d3f6ad96",
+  "checks_total": 39,
+  "checks_pass": 38,
+  "failed_checks": [
+    "SIZE"
+  ],
+  "clutter_config_checks_pass": 35,
+  "ice_config_pass": true,
+  "samples_total": 33,
+  "samples_valid": 0,
+  "all_samples": {
+    "surface": "",
+    "texture": "",
+    "height_m": -5
+  },
+  "failure_interpretation": "Active terrain not proven; -skipIntro disabled menu world scene, plausible cause rather than proof of WRP fault. Need initialized world or mission.",
+  "own_client_cleanup": "NORMAL_EXIT_0",
+  "elapsed_seconds": 40.01,
+  "parallel_client_observed_before_after": true,
+  "parallel_client_identity_unchanged": true,
+  "max_sampled_private_gib": 2.393,
+  "min_sampled_free_gib": 16.444,
+  "official_default_mods": 13,
+  "own_mods": 1,
+  "other_mods": 0,
+  "next_probe_sha256": "ca2cb3bccc797fd22292b25b02770c712b47838046f3e66d2936c569740dbf64",
+  "next_probe_status": "PREPARED_NOT_RUN",
+  "next_launch_change": "Omit -skipIntro, use scheduled bounded readiness guard before same 39 checks/33 samples; if no terrain, use actual own mission/Eden test as separately authorized.",
+  "visual_clutter": "NOT_RUN",
+  "entitlement": "NOT_VERIFIED",
+  "slope_physics": "NOT_RUN",
+  "binarize_residual_no_entry": 73
+}

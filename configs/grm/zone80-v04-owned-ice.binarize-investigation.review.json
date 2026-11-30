@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_BINARIZE_ENVIRONMENT_ROOT_CAUSE_CONFIRMED",
+  "approved_for_generation": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "original_fixture_manifest_sha256": "d3caf950e20fb3553c517d5a115b48e603cc2c8c3fc8903c055efda5be2ece16",
+  "original_pbo_sha256": "7db9ecd3fe30db8f81c0c3f353e25e7273745ac3e3b511041733a46fe234a4f2",
+  "baseline": {
+    "named_stock_models": 35,
+    "no_entry_lines": 933,
+    "empty_model_lines": 38,
+    "own_rvmat_errors": 0,
+    "assert_rls": 60
+  },
+  "passes": [
+    {
+      "pass_id": 1,
+      "receipt_sha256": "47cbea17bbcc36cab38a821d145039b50f16f3e82793004885055c120201c29a",
+      "log_sha256": "25fa5f0595636fa05691fef56455327bbca02006684cfbe22344acad071ee2f7",
+      "named_stock_models": 0,
+      "no_entry_lines": 933,
+      "empty_model_lines": 38,
+      "own_rvmat_errors": 25,
+      "assert_rls": 60,
+      "wrp_sha256": "4bd4a6fb3b2efded2629a1ac2b21d5d6b9a4706644b0639ec8dc926f3c9b0959",
+      "inputs_unchanged": true
+    },
+    {
+      "pass_id": 2,
+      "receipt_sha256": "9ccb4095d9625cac6eaa76d0e5aa6c4a62c1b347d419e184a00e66703846f8d8",
+      "log_sha256": "27b6ccd3e9e224300f1909947dacf0d8d3ab8e43b4820e3c65f1e359abfd934a",
+      "named_stock_models": 0,
+      "no_entry_lines": 416,
+      "empty_model_lines": 24,
+      "own_rvmat_errors": 25,
+      "assert_rls": 72,
+      "wrp_sha256": "4bd4a6fb3b2efded2629a1ac2b21d5d6b9a4706644b0639ec8dc926f3c9b0959",
+      "inputs_unchanged": true
+    },
+    {
+      "pass_id": 3,
+      "receipt_sha256": "99a9d7536ed8de6894dcea24ef7f8eafd676c2caa5a540634c779fcb7f01be53",
+      "log_sha256": "3836f5d804f4ce2b2f9f09aed196d3250ec2d7fd3bbbef4dcc64dd3444cefceb",
+      "named_stock_models": 0,
+      "no_entry_lines": 77,
+      "empty_model_lines": 0,
+      "own_rvmat_errors": 25,
+      "assert_rls": 0,
+      "wrp_sha256": "4bd4a6fb3b2efded2629a1ac2b21d5d6b9a4706644b0639ec8dc926f3c9b0959",
+      "inputs_unchanged": true
+    },
+    {
+      "pass_id": 4,
+      "receipt_sha256": "9a9f41a9e0c3942b71e442a683f73237e7979b5bad40a1ce594165d763e4a68c",
+      "log_sha256": "dfba281701f919d329fe3c1d4d973e05eed9e9d8112be3954042af6702616049",
+      "named_stock_models": 0,
+      "no_entry_lines": 73,
+      "empty_model_lines": 0,
+      "own_rvmat_errors": 25,
+      "assert_rls": 0,
+      "wrp_sha256": "4bd4a6fb3b2efded2629a1ac2b21d5d6b9a4706644b0639ec8dc926f3c9b0959",
+      "inputs_unchanged": true
+    }
+  ],
+  "pass_changes": [
+    "cwd=P:/ instead of D: source root",
+    "-binpath=official Binarize install directory instead of P:/",
+    "-addon=a3/map_data",
+    "-addon=a3/sounds_f"
+  ],
+  "final_residual": {
+    "CfgSoundEnvironToControllers": 72,
+    "empty_CfgWorlds_lookup": 1,
+    "own_rvmat_path_resolution": 25,
+    "preload_warnings": 3
+  },
+  "confirmed_causes": [
+    "relative model paths depend on cwd",
+    "Binarize base configuration and A3_Map_Data addon must be loaded separately; A3_Sounds_F resolves CfgSoundSets",
+    "own relative RVMAT paths cannot resolve when cwd=P:/ and own addon prefix exists only on D:"
+  ],
+  "remaining_action": "Explicit owner approval for one new own P:/zone80_qa_surface staging directory; no shared config edits, no stock copying; copy only own verified fixture input, binarize using corrected args and D: output/logs, validate zero missing named model/RVMAT, classify residual diagnostics, repack only after native readback. Separate game launch approval.",
+  "p_prefix_exists": false,
+  "p_root_and_selected_hashes_unchanged_all_passes": true,
+  "successor_pbo": "NOT_BUILT",
+  "game_runtime": "NOT_RUN",
+  "official_reference": "https://community.bistudio.com/wiki/Binarize"
+}

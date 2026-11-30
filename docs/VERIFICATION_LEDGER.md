@@ -232,3 +232,59 @@ Owner approved merge of PR #52; GitHub confirmed merge commit 306c3b3166daf0f827
 ## 29.11.2026 — management sync (T0/library only)
 
 D11 supersedes prior transfer channel. Library root redirect replaced, previous entry retained; stored bytes read back: redirect SHA256 0d4569a649622625bd8e2a7e69cf1e1105d508cefbd9cc43807a566765d1505d; TOOL_KNOWLEDGE 26529 bytes SHA256 1a160fbabc095c1b19fcbeeaed0e46d58708e75251579498cdc58c38c8e22cba. 70 Library files / 9 folders indexed by metadata, not all bytes checked. Clean main-based isolated worktree created; original checkout untouched. Local source-cache/queue existing verified readback retained, no regeneration. [Audit](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7261423811). Stage001 PARTIAL; no native/game or independent agent behavior run.
+
+## 29.11.2026 — exact v04 recovery and native catalog
+
+[Measured review](map/GRM_CONFIG_PREFLIGHT_V04.md): exact recovered output, 10 builder negative cases, native parser 163/11/16/9/27 and historical semantic parity, 3 native negative cases. Review only; stock config emission, ice/runtime dependency closure, full layers and game NOT RUN/BLOCKED. No new map, no production approval.
+
+## 30.11.2026 — own ice material
+
+[Measured native binding and export](map/GRM_CONFIG_PREFLIGHT_V04.md): exact PAA unpack, only unique Zone80Ice surface, unchanged stock clutter, synthetic RVMAT resolved own paths, historical parser modes preserved and three native rejects. Review-only; engine/physics, remaining stock runtime and full generation NOT RUN.
+
+## 30.11.2026 — native world config and installed archive metadata
+
+[Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): synthetic full-size config fixture seven files, 35 local clutter bindings, native base-only requiredAddons. Actual 201 stock references in 24 archives, 76 selected configs, 34 direct and 28 formerly unresolved classes confirmed. [Successor manifest](../configs/grm/zone80-v04-owned-ice.dependencies.review.json) is review-only; global stock inheritance, recursive resource closure and runtime NOT RUN. No real generation.
+
+## 30.11.2026 — native model/material reference closure
+
+[Measured native review](map/GRM_CONFIG_PREFLIGHT_V04.md): 163/163 seed models, 164 total, 1468 LOD, 300 RVMAT, 585 PAA, 25 BISURF entries, 1074 stock references and 42 candidate classes. [Model metadata manifest](../configs/grm/zone80-v04-owned-ice.model-dependencies.review.json) is bounded review only; recursive config closure, stock inheritance, entitlement/runtime still open.
+
+## 30.11.2026 — recursive CfgPatches closure
+
+[Measured review](map/GRM_CONFIG_PREFLIGHT_V04.md): 998 native/prior classes + 3 existing extracted text declarations, 1001 reachable, 2089 edges, no mixed graph cycles/unresolved, official CfgConvert synthetic 42-addons roundtrip PASS. [Aggregate manifest](../configs/grm/zone80-v04-owned-ice.patch-closure.review.json) review only; three installed binary parity, global stock inheritance and clean runtime remain open.
+
+## 30.11.2026 — base-game config runtime probe
+
+[Prepared scope](map/GRM_CONFIG_PREFLIGHT_V04.md): exact profile/manifest, 46 checks, six synthetic log-validation tests and 35/35 foundation PASS. Arma launch, engine checks, stock inheritance and entitlement NOT RUN. Separate explicit launch approval pending; no PBO/WRP/placement or production authorization.
+
+## 30.11.2026 — parallel Arma runtime policy
+
+Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified protocol](automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) applies isolated profiles/logs, full port reservation for network tests, resource budgets, process identity and own-only cleanup. Prior diagnostic launch was blocked before creation by concurrent dedicated server ([Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7278605710)); current policy replaces empty-host requirement with actual conflict checks. Runtime coexistence and 46-check probe NOT RUN in this documentation package.
+
+## 30.11.2026 — actual base-game config probe
+
+[Runtime evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): actual Arma 2.22.154089, 46/46 fresh RPT records, normal exit 0; official platform only. [Runtime manifest](../configs/grm/zone80-v04-owned-ice.runtime-config.review.json). Effective 3DEN/Editor/UI edges PASS, installed binary byte parity NOT RUN. Own-world inheritance and no-paid-DLC entitlement NOT RUN; parallel coexistence not exercised. No generation authorization.
+
+## 30.11.2026 — own synthetic WRP/PBO build
+
+[Own fixture evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): native 2048m/11 material source, 52 PAA, CfgConvert 25 RVMAT roundtrip, OPRW exact height/material cell readback, 85 own PBO entries exact. Binarize 35 named model/933 No entry diagnostics OPEN. [Fixture manifest](../configs/grm/zone80-v04-owned-ice.world-fixture.review.json) review only; world runtime/entitlement/visual/physics NOT RUN.
+
+## 30.11.2026 — Binarize environment diagnosis
+
+[Measured four-pass result](map/GRM_CONFIG_PREFLIGHT_V04.md): named stock model errors 35->0, No entry 933->73, asserts 60->0, own RVMAT 25 OPEN. [Investigation manifest](../configs/grm/zone80-v04-owned-ice.binarize-investigation.review.json). Original PBO unchanged; corrected successor blocked pending explicit own P: staging permission, no shared config changes.
+
+## 30.11.2026 — authorized own-prefix staging
+
+[Successor evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 144 own files staged, no missing models/materials/textures or asserts, 73 residual config messages. 85 PBO entries exact, only WRP changed; native 16384 cells exact. [Manifest](../configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json). Actual world runtime NOT RUN.
+
+## 30.11.2026 — staged own-world runtime preflight
+
+[Own-world probe](map/GRM_CONFIG_PREFLIGHT_V04.md): 39 config checks/33 terrain samples prepared, seven synthetic parser tests, 46/46 foundation. VRAM headroom below previous 3072 MiB preflight threshold; launch NOT RUN, no RPT. [Preflight manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-preflight.review.json). No production authorization.
+
+## 30.11.2026 — actual own-world menu probe
+
+38/39 config, 35/35 own clutter, 0/33 terrain samples; active landscape not confirmed. Normal own cleanup and parallel client coexistence PASS. [Attempt manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-attempt.review.json). Guarded next probe prepared; no new run or production authorization.
+
+## 30.11.2026 — actual own-world mission runtime
+
+[Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.

@@ -3,6 +3,9 @@ name: arma3-tools-zone80
 description: "Safe Arma 3 Tools workflows for Cursor in STALKER-Zone80. Use for Terrain Builder, Work Drive, Object Builder, Addon Builder, Binarize, CfgConvert, Terrain Processor, Buldozer, environment inventory, and synthetic TB ASC/CSV validation."
 ---
 
+**Расширение D10 (30.11.2026):** [Единый протокол параллельной работы Arma 3](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) распространяет изоляцию на собственные client/dedicated/HC/Buldozer; наличие чужого процесса не блокер, отдельный допуск конкретного теста и все ограничения сохраняются. Исторический абзац от 27.11 ниже относится к Buldozer, а не ограничивает новое решение.
+
+
 # Arma 3 Tools — STALKER-Zone80 / Cursor
 
 **Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
@@ -77,3 +80,9 @@ This portable copy is intended for the currently opened Cursor workspace. It doe
 ## Terrain Builder command reference
 
 - For researched Terrain Builder menu commands and CLI compatibility, read [Terrain Builder commands](references/TERRAIN_BUILDER_COMMANDS.md).
+
+**Binarize WRP diagnosis (30.11.2026, method only):** [measured evidence](../../../docs/map/GRM_CONFIG_PREFLIGHT_V04.md). For own world fixture, cwd P:/ resolves stock models; -binpath=<installed Arma 3 Tools/Binarize> plus -addon=a3\\map_data and -addon=a3\\sounds_f resolve most base config diagnostics. Own resource prefix must also be resolvable relative to cwd; D: source alone caused 25 missing RVMAT. No P: write permission inferred. Obtain explicit narrow own-prefix staging approval; D: output and logs, no shared config mutation/stock copying, no missing models/RVMAT, native readback, retain residual warnings; exit0 alone not PASS.
+
+**Measured successor 30.11:** owner explicitly authorized only P:/zone80_qa_surface; 144 verified own files staged, Binarize corrected command resolves all named/empty models and own RVMAT/texture errors, 0 asserts; 73 residual config messages retained. This narrow approval is not general P: write permission. Native successor package readback PASS, own-world runtime not run. See [manifest](../../../configs/grm/zone80-v04-owned-ice.staged-world-fixture.review.json).
+
+**Own-world runtime 30.11:** menu probe (with or without -skipIntro) did not establish active terrain. Official -autotest on same own PBO with isolated D: mission and actual player returned 39/39 configuration, 33/33 terrain points/11 materials and normal exit0. Use tracked runtime_world_review.py prepare-autotest; strict fresh RPT independent of END1. No need for more synthetic map expansion. Visual/entitlement/slope and production gates remain. [Evidence](../../../docs/map/GRM_CONFIG_PREFLIGHT_V04.md).

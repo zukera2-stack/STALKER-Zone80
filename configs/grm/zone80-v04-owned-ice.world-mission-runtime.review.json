@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "OWN_WORLD_MISSION_RUNTIME_PROBE_PASS_REVIEW_ONLY",
+  "approved_for_generation": false,
+  "pbo_sha256": "462cc8f4fe6e16ca772b38a1167a03516851fbf7e759da020648343beaad1fa2",
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "run_receipt_sha256": "ac68a56319ae71476d0b148c6eee3396e1393cf943d8dd219d1fe8521bb129e8",
+  "rpt_sha256": "02ccc21ad022d16cd73cd0040e2dd9d34b66d10ffd836920264f02a2399eb959",
+  "menu_retry_receipt_sha256": "e32f8e71d232992ee80d194114689efa0a95960edc94e4550582bb3e1300be2d",
+  "menu_retry_rpt_sha256": "766afb18cc51d0a01c8b0470ea9c91b1495f75e713c81d0a2fcfacfae14d3d35",
+  "menu_retry_result": "TIMEOUT_NO_END; 0 records; normal exit0; do not repeat menu route",
+  "mission_files": {
+    "description.ext": "b5f84dd1f71a522dda740f631286e19341545f9282cb79eb855d30d4aa710a20",
+    "init.sqf": "71bbf8628ef70b07cb6d82c036dee0dc8649f155271599d06f14d192e6c12803",
+    "mission.sqm": "c9651fab3dcb176bb6bb4b4a3722048e18b3e75d97dd2a31a90553ceb56d57fb"
+  },
+  "autotest_sha256": "7f6836e06f2bf8d61064bf885508ec307ededcab9cb9d6e41881188a7327477a",
+  "world": "zone80_qa_surface",
+  "world_size_m": 2048,
+  "config_checks_pass": 39,
+  "clutter_config_checks_pass": 35,
+  "surface_samples_pass": 33,
+  "materials_pass": 11,
+  "ice_samples_pass": 3,
+  "height_m": 50,
+  "sampled_surfaces": [
+    {
+      "strip": 0,
+      "surface": "#GdtKLGrass2",
+      "texture": "a3\\map_enoch\\data\\gdt_engrass2_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 1,
+      "surface": "#GdtKLGrass1",
+      "texture": "a3\\map_enoch\\data\\gdt_engrass1_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 2,
+      "surface": "#GdtDirt",
+      "texture": "a3\\map_enoch\\data\\gdt_dirt_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 3,
+      "surface": "#Zone80Ice",
+      "texture": "zone80_qa_surface\\data\\gdt\\zone80_ice_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 4,
+      "surface": "#GdtRock",
+      "texture": "a3\\map_data\\gdt_rock_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 5,
+      "surface": "#GdtBeach",
+      "texture": "a3\\map_data\\gdt_beach_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 6,
+      "surface": "#GdtSeabed",
+      "texture": "a3\\map_data\\gdt_seabed_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 7,
+      "surface": "#GdtKLForestDec",
+      "texture": "a3\\map_enoch\\data\\gdt_enforestdec_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 8,
+      "surface": "#GdtKlField",
+      "texture": "a3\\map_enoch\\data\\gdt_enfield_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 9,
+      "surface": "#GdtMud",
+      "texture": "a3\\map_data\\gdt_mud_co.paa",
+      "samples": 3
+    },
+    {
+      "strip": 10,
+      "surface": "#GdtAsphalt",
+      "texture": "a3\\map_data_exp\\gdt_asphalt_co.paa",
+      "samples": 3
+    }
+  ],
+  "official_default_mods": 13,
+  "own_mods": 1,
+  "other_mods": 0,
+  "normal_exit_0": true,
+  "elapsed_seconds": 34.7,
+  "max_sampled_private_gib": 3.442,
+  "min_sampled_free_gib": 18.235,
+  "binarize_residual_no_entry": 73,
+  "residual_disposition": "No missing model/material/texture or matched script errors in mission log; 73 Binarize diagnostics remain not proven harmless. No more synthetic map expansion.",
+  "remaining_gates": {
+    "visual_clutter": "NOT_RUN",
+    "slope_sliding": "NOT_RUN",
+    "entitlement_without_paid_dlc": "NOT_VERIFIED",
+    "production_worker_v04": "NOT_MIGRATED",
+    "real_placement": "NOT_AUTHORIZED",
+    "production_generation": "FORBIDDEN"
+  }
+}

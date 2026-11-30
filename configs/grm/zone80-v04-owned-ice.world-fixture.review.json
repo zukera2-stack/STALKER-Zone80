@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "status": "OWN_SYNTHETIC_PBO_PACKED_READBACK_PASS_BINARIZE_DIAGNOSTICS_OPEN",
+  "approved_for_generation": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "owner_scope": "30.11 owner approved own synthetic WRP/PBO build; not production or a separate runtime launch",
+  "world": "zone80_qa_surface",
+  "size_m": 2048,
+  "grid": 128,
+  "cell_m": 16,
+  "height_m": 50,
+  "synthetic_geography": true,
+  "objects": 0,
+  "materials": 11,
+  "material_strips": [
+    {
+      "index": 0,
+      "usages": [
+        "Default",
+        "Meadow"
+      ],
+      "x0": 0,
+      "x1": 186.1818181818182
+    },
+    {
+      "index": 1,
+      "usages": [
+        "DefaultUrban",
+        "Grass"
+      ],
+      "x0": 186.1818181818182,
+      "x1": 372.3636363636364
+    },
+    {
+      "index": 2,
+      "usages": [
+        "DefaultIndustrial"
+      ],
+      "x0": 372.3636363636364,
+      "x1": 558.5454545454545
+    },
+    {
+      "index": 3,
+      "usages": [
+        "IceSurface"
+      ],
+      "x0": 558.5454545454545,
+      "x1": 744.7272727272727
+    },
+    {
+      "index": 4,
+      "usages": [
+        "ScreeSurface",
+        "RockGround"
+      ],
+      "x0": 744.7272727272727,
+      "x1": 930.9090909090909
+    },
+    {
+      "index": 5,
+      "usages": [
+        "Coastline",
+        "Sand"
+      ],
+      "x0": 930.9090909090909,
+      "x1": 1117.090909090909
+    },
+    {
+      "index": 6,
+      "usages": [
+        "OceanGround"
+      ],
+      "x0": 1117.090909090909,
+      "x1": 1303.2727272727273
+    },
+    {
+      "index": 7,
+      "usages": [
+        "ForestGround"
+      ],
+      "x0": 1303.2727272727273,
+      "x1": 1489.4545454545455
+    },
+    {
+      "index": 8,
+      "usages": [
+        "FarmLand"
+      ],
+      "x0": 1489.4545454545455,
+      "x1": 1675.6363636363637
+    },
+    {
+      "index": 9,
+      "usages": [
+        "RiverGround",
+        "LakeGround"
+      ],
+      "x0": 1675.6363636363637,
+      "x1": 1861.8181818181818
+    },
+    {
+      "index": 10,
+      "usages": [
+        "Asphalt"
+      ],
+      "x0": 1861.8181818181818,
+      "x1": 2048
+    }
+  ],
+  "tiles": 25,
+  "converted_paa": 52,
+  "packed_paa": 54,
+  "compiled_rvmats": 25,
+  "required_addons": 42,
+  "packed_entries": 85,
+  "pbo_bytes": 8485719,
+  "pbo_sha256": "7db9ecd3fe30db8f81c0c3f353e25e7273745ac3e3b511041733a46fe234a4f2",
+  "source_wrp_sha256": "3a88ea8405c4da53dee8b82e5fe730056e5a250c0cbd77095bfa7f31449ddaf9",
+  "binary_wrp_sha256": "0ce2b8408b4d9c3ecc7b949485c78542fa265eba81f62845301e1817974842ba",
+  "wrp_readback": {
+    "cells": 16384,
+    "elevation_exact": true,
+    "material_cells_exact": true,
+    "objects": 0
+  },
+  "receipt_sha256": {
+    "source": "e8bebe2b5f8ae7e99993794006c1a5d320f270807c78021bb90962e0081685a1",
+    "conversion": "50e6ef57fa1a60bc3049fa3c716f35d82f1133e1c1096d3c827cb0dc5abdb19f",
+    "binarize": "e822af4c80473c7e083cc6ecf7cdecfba294804f9982f21bddfd5f6899ce9b8b",
+    "binarize_log": "ff5e8fcc09f4e1b42b6571daa7caab78a125f7204bd418b24db087633d77a058",
+    "wrp_readback": "54d24a9f4ac3b4a63cda82a5486f25c2afc7153e3fc28526aad69331f50147c7",
+    "rvmat": "280bbe3f6369fdd288300c93f020773896a7de08e8e678cbf3e7959e657dc323",
+    "package": "b6b528deba3a0d95beb9c1ae18d67923bf152a78aa32eedaff61a37ebef42397",
+    "wrapper_source": "525aded9bab3beb9a0c27424fe3ce4f35a2d4f8406dc8fbaad1d2ac9ce6e54cb",
+    "wrapper_dll": "761a28724dbff1385713940000cc715ac640901686bb80c9dbfa220ff5bdb188"
+  },
+  "binarize": {
+    "exit": 0,
+    "named_stock_models_cannot_open": 35,
+    "no_entry_diagnostic_lines": 933,
+    "status": "DIAGNOSTICS_OPEN_NOT_CLEAN_BUILD",
+    "note": "Own source/output on D:, official project binpath P: read-only intention, no -textures; existing stock resources not copied. Native WRP readback preserves grid/material names; does not establish correct derived clutter/physics or engine load."
+  },
+  "remaining_gates": {
+    "world_runtime": "NOT_RUN",
+    "surface_character_inheritance": "NOT_RUN",
+    "ice_visual_physics": "NOT_RUN; flat fixture cannot test slope sliding",
+    "paid_dlc_entitlement": "NOT_VERIFIED",
+    "parallel_coexistence": "NOT_RUN",
+    "production_generation": "FORBIDDEN"
+  }
+}
