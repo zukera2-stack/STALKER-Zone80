@@ -426,6 +426,24 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for file,key in (("modern_run.py","entry"),("v04_migration.py","gate"),("v04_natural_qc.py","qc_source"),("native-render/v04-natural-runtime-pins.json","runtime")):
             self.assertEqual(hashlib.sha256((worker/file).read_bytes()).hexdigest(),m["identity_inputs"][key])
 
+    def test_road_water_review_is_partial_and_preserves_candidate(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.road-water-admission.review.json"
+        m = json.loads(path.read_bytes())
+        for key in ("approved_for_generation","coordinates_exported","placement","rendered","heights_modified","full_geography","production_release"):
+            self.assertFalse(m[key])
+        self.assertEqual(m["road_status"],"BLOCKED_NO_ROOTS_IN_STRICT_PUBLIC_ALLOWLIST")
+        self.assertEqual(m["native_roads"],0)
+        self.assertEqual(m["hydrography_status"],"PARTIAL_NATIVE_GEOMETRY_ONLY")
+        self.assertEqual((m["native_lake_polygons"],m["native_water_paths"],m["native_water_polygons"]),(9,12,12))
+        self.assertTrue(m["natural_unchanged"] and m["legacy_unchanged"] and m["job_absent"])
+        self.assertEqual(set(m["builder_calls"]),{"RoadsData","RailwaysData","LakesData","WatercoursesData"})
+        worker=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"
+        self.assertEqual(hashlib.sha256((worker/"Program.cs").read_bytes()).hexdigest(),m["base_native_source_sha256"])
+        self.assertEqual(hashlib.sha256((worker/"road-water-review.patch").read_bytes()).hexdigest(),m["review_patch_sha256"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

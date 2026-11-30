@@ -38,3 +38,7 @@
 ## 30.11.2026 — actual S04_03 natural mask candidate
 
 [Native v04 render](S04_03_V04_NATURAL_RENDER.md) PASS, existing Worker/Job Object, distinct checkpoint. Natural-only layer generated; no object placement, full geography or production promotion. Next road/hydrography admission and native geometry review on same sector, then remaining authorized layers.
+
+## 30.11.2026 — road and hydrography admission review
+
+[Aggregate native review](S04_03_V04_ROAD_WATER_REVIEW.md) PARTIAL. Bounded water geometry checked, strict explicit-public road admission zero. Existing natural mask preserved; next independent civilian road-source admission and water edge/coverage review before combined native candidate.

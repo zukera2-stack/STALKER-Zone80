@@ -7,3 +7,5 @@
 *.ps1 text eol=crlf
 *.gms text eol=crlf
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/Program.cs text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/road-water-review.patch text eol=lf
