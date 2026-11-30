@@ -336,3 +336,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11 — native material installation and editor readiness
 
 [Actual scoped install](automation/S04_03_V04_TB_MATERIAL_INSTALL.md): 14/14, 7753620 bytes, 20 referenced stock textures and two common files unchanged. Stable blank editor ready and independently alive, foreground false. Import/save/Mapframe/visual NOT RUN.
+
+## 30.11 — owner-authorized TB foreground request
+
+Verified existing owned blank TB process, executable, birth, HWND, session, responsive state and no STOP. Owner explicitly authorized foreground activation. Ordinary SetForegroundWindow returned FALSE; foreground PID was not TB. No semantic mutation or import attempted. Local focus-intent.json retained. Do not retry unchanged or bypass OS denial. Existing prepared files and material installation remain accepted at file level.

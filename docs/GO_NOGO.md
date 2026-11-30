@@ -54,3 +54,5 @@ The director audits the evidence; the owner authorizes Stage 002. Do not infer a
 Owner approved geographic basis and first 10.24km sector S04_03. [Actual height production](map/S04_03_PRODUCTION_HEIGHT.md), [approved terrain config](../config/terrain_extent.json). This supersedes historical pilot-only area limitation for this specific sector, not all-sector acquisition, stage promotion or WRP/PBO. No loosening other source/license, consumer, dependency and safety gates. Existing foundation flags remain false; measured data output is not whole-Worker PASS.
 
 **D09 30.11:** владелец разрешил штатную адаптацию отдельной игровой копии высот GRM. Географический оригинал GM неизменяем. Для игровой копии обязательны отдельные identity/SHA, проверка всех ячеек, краёв и гидрографии; не считать разрешение полной приёмкой. Остальные допуски прежние.
+
+**D10 — foreground 30.11:** owner explicitly authorized normal foreground activation of the verified owned TB window for S04_03. OS denial remains a stop condition; no synthetic input or workaround. Actual SetForegroundWindow returned false, foreground PID remained different; no native import attempted.

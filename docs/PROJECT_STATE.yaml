@@ -331,7 +331,7 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "D01/D02/D03/D07/D09/D10: v04 first-sector native TB materials installed PASS (owner authorized exact 14 files, completed). Own blank stable TB editor ready and alive but not foreground. Owner must activate this exact Terrain Builder window and leave it available; then use existing guarded UIA import/save/Mapframe/visual with prepared inputs. No blind relaunch, no extra P writes, no placement/WRP/PBO, other sectors, merge or promotion."
+  next: "D01/D02/D03/D07/D09/D10: v04 first-sector native TB materials installed PASS (owner authorized exact 14 files, completed). Own blank stable TB editor ready and alive. Owner explicitly authorized normal foreground activation; actual SetForegroundWindow returned false and foreground readback failed. OS denial not bypassed. Owner must activate this exact Terrain Builder window and leave it available; then use existing guarded UIA import/save/Mapframe/visual with prepared inputs. No blind relaunch, no extra P writes, no placement/WRP/PBO, other sectors, merge or promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
