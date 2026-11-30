@@ -46,3 +46,7 @@
 ## 30.11.2026 — water QC and GM-only integration gate
 
 [Water quality review](S04_03_V04_WATER_QC.md) PASS bounded admitted geometry; no combined mask. Native lake renderer depends on height-mutating builder. Resolve verified GM-origin native lake input or separate terrain-adaptation policy before combined generation; road admission still blocked. Preserve natural layer and original heights.
+
+## 30.11 — owner-approved separate game height copy
+
+[D09](../PROJECT_DECISIONS.md) now distinguishes geographic master and native GRM game derivative. [Actual first candidate](S04_03_V04_GAME_HEIGHT.md): immutable original, 226 changed cells, 2 detected lakes from 9 contours. Resolve lake coverage before combined mask; roads remain blocked. No mass production or placement.

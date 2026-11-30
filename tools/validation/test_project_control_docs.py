@@ -467,6 +467,27 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((worker/"water-qc-review.patch").read_bytes()).hexdigest(),m["review_patch_sha256"])
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
+    def test_game_copy_is_not_geographic_master(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.game-height.review.json"
+        m = json.loads(path.read_bytes())
+        a = m["adaptation"]
+        self.assertEqual(a["cells"],262144)
+        self.assertEqual(a["changed_cells"],226)
+        self.assertEqual(a["lowered_cells"],226)
+        self.assertEqual(a["raised_cells"],0)
+        self.assertTrue(a["master_bytes_unchanged"])
+        self.assertNotEqual(a["master_sha256"],a["game_sha256"])
+        self.assertEqual(a["native_detected_lakes"],2)
+        self.assertEqual(m["boundary_changed_cells"],0)
+        self.assertEqual(m["acceptance"],"PARTIAL_HEIGHT_CANDIDATE_ONLY")
+        self.assertEqual(m["combined_mask_status"],"NOT_RUN")
+        self.assertFalse(m["approved_for_generation"])
+        self.assertFalse(m["production_release"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+        self.assertIn("игровую копию высот",read("docs/PROJECT_DECISIONS.md"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

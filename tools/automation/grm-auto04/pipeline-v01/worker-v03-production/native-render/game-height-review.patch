@@ -1,0 +1,38 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -36 +36 @@
+- bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-water-qc";
++ bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-game-height";
+@@ -83 +83 @@
+-  await RoadWaterReview.Run(assets,src,area,args[5],Hash(config),Hash(raw),Hash(h0),Hash(sat0));
++  await RoadWaterReview.Run(assets,src,area,args[5],Hash(config),Hash(raw),Hash(h0),Hash(sat0),h0);
+@@ -229 +229 @@
+- public static async Task Run(Arma3Assets assets, IOsmDataSource src, ITerrainArea area,string output,string profileHash,string sourceHash,string heightHash,string satHash) {
++ public static async Task Run(Arma3Assets assets, IOsmDataSource src, ITerrainArea area,string output,string profileHash,string sourceHash,string heightHash,string satHash,byte[] gmHeight) {
+@@ -326 +326,20 @@
+-   var result=new {quality,status="WATER_GEOMETRY_QC_REVIEW_ONLY",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
++   Need(Digest(gmHeight)==heightHash&&gmHeight.Length==512*512*4,"GM master input");
++   // New, isolated native grid, populated from immutable geographic bytes.
++   var gameGrid=new ElevationGrid(512,20);
++   for(int y=0;y<512;y++)for(int x=0;x<512;x++)gameGrid[x,y]=BitConverter.ToSingle(gmHeight,4*(y*512+x));
++   ctx.SetData(new RawElevationData(gameGrid));
++   var derived=await ctx.GetDataAsync<ElevationWithLakesData>();
++   Need(ReferenceEquals(derived.Elevation,gameGrid),"native derivative identity");
++   byte[] adapted=new byte[gmHeight.Length];
++   int changed=0,raised=0,lowered=0;double maxRaise=0,maxLower=0,sum=0;
++   for(int y=0;y<512;y++)for(int x=0;x<512;x++){
++    int i=4*(y*512+x);float before=BitConverter.ToSingle(gmHeight,i),after=gameGrid[x,y];
++    Need(float.IsFinite(after)&&float.IsFinite(before),"finite derivative");
++    BitConverter.GetBytes(after).CopyTo(adapted,i);
++    double d=(double)after-before;
++    if(d!=0){changed++;sum+=Math.Abs(d);if(d>0){raised++;maxRaise=Math.Max(maxRaise,d);}else{lowered++;maxLower=Math.Max(maxLower,-d);}}
++   }
++   Need(Digest(gmHeight)==heightHash&&changed>0&&derived.Lakes.Count>0,"real isolated adaptation");
++   Need(derived.Lakes.All(l=>l.TerrainPolygon.AsPolygon.IsValid&&Bounded(l.TerrainPolygon)&&l.TerrainPolygon.Area>0),"derived lake validity");
++   var adaptation=new{source="GM_IMMUTABLE_MASTER",derivative="GRM_NATIVE_GAME_COPY",master_sha256=heightHash,game_sha256=Digest(adapted),cells=512*512,changed_cells=changed,raised_cells=raised,lowered_cells=lowered,max_raise_m=maxRaise,max_lower_m=maxLower,mean_abs_changed_m=sum/changed,native_detected_lakes=derived.Lakes.Count,all_finite=true,master_bytes_unchanged=true,derivative_persisted=true,combined_mask="NOT_RUN",production_release=false};
++   var result=new {adaptation,quality,status="GAME_HEIGHT_ADAPTATION_REVIEW_ONLY",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
+@@ -327,0 +347 @@
++   using(var f=new FileStream(Path.Combine(output,"game-height.f32"),FileMode.CreateNew))f.Write(adapted);
+@@ -334 +354 @@
+- static readonly HashSet<string> Allowed=new(){"RoadsData","RailwaysData","LakesData","WatercoursesData"};
++ static readonly HashSet<string> Allowed=new(){"RoadsData","RailwaysData","LakesData","WatercoursesData","ElevationWithLakesData","BuildingsData","AerowaysData","AirportData","CategoryAreaData"};

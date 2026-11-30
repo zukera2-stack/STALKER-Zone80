@@ -11,3 +11,5 @@ tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/Pro
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/road-water-review.patch text eol=lf
 
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/water-qc-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/game-height-review.patch text eol=lf

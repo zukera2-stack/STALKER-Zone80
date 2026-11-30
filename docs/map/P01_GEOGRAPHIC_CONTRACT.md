@@ -41,3 +41,6 @@ Real G2 bounded diagnostic EOX 2016 export has since succeeded, see [measured G2
 
 ## Owner approval 29.11.2026
 The owner approved geographic basis and launch of first sector, S04_03. Exact candidate grid above is now approved in config/terrain_extent.json. [Measured first production height](S04_03_PRODUCTION_HEIGHT.md). Other sectors, imagery, native integration and WRP/PBO remain independently gated. Historical candidate wording above is superseded for grid approval only.
+
+## 30.11 — separate game elevation derivative
+GM geographic DEM/ASC/native F32 remains immutable and authoritative. Owner explicitly permits native GRM terrain adaptation exclusively on a separate game grid with source/output SHA, full delta QC and seam acceptance. Same extent, datum and resolution; derivative is a game artifact, not new surveyed geography. Never replace the master; other sector/placement/release gates unchanged.

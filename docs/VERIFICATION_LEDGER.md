@@ -304,3 +304,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — admitted water geometry QC
 
 [Actual water QC](automation/S04_03_V04_WATER_QC.md): 21/21 valid/bounded polygons, zero overlaps above 0.01 m², 12 simple paths, no 25m inset loss on admitted lake roots. Coverage and seams not verified. Native combined mask blocked by in-place elevation mutation in pinned GRM builder; static source evidence, no combined run. [Manifest](../configs/grm/zone80-v04-owned-ice.water-qc.review.json). Road source blocker unchanged; previous data retained.
+
+## 30.11 — native game height candidate
+
+[Actual separate game-copy review](automation/S04_03_V04_GAME_HEIGHT.md): D09 amended by owner; 262144 finite heights, 226 lowered, immutable GM master, independent delta-QC PASS. Two native lakes from nine contours; PARTIAL, no combined mask. Initial exact area equality wrapper rejected; retained output independently reviewed, no rerender. [Manifest](../configs/grm/zone80-v04-owned-ice.game-height.review.json).
