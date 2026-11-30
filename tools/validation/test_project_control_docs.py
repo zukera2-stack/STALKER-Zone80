@@ -444,6 +444,29 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((worker/"road-water-review.patch").read_bytes()).hexdigest(),m["review_patch_sha256"])
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
+    def test_water_geometry_qc_does_not_authorize_combined_render(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.water-qc.review.json"
+        m = json.loads(path.read_bytes())
+        q = m["quality"]
+        self.assertEqual(q["polygon_total"],21)
+        for key in ("invalid_polygons","out_of_bounds_polygons","overlap_pairs","lake_roots_edge_affected","non_simple_paths"):
+            self.assertEqual(q[key],0)
+        self.assertEqual(q["core_union_area_m2"],q["inset_union_area_m2"])
+        self.assertLess(max(q["inset_missing_area_m2"],q["inset_extra_area_m2"]),0.1)
+        self.assertEqual(q["watercourse_roots_after_lake_cut"],12)
+        self.assertEqual(q["adjacent_sector_seams"],"NOT_RUN")
+        self.assertEqual(q["source_completeness"],"NOT_VERIFIED")
+        self.assertEqual(m["combined_mask_status"],"BLOCKED_GM_ONLY_ELEVATION_CONTRACT")
+        self.assertEqual(m["road_status"],"BLOCKED_NO_INDEPENDENT_CIVILIAN_SOURCE_EVIDENCE")
+        for key in ("approved_for_generation","rendered","heights_modified","coordinates_exported","placement","production_release"):
+            self.assertFalse(m[key])
+        self.assertTrue(m["natural_unchanged"] and m["legacy_unchanged"])
+        worker=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"
+        self.assertEqual(hashlib.sha256((worker/"water-qc-review.patch").read_bytes()).hexdigest(),m["review_patch_sha256"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

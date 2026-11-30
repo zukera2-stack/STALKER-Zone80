@@ -42,3 +42,7 @@
 ## 30.11.2026 — road and hydrography admission review
 
 [Aggregate native review](S04_03_V04_ROAD_WATER_REVIEW.md) PARTIAL. Bounded water geometry checked, strict explicit-public road admission zero. Existing natural mask preserved; next independent civilian road-source admission and water edge/coverage review before combined native candidate.
+
+## 30.11.2026 — water QC and GM-only integration gate
+
+[Water quality review](S04_03_V04_WATER_QC.md) PASS bounded admitted geometry; no combined mask. Native lake renderer depends on height-mutating builder. Resolve verified GM-origin native lake input or separate terrain-adaptation policy before combined generation; road admission still blocked. Preserve natural layer and original heights.

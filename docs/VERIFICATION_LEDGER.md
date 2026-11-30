@@ -300,3 +300,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — S04_03 road/water admission
 
 [Actual aggregate native review](automation/S04_03_V04_ROAD_WATER_REVIEW.md): four native builders, 9 lake polygons/12 water paths/12 water polygons; strict road admission zero, not road absence. No geometry export, height or mask mutation, placement or release. [Manifest](../configs/grm/zone80-v04-owned-ice.road-water-admission.review.json). PARTIAL; road source/admission and water coverage remain.
+
+## 30.11.2026 — admitted water geometry QC
+
+[Actual water QC](automation/S04_03_V04_WATER_QC.md): 21/21 valid/bounded polygons, zero overlaps above 0.01 m², 12 simple paths, no 25m inset loss on admitted lake roots. Coverage and seams not verified. Native combined mask blocked by in-place elevation mutation in pinned GRM builder; static source evidence, no combined run. [Manifest](../configs/grm/zone80-v04-owned-ice.water-qc.review.json). Road source blocker unchanged; previous data retained.
