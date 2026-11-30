@@ -301,6 +301,18 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(m["remaining_gates"]["installed_parity_three_config_classes"], "NOT_RUN")
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
 
+    def test_parallel_runtime_policy_inherited_without_waiving_gates(self):
+        path = "docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md"
+        protocol = read(path)
+        for marker in ("dedicated server", "headless client", "Само наличие чужого процесса Arma НЕ блокер", "отдельный предметный допуск", "TCP/UDP", "run receipt", "PID + start time", "только при отдельном разрешении", "NOT RUN"):
+            self.assertIn(marker, protocol)
+        self.assertIn("automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md", read("docs/PROJECT_DECISIONS.md"))
+        self.assertIn(path, read("AGENTS.md"))
+        self.assertIn(path, read("docs/PROJECT_STATE.yaml"))
+        for skill in ("zone80-desktop-commander", "zone80-luna-autonomous", "zone80-grm", "arma3-tools-zone80"):
+            self.assertIn(path, read(".cursor/skills/" + skill + "/SKILL.md"))
+        self.assertIn("Native launch only separately authorized", read("docs/integration/MINIMAL_DEPENDENCIES.md"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

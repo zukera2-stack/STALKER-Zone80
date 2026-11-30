@@ -2,6 +2,9 @@
 name: zone80-grm
 description: "Audit and automate the pinned ArmaRealMap GRM CLI, project and asset configurations for MAP-003. Use before any GRM layer or configuration task."
 ---
+
+**Расширение D10 (30.11.2026):** [Единый протокол параллельной работы Arma 3](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) распространяет изоляцию на собственные client/dedicated/HC/Buldozer; наличие чужого процесса не блокер, отдельный допуск конкретного теста и все ограничения сохраняются. Исторический абзац от 27.11 ниже относится к Buldozer, а не ограничивает новое решение.
+
 # Zone80 GRM
 
 **Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.

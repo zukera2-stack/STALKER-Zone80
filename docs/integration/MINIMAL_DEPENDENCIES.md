@@ -7,3 +7,5 @@
 - Acceptance: read-only local inventory of actual models/textures/materials, versions, PBO prefix and CfgPatches, DLC entitlement/usage restrictions, exact path/hash checks, missing asset negative tests, dependency closure including generated world base classes, and eventual clean game launch using ordinary Arma 3 without Contact ownership, Workshop mods or unrelated mods. Native launch only separately authorized. Keep Stage 001/FOUNDATION PARTIAL, GM-only heights, no P: writes, no merge.
 
 29.11.2026 owner reconfirmation: [PROJECT_DECISIONS D01/D02](../PROJECT_DECISIONS.md) is mandatory before profile selection. CAWorld/A3_Map_Data already implemented in [v04 review candidate](../map/GRM_CONFIG_PREFLIGHT_V04.md); no return to v03 as target. This does not certify unresolved ice/stock runtime gates or authorize external dependencies.
+
+**D10 (30.11):** отдельно разрешённый clean-client тест может сосуществовать с чужим сервером по [протоколу параллельной работы](../automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md). Это не отменяет требования отдельного допуска, no Contact, no unrelated mods, entitlement/runtime evidence.
