@@ -288,3 +288,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual own-world mission runtime
 
 [Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.
+
+## 30.11.2026 — real S04_03 v04 input migration
+
+[Actual Worker input migration](automation/S04_03_WORKER_V04_MIGRATION.md): existing entrypoint and native parser, separate identity, 4 originals/9 rasters, 323 admitted natural roots, 10 legacy pins unchanged, wrong-profile and overwrite rejected. [Review manifest](../configs/grm/zone80-v04-owned-ice.worker-migration.review.json). Native generation/placement NOT RUN.

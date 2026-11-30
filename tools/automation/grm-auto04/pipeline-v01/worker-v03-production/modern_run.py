@@ -4,6 +4,10 @@ Keep earlier measured receipts immutable. Only native renderer and reviewed buil
 """
 import hashlib, json, re, sys, struct, collections, zlib
 from pathlib import Path
+# New v04 input migration is a mode of this Worker entrypoint, not another scheduler.
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1]=="--prepare-v04":
+    from v04_migration import main as migration_main
+    raise SystemExit(migration_main(sys.argv[2:]))
 import production_resume as worker
 import source_cache_run as cache
 import stage1_geodata as gis

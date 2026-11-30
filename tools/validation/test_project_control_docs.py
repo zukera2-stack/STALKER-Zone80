@@ -202,7 +202,8 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
         import hashlib
         runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
-        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_current_code_sha256"))
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_migration_entry_sha256"))
+        self.assertEqual(field("worker_current_code_sha256"), "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a")
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
 
@@ -363,6 +364,40 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(m["no_entry"], 73)
         self.assertEqual(m["runtime"], "NOT_RUN")
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
+    def test_worker_v04_input_migration_is_not_production(self):
+        import json
+        import hashlib
+        import importlib.util
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.worker-migration.review.json"
+        m = json.loads(path.read_bytes())
+        self.assertFalse(m["approved_for_generation"])
+        self.assertFalse(m["native"]["rendered"])
+        self.assertFalse(m["native"]["placement"])
+        self.assertEqual(m["generation"],"NOT_RUN")
+        self.assertEqual(m["authorized_sectors"],1)
+        self.assertEqual((m["original_source_files"],m["reused_raster_files"]),(4,9))
+        self.assertEqual(m["native"]["roots"],323)
+        self.assertTrue(m["legacy_unchanged"])
+        self.assertEqual(len(m["identity_inputs"]["legacy"]),10)
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+        worker = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
+        spec = importlib.util.spec_from_file_location("v04_migration_review",worker/"v04_migration.py")
+        gate = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gate)
+        self.assertEqual(gate.identity(m["identity_inputs"]),m["identity"])
+        self.assertNotEqual(gate.identity(dict(m["identity_inputs"],profile="wrong")),m["identity"])
+        cfg=ROOT/"configs/grm"
+        mission=json.loads((cfg/"zone80-v04-owned-ice.world-mission-runtime.review.json").read_bytes())
+        staged=json.loads((cfg/"zone80-v04-owned-ice.staged-world-fixture.review.json").read_bytes())
+        patch=json.loads((cfg/"zone80-v04-owned-ice.patch-closure.review.json").read_bytes())
+        gate.exact_review(mission,staged,patch)
+        with self.assertRaises(ValueError):
+            gate.exact_review(dict(mission,approved_for_generation=True),staged,patch)
+        with self.assertRaises(ValueError):
+            gate.exact_review(dict(mission,surface_samples_pass=0),staged,patch)
+        self.assertEqual(hashlib.sha256((worker/"v04_migration.py").read_bytes()).hexdigest(),m["identity_inputs"]["gate"])
+        self.assertEqual(hashlib.sha256((worker/"modern_run.py").read_bytes()).hexdigest(),m["identity_inputs"]["entry"])
 
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.

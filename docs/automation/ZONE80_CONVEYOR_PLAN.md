@@ -30,3 +30,7 @@
 ## 30.11.2026 — close synthetic terrain diagnostic and move to Worker
 
 [Actual own-world mission PASS](../map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config and 33/33 points on 11 materials, own ice exact. No further diagnostic polygon expansion. Owner directed integration of accumulated PR57 foundation and focus first S04_03. Next migrate existing Worker/CC03 to pinned owned-ice v04 with separate checkpoint identity, preserve v03 last-good and fail-closed production gates. This is not authorization for real placement, other sectors, production generation or stage promotion. Visual clutter, entitlement, slope physics, residual Binarize diagnostics remain separate acceptance items.
+
+## 30.11.2026 — real first-sector input migration
+
+[Worker migration review](S04_03_WORKER_V04_MIGRATION.md) PASS: existing Worker and native renderer accept exact v04 input on S04_03, separate identity, no rendering or new map. Next bounded first-sector native layer generation with explicit authorization and separate checkpoints. Existing CC03 and last-good preserved.
