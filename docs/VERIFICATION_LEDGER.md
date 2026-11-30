@@ -284,3 +284,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual own-world menu probe
 
 38/39 config, 35/35 own clutter, 0/33 terrain samples; active landscape not confirmed. Normal own cleanup and parallel client coexistence PASS. [Attempt manifest](../configs/grm/zone80-v04-owned-ice.world-runtime-attempt.review.json). Guarded next probe prepared; no new run or production authorization.
+
+## 30.11.2026 — actual own-world mission runtime
+
+[Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.

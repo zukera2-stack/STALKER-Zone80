@@ -100,6 +100,37 @@ def ready_probe(token, rows, bindings):
     ), keys
 
 
+# Exact mission source from the measured native autotest.
+MISSION_SQM = 'version=53;\nbinarizationWanted=0;\naddons[]={"arm_zone80_qa_surface","A3_Characters_F"};\nrandomSeed=10928;\nclass EditorData { moveGridStep=1; angleGridStep=0.2617994; scaleGridStep=1; autoGroupingDist=10; toggles=1; class ItemIDProvider {nextID=2;};};\nclass ScenarioData {author="Zone80 QA";};\nclass Mission {\n class Intel {timeOfChanges=1800;startWeather=0;forecastWeather=0;year=2035;month=6;day=24;hour=12;minute=0;};\n class Entities {\n  items=1;\n  class Item0 {\n   dataType="Group";side="West";id=0;\n   class Entities {\n    items=1;\n    class Item0 {dataType="Object";class PositionInfo {position[]={93,50,512};angles[]={0,0,0};};side="West";flags=6;class Attributes {isPlayer=1;};id=1;type="B_Soldier_F";atlOffset=0;};\n   };\n   class Attributes {};\n  };\n };\n};\n'
+MISSION_EXT = 'briefing=0;\ndebriefing=0;\nrespawn=0;\n'
+MISSION_PREFIX = '[] spawn {\nprivate _deadline = diag_tickTime + 40;\nwaitUntil {uiSleep 0.25; (!isNull player && {worldSize > 0}) || {diag_tickTime >= _deadline}};\nif (!isNull player && {worldSize > 0}) then {\n'
+MISSION_SUFFIX = 'uiSleep 1;\nendMission "END1";\n} else {\ndiag_log format ["ZONE80_WORLDQA|__RUN_TOKEN__|READINESS_TIMEOUT|%1|%2",worldName,worldSize];\nendMission "LOSER";\n};\n};\n'
+
+
+def mission_init(token, rows, bindings):
+    code, _ = probe(token, rows, bindings)
+    return MISSION_PREFIX + code + MISSION_SUFFIX.replace("__RUN_TOKEN__",token)
+
+
+def prepare_autotest(root, token, rows, bindings):
+    """Prepare a fresh own mission directory; no game launch or shared writes."""
+    root = Path(root).resolve()
+    mission = root / "WorldQA.zone80_qa_surface"
+    if any(c in str(mission) for c in ('"', '\n', '\r')):
+        raise ValueError("invalid mission path")
+    source = {"mission.sqm":MISSION_SQM.encode(), "description.ext":MISSION_EXT.encode(),
+              "init.sqf":mission_init(token,rows,bindings).encode()}
+    root.mkdir(exist_ok=False)
+    mission.mkdir()
+    for name,data in source.items():
+        with (mission/name).open("xb") as f:f.write(data)
+    cfg = root / "autotest.cfg"
+    with cfg.open("x", encoding="utf-8", newline="\n") as f:
+        f.write('class TestMissions {class WorldQA {campaign=""; mission="'+str(mission)+'";};};\n')
+    return {"status":"PREPARED_NOT_RUN","mission_files":{name:sha(data) for name,data in source.items()},
+            "autotest_sha256":sha(cfg.read_bytes()),"checks":len(probe(token,rows,bindings)[1]),"samples":len(rows)}
+
+
 def read_log(raw, token, rows, bindings):
     _, keys = probe(token, rows, bindings)
     pattern = r'\s*(?:\d{1,2}:\d{2}:\d{2}(?:\.\d+)?\s+)?' + re.escape('"ZONE80_WORLDQA|'+token+'|') + r'([^"\r\n]+)"\s*'
@@ -138,14 +169,16 @@ def read_log(raw, token, rows, bindings):
 
 def main():
     a=argparse.ArgumentParser(description=__doc__)
-    a.add_argument("action",choices=("prepare","prepare-ready","verify-log"))
+    a.add_argument("action",choices=("prepare","prepare-ready","prepare-autotest","verify-log"))
     a.add_argument("--token",required=True)
     a.add_argument("--profile",type=Path,required=True)
     a.add_argument("--clutter",type=Path,required=True)
     a.add_argument("--file",type=Path,required=True)
     v=a.parse_args()
     rows,bindings=contract(v.profile,v.clutter)
-    if v.action in ("prepare","prepare-ready"):
+    if v.action=="prepare-autotest":
+        print(json.dumps(prepare_autotest(v.file,v.token,rows,bindings)))
+    elif v.action in ("prepare","prepare-ready"):
         code,keys=(ready_probe if v.action=="prepare-ready" else probe)(v.token,rows,bindings)
         with v.file.open("x",encoding="utf-8",newline="\n") as f:f.write(code)
         print(json.dumps({"status":"PREPARED_NOT_RUN","checks":len(keys),"samples":len(rows),"sha256":sha(v.file.read_bytes())}))

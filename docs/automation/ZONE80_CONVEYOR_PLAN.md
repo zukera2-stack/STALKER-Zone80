@@ -26,3 +26,7 @@
 
 ## Обязательные решения владельца
 [PROJECT_DECISIONS](../PROJECT_DECISIONS.md) D01/D02: целевой профиль A3-first v04, без сторонних runtime модов. Штатный v03 render — только технологическое доказательство. Использовать уже выполненный v04 vanilla base/stock audit, не повторять исследование; оставшиеся ice/runtime gates закрывать в рамках vanilla-only.
+
+## 30.11.2026 — close synthetic terrain diagnostic and move to Worker
+
+[Actual own-world mission PASS](../map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config and 33/33 points on 11 materials, own ice exact. No further diagnostic polygon expansion. Owner directed integration of accumulated PR57 foundation and focus first S04_03. Next migrate existing Worker/CC03 to pinned owned-ice v04 with separate checkpoint identity, preserve v03 last-good and fail-closed production gates. This is not authorization for real placement, other sectors, production generation or stage promotion. Visual clutter, entitlement, slope physics, residual Binarize diagnostics remain separate acceptance items.

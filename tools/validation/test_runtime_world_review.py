@@ -1,4 +1,4 @@
-from runtime_world_review import ready_probe
+from runtime_world_review import ready_probe, prepare_autotest
 """Offline synthetic record tests, never engine evidence."""
 import unittest
 from runtime_world_review import probe, read_log
@@ -45,6 +45,22 @@ class RuntimeWorldReviewTests(unittest.TestCase):
 
     def test_invalid_token_rejected(self):
         with self.assertRaises(ValueError):probe("bad",ROWS,BINDINGS)
+
+    def test_autotest_bundle_is_fresh_and_uses_actual_mission(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder) / "fresh"
+            result = prepare_autotest(root,TOKEN,ROWS,BINDINGS)
+            self.assertEqual(result["status"],"PREPARED_NOT_RUN")
+            mission = root / "WorldQA.zone80_qa_surface"
+            self.assertEqual(result["mission_files"]["mission.sqm"],"c9651fab3dcb176bb6bb4b4a3722048e18b3e75d97dd2a31a90553ceb56d57fb")
+            code = (mission / "init.sqf").read_text()
+            self.assertIn("!isNull player",code)
+            self.assertIn('endMission "END1"',code)
+            self.assertLess(code.index("waitUntil"),code.index("surfaceTexture"))
+            with self.assertRaises(FileExistsError):
+                prepare_autotest(root,TOKEN,ROWS,BINDINGS)
 
     def test_readiness_wait_is_bounded_and_gates_samples(self):
         code, keys = ready_probe(TOKEN, ROWS, BINDINGS)
