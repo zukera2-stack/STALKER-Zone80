@@ -268,3 +268,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — own synthetic WRP/PBO build
 
 [Own fixture evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): native 2048m/11 material source, 52 PAA, CfgConvert 25 RVMAT roundtrip, OPRW exact height/material cell readback, 85 own PBO entries exact. Binarize 35 named model/933 No entry diagnostics OPEN. [Fixture manifest](../configs/grm/zone80-v04-owned-ice.world-fixture.review.json) review only; world runtime/entitlement/visual/physics NOT RUN.
+
+## 30.11.2026 — Binarize environment diagnosis
+
+[Measured four-pass result](map/GRM_CONFIG_PREFLIGHT_V04.md): named stock model errors 35->0, No entry 933->73, asserts 60->0, own RVMAT 25 OPEN. [Investigation manifest](../configs/grm/zone80-v04-owned-ice.binarize-investigation.review.json). Original PBO unchanged; corrected successor blocked pending explicit own P: staging permission, no shared config changes.

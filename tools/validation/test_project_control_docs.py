@@ -333,6 +333,22 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for marker in ("--build-own-world-fixture", "--verify-own-wrp", "--pack-own-fixture", "new WrpCompiler", "new ImageryCompiler", "no stock assets packed"):
             self.assertIn(marker, source)
 
+    def test_binarize_investigation_does_not_promote_incomplete_build(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.binarize-investigation.review.json"
+        m = json.loads(path.read_text(encoding="utf-8"))
+        self.assertFalse(m["approved_for_generation"])
+        self.assertEqual(m["baseline"]["named_stock_models"], 35)
+        self.assertEqual([x["no_entry_lines"] for x in m["passes"]], [933, 416, 77, 73])
+        self.assertEqual(m["passes"][-1]["named_stock_models"], 0)
+        self.assertEqual(m["passes"][-1]["assert_rls"], 0)
+        self.assertEqual(m["final_residual"]["own_rvmat_path_resolution"], 25)
+        self.assertFalse(m["p_prefix_exists"])
+        self.assertEqual(m["successor_pbo"], "NOT_BUILT")
+        self.assertIn("Explicit owner approval", m["remaining_action"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(), read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

@@ -80,3 +80,5 @@ This portable copy is intended for the currently opened Cursor workspace. It doe
 ## Terrain Builder command reference
 
 - For researched Terrain Builder menu commands and CLI compatibility, read [Terrain Builder commands](references/TERRAIN_BUILDER_COMMANDS.md).
+
+**Binarize WRP diagnosis (30.11.2026, method only):** [measured evidence](../../../docs/map/GRM_CONFIG_PREFLIGHT_V04.md). For own world fixture, cwd P:/ resolves stock models; -binpath=<installed Arma 3 Tools/Binarize> plus -addon=a3\\map_data and -addon=a3\\sounds_f resolve most base config diagnostics. Own resource prefix must also be resolvable relative to cwd; D: source alone caused 25 missing RVMAT. No P: write permission inferred. Obtain explicit narrow own-prefix staging approval; D: output and logs, no shared config mutation/stock copying, no missing models/RVMAT, native readback, retain residual warnings; exit0 alone not PASS.
