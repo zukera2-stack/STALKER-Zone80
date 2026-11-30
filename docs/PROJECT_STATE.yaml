@@ -286,7 +286,7 @@ current_package:
   worker_v04_sector_handoff_entry_sha256: "aebead20fbe59f70e9b0c9beac40592513e66726f054a8e24dd9f1d6b8227d99"
   worker_v04_tb_inputs: "READY FILES ONLY: native 11 RVMAT, layers.cfg, own ice PAA, ASC/BMP/BPW; native TB launch exited before ready, import NOT RUN; P installation requires scoped owner permission"
   worker_v04_tb_inputs_manifest: "configs/grm/zone80-v04-owned-ice.tb-inputs.review.json"
-  worker_v04_tb_inputs_manifest_sha256: "43027207588d95c32e77e761356f2967b1b1d6ef4483ecc7c7913f727a1d520c"
+  worker_v04_tb_inputs_manifest_sha256: "ee6f4b4690f69d93748af0725fb64a1e08d3d90636dafd750edaad3fccc37c04"
   worker_v04_tb_inputs_entry_sha256: "0a4f322bd38df70e805a9e01dfce0e18b3394730362ebf83a4959c05939c553f"
   worker_v04_natural_entry_sha256: "dd6f4f88acb20bc8cb1904e0f5f135dde552b01089bea9f1268a4144505bfa16"
   worker_v04_natural_gate_sha256: "5b2828e9992b99c7c2413cb06b0288848dcbe18089603a86fd5dcd0bf3b80c6e"

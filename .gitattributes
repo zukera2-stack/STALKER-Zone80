@@ -23,3 +23,7 @@ tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/veg
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-state-review.patch text eol=lf
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-restore-review.patch text eol=lf
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-geometry-repair-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/Program.cs text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/NativeAssets.csproj text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/NuGet.Config text eol=lf

@@ -627,6 +627,8 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
         self.assertEqual(hashlib.sha256((w/"v04_tb_checkpoint.py").read_bytes()).hexdigest(),m["worker_checkpoint_sha256"])
         self.assertEqual(hashlib.sha256((w/"tb-native-handoff/Program.cs").read_bytes()).hexdigest(),m["native_source_sha256"])
+        self.assertEqual(hashlib.sha256((w/"tb-native-handoff/NativeAssets.csproj").read_bytes()).hexdigest(),m["native_project_sha256"])
+        self.assertEqual(hashlib.sha256((w/"tb-native-handoff/NuGet.Config").read_bytes()).hexdigest(),m["native_nuget_sha256"])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
     def test_history_not_silently_rewritten(self):
