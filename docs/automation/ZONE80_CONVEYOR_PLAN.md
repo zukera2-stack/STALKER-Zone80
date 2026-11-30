@@ -70,3 +70,7 @@
 ## 30.11 — owner delivery priority
 
 Stop independent diagnostic variants. [First sector handoff](S04_03_V04_SECTOR_HANDOFF.md) assembled through existing Worker. Next actual TB material bindings and Mapframe import/save/visual; do not replace pair with separate final grid. Road/placement/build gates remain.
+
+## 30.11 — native TB inputs ready
+
+[Native TB materials and elevation](S04_03_V04_TB_INPUTS.md): 19 files, stock GRM LayersCfgGenerator, unified sector offset. No new diagnostic map. Next scoped P installation and real TB import/save/visual.

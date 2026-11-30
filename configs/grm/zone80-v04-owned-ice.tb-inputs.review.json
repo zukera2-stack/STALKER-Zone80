@@ -1,0 +1,90 @@
+{
+  "approved_for_generation": false,
+  "asc_exact_cells": 11586,
+  "asc_header": {
+    "cellsize": 20.0,
+    "ncols": 512.0,
+    "nodata_value": -9999.0,
+    "nrows": 512.0,
+    "xllcorner": 240960.0,
+    "yllcorner": 30720.0
+  },
+  "asc_max_float32_delta_m": 0.0050201416015625,
+  "dependency_dlls": 32,
+  "editor_attempt": "launch returned PID 26484; initial identity check failed; PID absent on readback; cause unknown; no semantic action or import",
+  "exact_texture_references": true,
+  "files": {
+    "elevation.asc": "bf0a6ee90d77990b5446d99fbf97e7d5a83e3993558f1077b5919630e38f638b",
+    "mask.bmp": "a219af37cdc5e047ccfebc3292c09476d15af94b81de9a945ff49590fa56436d",
+    "mask.bpw": "2d2cbbd3a2cdf76b5cb8f6f975f1cedd53fbcdfbafb639f6abe935eb4e938fca",
+    "satellite.bmp": "52519f366601b40a7e5b49df5bcd30df9270bace0d73a08196202426a18765fd",
+    "satellite.bpw": "2d2cbbd3a2cdf76b5cb8f6f975f1cedd53fbcdfbafb639f6abe935eb4e938fca",
+    "zone80/data/gdt/arm_asphalt.rvmat": "69b1b8a6534e201fa30e0004fc63e6306e1a52ad4744cf2941f6ff0c3cf81d90",
+    "zone80/data/gdt/arm_coastline.rvmat": "19035a0e6cd48fedd7c4c0bf477b9f74721ecee76118c7badb4bfc48870be1f9",
+    "zone80/data/gdt/arm_default.rvmat": "e7dd731a2b71133509894639b5724dbd961aba3e1ba0115790cd8c6835b2d3a0",
+    "zone80/data/gdt/arm_defaultindustrial.rvmat": "4c21e1b59016f6d65017df9eee2d16154e2b30b42bef34af888e70e9c4ff19cc",
+    "zone80/data/gdt/arm_defaulturban.rvmat": "d8c8b35b8bb63aa53da69ad235c97cf0546be2d121a6de3051a2e498cf9f92ab",
+    "zone80/data/gdt/arm_farmland.rvmat": "b535ef35c41cc3ab95e10e2cadaed292d779abcbfdd4e51845989e9afbebce63",
+    "zone80/data/gdt/arm_forestground.rvmat": "179f02dc9b0d680be2793c7d0a2a71d75d7a9379749b525032415905c1c35304",
+    "zone80/data/gdt/arm_icesurface.rvmat": "9c04eeb93975fc570ef53b5ef276e776c204434415cefaa27fb9644a23ca0c0d",
+    "zone80/data/gdt/arm_oceanground.rvmat": "4da08b9f52a985a483882cfec0df36cc9a06c4ef50944ace981e381d4cecf940",
+    "zone80/data/gdt/arm_riverground.rvmat": "7176bfe33b99b69389259b059bc5d3a6889ee0cb91860f6934da81bacd511fc1",
+    "zone80/data/gdt/arm_screesurface.rvmat": "23b05d8ce3d6973481b3d810f15ed46e5ab10bce3b7f343517e9408be0b124c8",
+    "zone80/data/gdt/layers.cfg": "9e80aa02acb4380b5579355794476dcc104b74c26e0b40fdb5710931d13d2753",
+    "zone80/data/gdt/zone80_ice_co.paa": "1a4104498558b42d7b11c2ce7bbdc3a281368086ee43d4d9b7848dfe526208d7",
+    "zone80/data/gdt/zone80_ice_nopx.paa": "02b7cc77a0529a59744e4730995ef8ce802763a9e6081161a93a11b0d67b47c0"
+  },
+  "game_height_sha256": "6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",
+  "layer_installation": "BLOCKED_NEEDS_SCOPED_P_WRITE",
+  "legend_present": true,
+  "local_manifest_sha256": "2a57c06fc59f44167941b82f1ba793017e4f75696ba9095807548bf597da6de4",
+  "mapframe_origin_m": [
+    200000,
+    0
+  ],
+  "materials": 11,
+  "native_base_rvmat": 11,
+  "native_dll_sha256": "55105af5154454351ebb204d6c97c8197e198187d6fccb9a00fbf4f33d4fd728",
+  "native_nuget_sha256": "71d397da9182d5df488ed5a47050313320b1dcf89b11a6abfdd3ab1fc0e12ca5",
+  "native_project_sha256": "ba822e7a26bb5124c9cc4fc3936d5143d50a55de561b95aabccd18373ae4493f",
+  "native_source_sha256": "589129fc1d1c95ce0caba746d47071aa394675d7a7e084eee9697ceade064641",
+  "native_tb_import": "NOT_RUN",
+  "native_tb_launch": "EXITED_BEFORE_READY",
+  "native_tb_mapframe": "NOT_RUN",
+  "p_drive_zone80_absent": true,
+  "p_write_authorized": false,
+  "pair_identity": "5c32d1aa78dc6c26db06980e8e57facd99d943dd1dd3102b76f1c7d77a5a3e7a",
+  "placement": false,
+  "production_release": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "raster_bpw": {
+    "lower_left": [
+      240960,
+      30720
+    ],
+    "pixel_center_first": [
+      240965,
+      40955
+    ],
+    "pixel_m": 10
+  },
+  "schema_version": 1,
+  "sector_offset_m": [
+    40960,
+    30720
+  ],
+  "sector_origin_m": [
+    240960,
+    30720
+  ],
+  "sector_size_m": 10240,
+  "source_manifest_sha256": "c587f3529c29d9a5101731752d32d1f7c3b85ff2523d6f262d83fbc19b5df1d5",
+  "status": "NATIVE_TB_MATERIAL_AND_ASC_EXPORT",
+  "texture_layer_m": 80,
+  "texture_scale": 20,
+  "worker_checkpoint_sha256": "0f0a989f8d572695a4c05c981e55352d31d644af25edd91761eea07e6fbdbbfb",
+  "worker_entry_sha256": "0a4f322bd38df70e805a9e01dfce0e18b3394730362ebf83a4959c05939c553f",
+  "working_folder": "S04_03/S04_03_TB_v04/prepared",
+  "world_size_m": 81920,
+  "wrp": false
+}

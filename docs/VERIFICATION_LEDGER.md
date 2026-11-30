@@ -328,3 +328,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11 — first-sector assembled handoff
 
 [Actual assembled native handoff](automation/S04_03_V04_SECTOR_HANDOFF.md): 11 files plus manifest, lossless ASC/BMP conversion, repeat SKIP. Exact pair/master/legacy preserved. Two base RVMAT and Mapframe registration pending; TB import/placement/game NOT RUN.
+
+## 30.11 — native TB input package
+
+[Actual native input export](automation/S04_03_V04_TB_INPUTS.md): 19 files, all 11 base RVMAT and exact texture bindings, native ASC max 0.005021m delta, BMP/BPW. TB process exited before ready; import/Mapframe NOT RUN; P:/zone80 absent, no write. Existing pair preserved.

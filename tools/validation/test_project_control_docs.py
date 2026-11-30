@@ -202,7 +202,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
         import hashlib
         runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
-        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_sector_handoff_entry_sha256"))
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_tb_inputs_entry_sha256"))
         self.assertEqual(field("worker_current_code_sha256"), "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a")
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
@@ -609,6 +609,24 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertFalse(m[k])
         w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
         self.assertEqual(hashlib.sha256((w/"v04_sector_handoff.py").read_bytes()).hexdigest(),m["module_sha256"])
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
+    def test_native_tb_inputs_not_editor_acceptance(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.tb-inputs.review.json"
+        m=json.loads(p.read_bytes())
+        self.assertEqual(len(m["files"]),19)
+        self.assertEqual(m["native_base_rvmat"],11)
+        self.assertTrue(m["exact_texture_references"])
+        self.assertEqual(m["sector_origin_m"],[240960,30720])
+        self.assertLess(m["asc_max_float32_delta_m"],0.01)
+        self.assertEqual(m["native_tb_import"],"NOT_RUN")
+        self.assertEqual(m["native_tb_mapframe"],"NOT_RUN")
+        self.assertFalse(m["p_write_authorized"] or m["approved_for_generation"] or m["production_release"])
+        w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
+        self.assertEqual(hashlib.sha256((w/"v04_tb_checkpoint.py").read_bytes()).hexdigest(),m["worker_checkpoint_sha256"])
+        self.assertEqual(hashlib.sha256((w/"tb-native-handoff/Program.cs").read_bytes()).hexdigest(),m["native_source_sha256"])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
     def test_history_not_silently_rewritten(self):
