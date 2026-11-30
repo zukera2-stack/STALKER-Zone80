@@ -5,9 +5,9 @@ Keep earlier measured receipts immutable. Only native renderer and reviewed buil
 import hashlib, json, re, sys, struct, collections, zlib
 from pathlib import Path
 # New v04 input migration is a mode of this Worker entrypoint, not another scheduler.
-if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1]=="--prepare-v04":
+if __name__=="__main__" and len(sys.argv)>1 and sys.argv[1] in ("--prepare-v04","--render-v04-natural"):
     from v04_migration import main as migration_main
-    raise SystemExit(migration_main(sys.argv[2:]))
+    raise SystemExit(migration_main(sys.argv[2:],render=sys.argv[1]=="--render-v04-natural"))
 import production_resume as worker
 import source_cache_run as cache
 import stage1_geodata as gis
@@ -18,35 +18,7 @@ ROOT=worker.ROOT
 D=ROOT/"osm-current"
 RAW_SHA="9a2dadfff721dc236d48ded1a88a569aeec1e69ae8775f29a6def3ccd0221db3"
 def need(ok,msg):worker.need(ok,msg)
-def png_rgba(p):
-    data=p.read_bytes();need(data[:8]==b"\x89PNG\r\n\x1a\n","PNG signature");off=8;chunks=[];seen=False;done=False
-    while off<len(data):
-        size=struct.unpack_from(">I",data,off)[0];t=data[off+4:off+8];payload=data[off+8:off+8+size]
-        need(off+12+size<=len(data) and zlib.crc32(t+payload)&0xffffffff==struct.unpack_from(">I",data,off+8+size)[0],"PNG CRC")
-        if t==b"IHDR":
-            need(not seen and struct.unpack(">IIBBBBB",payload)==(N,N,8,6,0,0,0),"PNG format");seen=True
-        elif t==b"IDAT":chunks.append(payload)
-        elif t==b"IEND":done=True;break
-        off+=12+size
-    need(seen and done and chunks,"PNG chunks")
-    raw=zlib.decompress(b"".join(chunks));stride=N*4
-    need(len(raw)==N*(stride+1),"PNG decoded size")
-    prev=bytearray(stride);out=bytearray()
-    for y in range(N):
-        f=raw[y*(stride+1)];row=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)])
-        need(f in range(5),"PNG filter")
-        for i in range(stride):
-            a=row[i-4] if i>=4 else 0;b=prev[i];c=prev[i-4] if i>=4 else 0
-            if f==1:v=a
-            elif f==2:v=b
-            elif f==3:v=(a+b)//2
-            elif f==4:
-                p=a+b-c;pa,pb,pc=abs(p-a),abs(p-b),abs(p-c)
-                v=a if pa<=pb and pa<=pc else b if pb<=pc else c
-            else:v=0
-            row[i]=(row[i]+v)&255
-        out.extend(row);prev=row
-    return bytes(out)
+from v04_natural_qc import png_rgba
 
 N=1024
 RENDER=ROOT/"native-render"

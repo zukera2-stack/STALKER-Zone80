@@ -34,3 +34,7 @@
 ## 30.11.2026 — real first-sector input migration
 
 [Worker migration review](S04_03_WORKER_V04_MIGRATION.md) PASS: existing Worker and native renderer accept exact v04 input on S04_03, separate identity, no rendering or new map. Next bounded first-sector native layer generation with explicit authorization and separate checkpoints. Existing CC03 and last-good preserved.
+
+## 30.11.2026 — actual S04_03 natural mask candidate
+
+[Native v04 render](S04_03_V04_NATURAL_RENDER.md) PASS, existing Worker/Job Object, distinct checkpoint. Natural-only layer generated; no object placement, full geography or production promotion. Next road/hydrography admission and native geometry review on same sector, then remaining authorized layers.

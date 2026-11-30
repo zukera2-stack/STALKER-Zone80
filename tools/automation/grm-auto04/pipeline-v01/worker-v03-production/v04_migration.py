@@ -59,10 +59,12 @@ def native_input(g,kind,name,digest):
     a=base/r["attempt"]
     need(g.tree(a/"output")==r["files"] and r["files"][name]==digest and sha(a/"execution.json")==r["execution_sha256"],"native input receipt")
     return pinned(a/"output"/name,digest)
-def prepare(profile,model,dll,output):
+def prepare(profile,model,dll,output,render=False):
     need(sys.platform=="win32","local Windows only")
     output=output.resolve()
-    need(output.parent==REVIEW.resolve() and output.name.startswith("prepared-") and not output.exists(),"fresh own migration output")
+    root=REVIEW.parent/"worker-v04-natural-review" if render else REVIEW
+    need(output.parent==root.resolve() and re.fullmatch(r"attempt-[0-9a-f]{32}",output.name) is not None if render else output.parent==root.resolve() and output.name.startswith("prepared-"),"own output scope")
+    need(not output.exists(),"fresh own migration output")
     need(all(not(p.stat().st_file_attributes&0x400) for p in output.parents if p.exists()),"reparse point")
     profile=pinned(profile.resolve(),PROFILE_SHA);model=pinned(model.resolve(),MODEL_SHA);dll=dll.resolve()
     cfg=REPO/"configs/grm"
@@ -70,9 +72,16 @@ def prepare(profile,model,dll,output):
     s=load(pinned(cfg/"zone80-v04-owned-ice.staged-world-fixture.review.json",STAGED_SHA))
     c=load(pinned(cfg/"zone80-v04-owned-ice.patch-closure.review.json",PATCH_SHA))
     exact_review(m,s,c)
-    need(dll==REVIEW/"bin/Debug/net11.0/NativeRender.dll","exact isolated executable")
-    pin=HERE/"native-render/v04-review-runtime-pins.json";r=load(pin)
-    need(r["approved_for_generation"] is False and sha(HERE/"native-render/Program.cs")==r["source_sha256"],"renderer source gate")
+    need(dll==root/"bin/Debug/net11.0/NativeRender.dll","exact isolated executable")
+    pin=HERE/"native-render"/("v04-natural-runtime-pins.json" if render else "v04-review-runtime-pins.json");r=load(pin)
+    # Historical input-only DLL still tied to its isolated source, not a later C# revision.
+    need(r["approved_for_generation"] is False and sha(root/"Program.cs")==r["source_sha256"],"renderer source gate")
+    if render:
+        need(sha(HERE/"native-render/Program.cs")==r["source_sha256"],"tracked render source")
+        mig=load(pinned(cfg/"zone80-v04-owned-ice.worker-migration.review.json","246a19948965c1d8272bd82e1a4f7c6cf220b913ccbeab53a42538d18089b79c"))
+        actual=load(pinned(REVIEW/"prepared-01/migration.json","22c024350cc96f098ed30176900310d0d928c910c5f4040346d74e68db184a24"))
+        need(mig["identity"]==actual["identity"] and actual["generation"]=="NOT_RUN" and actual["approved_for_generation"] is False,"migration predecessor")
+        need(sha(REVIEW/"prepared-01/native-inputs/result.json")==actual["native_result_sha256"],"migration native evidence")
     need({f.name:sha(f) for f in dll.parent.iterdir() if f.is_file()}==r["files"],"renderer runtime pins")
     for n,h in LEGACY_PINS.items():pinned(OLD/n,h)
     # Import the exact existing deployed Worker with its own helper closure.
@@ -112,6 +121,9 @@ def prepare(profile,model,dll,output):
         ident=identity(id_inputs)
         need(ident!=load(OLD/"native-render-current.json")["native_render"]["identity"],"legacy identity collision")
         need(g.available_ram()>=4*1024**3,"RAM preflight")
+        if render:
+            from v04_natural_qc import execute
+            return execute(worker,root,output,dll,profile,model,osm,h,sat,id_inputs,r,actual)
         output.mkdir()
         argv=[str(worker.DOTNET),str(dll),"--prepare-v04-inputs",str(profile),str(model),str(osm),str(h),str(sat),str(output/"native-inputs")]
         worker.stopped()
@@ -128,13 +140,13 @@ def prepare(profile,model,dll,output):
         # Unique immutable receipt; never update v03 pointers.
         with (output/"migration.json").open("x",encoding="utf-8",newline="\n") as f:json.dump(receipt,f,indent=2,sort_keys=True);f.write("\n")
         return receipt
-def main(argv=None):
+def main(argv=None,render=False):
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--profile",type=Path,required=True)
     a.add_argument("--modelinfo",type=Path,required=True)
     a.add_argument("--native",type=Path,required=True)
     a.add_argument("--output",type=Path,required=True)
     v=a.parse_args(argv)
-    try:print(json.dumps(prepare(v.profile,v.modelinfo,v.native,v.output),indent=2));return 0
+    try:print(json.dumps(prepare(v.profile,v.modelinfo,v.native,v.output,render=render),indent=2));return 0
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError) as e:
         print("BLOCKED:",e,file=sys.stderr);return 2

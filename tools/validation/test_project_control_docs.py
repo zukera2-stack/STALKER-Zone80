@@ -202,7 +202,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertRegex(field(key), r"^[0-9a-f]{64}$")
         import hashlib
         runner = ROOT / "tools/automation/grm-auto04/pipeline-v01/worker-v03-production/modern_run.py"
-        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_migration_entry_sha256"))
+        self.assertEqual(hashlib.sha256(runner.read_bytes()).hexdigest(), field("worker_v04_natural_entry_sha256"))
         self.assertEqual(field("worker_current_code_sha256"), "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a")
         self.assertIn("feat/zpb-prop-001", read("docs/HANDOFF.md"))
         self.assertIn("edf2d7e980b45091f74f7190980ddec7ff8e09e6", read("docs/HANDOFF.md"))
@@ -396,8 +396,35 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             gate.exact_review(dict(mission,approved_for_generation=True),staged,patch)
         with self.assertRaises(ValueError):
             gate.exact_review(dict(mission,surface_samples_pass=0),staged,patch)
-        self.assertEqual(hashlib.sha256((worker/"v04_migration.py").read_bytes()).hexdigest(),m["identity_inputs"]["gate"])
-        self.assertEqual(hashlib.sha256((worker/"modern_run.py").read_bytes()).hexdigest(),m["identity_inputs"]["entry"])
+        # Historical measured input-only implementation is pinned in the prior commit.
+        self.assertEqual(m["identity_inputs"]["gate"],"a6d51c7d77b3a22028cb5cae9de471def5929b493842dd47f582d723efa02a85")
+        self.assertEqual(m["identity_inputs"]["entry"],"7e0c08c0265a91ddac42b8cfa9aa19a9890c7fff091c159fad57f8b84927e9c9")
+
+    def test_v04_natural_candidate_is_separate_and_review_only(self):
+        import json
+        import hashlib
+        path = ROOT / "configs/grm/zone80-v04-owned-ice.natural-render.review.json"
+        m = json.loads(path.read_bytes())
+        self.assertEqual(m["status"],"PASS_V04_NATIVE_NATURAL_CANDIDATE")
+        self.assertFalse(m["approved_for_generation"])
+        self.assertFalse(m["production_release"])
+        self.assertFalse(m["placement"])
+        self.assertFalse(m["full_geography"])
+        self.assertEqual(m["qc"]["pixels"],1048576)
+        self.assertEqual(sum(m["qc"]["colors"].values()),1048576)
+        self.assertEqual(len(m["qc"]["colors"]),5)
+        self.assertTrue(m["qc"]["opaque"])
+        self.assertEqual(m["qc"]["native_builders"],24)
+        self.assertEqual(m["differing_v03_pixels"],1)
+        self.assertEqual(m["execution"]["job_limit_bytes"],4*1024**3)
+        self.assertTrue(m["execution"]["job_absent"])
+        self.assertEqual(m["duplicate_attempt"],"REJECTED_BEFORE_OUTPUT")
+        self.assertTrue(m["legacy_unchanged"])
+        self.assertNotEqual(m["identity"],m["identity_inputs"]["migration_identity"])
+        self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+        worker=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production"
+        for file,key in (("modern_run.py","entry"),("v04_migration.py","gate"),("v04_natural_qc.py","qc_source"),("native-render/v04-natural-runtime-pins.json","runtime")):
+            self.assertEqual(hashlib.sha256((worker/file).read_bytes()).hexdigest(),m["identity_inputs"][key])
 
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.

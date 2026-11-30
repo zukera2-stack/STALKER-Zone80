@@ -292,3 +292,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — real S04_03 v04 input migration
 
 [Actual Worker input migration](automation/S04_03_WORKER_V04_MIGRATION.md): existing entrypoint and native parser, separate identity, 4 originals/9 rasters, 323 admitted natural roots, 10 legacy pins unchanged, wrong-profile and overwrite rejected. [Review manifest](../configs/grm/zone80-v04-owned-ice.worker-migration.review.json). Native generation/placement NOT RUN.
+
+## 30.11.2026 — S04_03 native v04 natural mask
+
+[Actual bounded natural candidate](automation/S04_03_V04_NATURAL_RENDER.md): 24 native builders, 1,048,576 opaque reviewed pixels, 5 colors, no ice, exact GM source/PNG parity, one changed pixel versus historical v03. Existing Job Object 4 GiB cap, exit0, no descendants, candidate pointer only, duplicate rejected, 10 legacy pins unchanged. [Manifest](../configs/grm/zone80-v04-owned-ice.natural-render.review.json). No full production release or placement.
