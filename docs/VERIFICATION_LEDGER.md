@@ -308,3 +308,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11 — native game height candidate
 
 [Actual separate game-copy review](automation/S04_03_V04_GAME_HEIGHT.md): D09 amended by owner; 262144 finite heights, 226 lowered, immutable GM master, independent delta-QC PASS. Two native lakes from nine contours; PARTIAL, no combined mask. Initial exact area equality wrapper rejected; retained output independently reviewed, no rerender. [Manifest](../configs/grm/zone80-v04-owned-ice.game-height.review.json).
+
+## 30.11 — native lake eligibility and paired natural-water candidate
+
+[Actual pair](automation/S04_03_V04_NATURAL_WATER_PAIR.md): 2/2 eligible lakes, 7 fail native inset; repeat game height hash differs. Combined 364 roots, 24 builders, 1024² opaque six colors, 26136 water pixels, same-run game height (226 lowered, boundary unchanged), independent delta/PNG parity PASS. [Eligibility](../configs/grm/zone80-v04-owned-ice.lake-eligibility.review.json), [pair](../configs/grm/zone80-v04-owned-ice.natural-water-paired.review.json). Road, small waters, seams/visual and Worker production deployment unresolved.

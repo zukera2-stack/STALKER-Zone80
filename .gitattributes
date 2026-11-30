@@ -13,3 +13,6 @@ tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/roa
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/water-qc-review.patch text eol=lf
 
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/game-height-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/lake-eligibility-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/natural-water-paired-review.patch text eol=lf

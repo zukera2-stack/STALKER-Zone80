@@ -50,3 +50,7 @@
 ## 30.11 — owner-approved separate game height copy
 
 [D09](../PROJECT_DECISIONS.md) now distinguishes geographic master and native GRM game derivative. [Actual first candidate](S04_03_V04_GAME_HEIGHT.md): immutable original, 226 changed cells, 2 detected lakes from 9 contours. Resolve lake coverage before combined mask; roads remain blocked. No mass production or placement.
+
+## 30.11 — paired natural/water candidate
+
+[Native pair](S04_03_V04_NATURAL_WATER_PAIR.md) PASS within admitted scope. 2/2 eligible lakes, 7 small contours unresolved; no road admission. Same-run game height/mask checkpoint, independent delta/PNG checks, master immutable. Integrate pair recovery into existing Worker and continue independent vegetation contract review; no real placement or release.

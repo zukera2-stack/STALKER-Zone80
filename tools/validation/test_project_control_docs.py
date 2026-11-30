@@ -488,6 +488,42 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn(hashlib.sha256(path.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
         self.assertIn("игровую копию высот",read("docs/PROJECT_DECISIONS.md"))
 
+    def test_native_lake_eligibility_and_same_attempt_pair(self):
+        import json
+        import hashlib
+        ep = ROOT / "configs/grm/zone80-v04-owned-ice.lake-eligibility.review.json"
+        cp = ROOT / "configs/grm/zone80-v04-owned-ice.natural-water-paired.review.json"
+        e = json.loads(ep.read_bytes())
+        c = json.loads(cp.read_bytes())
+        q=e["lakeEligibility"]
+        self.assertEqual((q["total"],q["rejected_area"],q["rejected_inset"],q["eligible"],q["eligible_matched"]),(9,0,7,2,2))
+        self.assertEqual(q["eligible_unmatched"],0)
+        self.assertFalse(e["rerun_game_hash_equal"])
+        self.assertEqual(c["lake_eligibility_receipt_sha256"],e["receipt_sha256"])
+        self.assertEqual(c["combined_roots"],364)
+        self.assertEqual(len(c["builder_calls"]),24)
+        self.assertEqual(sum(c["colors"].values()),1048576)
+        self.assertEqual(c["colors"]["173,216,230"],c["water_pixels"])
+        self.assertEqual(c["native_lakes"],2)
+        self.assertEqual(c["unrepresented_lake_contours"],7)
+        self.assertEqual(c["changed_cells"],226)
+        self.assertEqual(c["boundary_changed_cells"],0)
+        self.assertEqual(c["files"]["game-height.f32"],c["game_sha256"])
+        self.assertEqual(c["files"]["idmap.rgba"],c["idmap_sha256"])
+        self.assertNotEqual(c["game_sha256"],c["master_sha256"])
+        self.assertEqual(c["independent_delta_qc"],"PASS")
+        self.assertEqual(c["png_rgba_parity"],"PASS")
+        self.assertFalse(c["production_release"])
+        self.assertFalse(c["approved_for_generation"])
+        self.assertFalse(c["placement"])
+        self.assertTrue(c["legacy_unchanged"] and c["natural_unchanged"] and c["existing_game_height_unchanged"])
+        for p,m,name in ((ep,e,"lake-eligibility-review.patch"),(cp,c,"natural-water-paired-review.patch")):
+            self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+            patch=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"/name
+            self.assertEqual(hashlib.sha256(patch.read_bytes()).hexdigest(),m["review_patch_sha256"])
+        ident={"master":c["master_sha256"],"game":c["game_sha256"],"mask":c["idmap_sha256"],"satellite":c["satmap_sha256"],"input":c["combined_input_sha256"],"runtime":c["native_dll_sha256"]}
+        self.assertEqual(hashlib.sha256(json.dumps(ident,sort_keys=True,separators=(",",":")).encode()).hexdigest(),c["pair_identity"])
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

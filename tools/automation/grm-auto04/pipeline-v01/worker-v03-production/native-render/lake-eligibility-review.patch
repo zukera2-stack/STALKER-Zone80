@@ -1,0 +1,22 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -36 +36 @@
+- bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-game-height";
++ bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-lake-eligibility";
+@@ -330,0 +331,3 @@
++   // Exact eligibility formula from pinned native DigLakes; diagnostic only.
++   const double minArea=351.5625,minInsetArea=87.890625;
++   var eligibility=lake.Select(p=>new{Polygon=p,Area=p.Area,Inset=p.Offset(-area.GridCellSize).Sum(x=>x.Area)}).ToArray();
+@@ -331,0 +335,5 @@
++   var eligible=eligibility.Where(p=>p.Area>=minArea&&p.Inset>=minInsetArea).ToArray();
++   int matched=eligible.Count(p=>derived.Lakes.Any(l=>l.TerrainPolygon.Shell.Any(q=>p.Polygon.ContainsRaw(q))));
++   int matchesRejected=eligibility.Count(p=>(p.Area<minArea||p.Inset<minInsetArea)&&derived.Lakes.Any(l=>l.TerrainPolygon.Shell.Any(q=>p.Polygon.ContainsRaw(q))));
++   var lakeEligibility=new {total=eligibility.Length,minimum_area_m2=minArea,minimum_inset_area_m2=minInsetArea,inset_m=area.GridCellSize,rejected_area=eligibility.Count(p=>p.Area<minArea),rejected_inset=eligibility.Count(p=>p.Area>=minArea&&p.Inset<minInsetArea),eligible=eligible.Length,eligible_matched=matched,eligible_unmatched=eligible.Length-matched,rejected_matched=matchesRejected,detected_polygons=derived.Lakes.Count};
++
+@@ -344,2 +352,2 @@
+-   var adaptation=new{source="GM_IMMUTABLE_MASTER",derivative="GRM_NATIVE_GAME_COPY",master_sha256=heightHash,game_sha256=Digest(adapted),cells=512*512,changed_cells=changed,raised_cells=raised,lowered_cells=lowered,max_raise_m=maxRaise,max_lower_m=maxLower,mean_abs_changed_m=sum/changed,native_detected_lakes=derived.Lakes.Count,all_finite=true,master_bytes_unchanged=true,derivative_persisted=true,combined_mask="NOT_RUN",production_release=false};
+-   var result=new {adaptation,quality,status="GAME_HEIGHT_ADAPTATION_REVIEW_ONLY",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
++   var adaptation=new{source="GM_IMMUTABLE_MASTER",derivative="GRM_NATIVE_GAME_COPY",master_sha256=heightHash,game_sha256=Digest(adapted),cells=512*512,changed_cells=changed,raised_cells=raised,lowered_cells=lowered,max_raise_m=maxRaise,max_lower_m=maxLower,mean_abs_changed_m=sum/changed,native_detected_lakes=derived.Lakes.Count,all_finite=true,master_bytes_unchanged=true,derivative_persisted=false,combined_mask="NOT_RUN",production_release=false};
++   var result=new {lakeEligibility,adaptation,quality,status="LAKE_ELIGIBILITY_REVIEW_ONLY",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
+@@ -347 +354,0 @@
+-   using(var f=new FileStream(Path.Combine(output,"game-height.f32"),FileMode.CreateNew))f.Write(adapted);
