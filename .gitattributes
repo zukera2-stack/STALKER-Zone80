@@ -19,3 +19,7 @@ tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/nat
 
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-geometry-review.patch text eol=lf
 tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-diagnostic-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-state-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-restore-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-geometry-repair-review.patch text eol=lf

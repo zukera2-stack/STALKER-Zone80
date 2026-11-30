@@ -565,6 +565,32 @@ class ProjectControlDocumentsTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256((w/name).read_bytes()).hexdigest(),m[key])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
+    def test_native_state_restore_and_repair_review(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.native-state-repair.review.json"
+        m=json.loads(p.read_bytes())
+        v=m["persisted"]
+        self.assertTrue(v["native_writeback_exact"] and v["no_elevation_rebuild"] and v["restored_same_grid_reference"])
+        self.assertEqual(v,m["restore_receipt"]["persisted"])
+        self.assertEqual(v["final_changed_cells"],3844)
+        self.assertEqual(v["boundary_changed_cells"],24)
+        self.assertEqual(m["restore_receipt"]["failed_native_read"]["exit_code_observed"],2)
+        self.assertEqual(m["restore_receipt"]["total_unresolved"],3)
+        self.assertEqual((m["total_invalid"],m["total_repaired"],m["total_unresolved"]),(3,3,0))
+        self.assertEqual(sum(z["polygons"] for z in m["zones"].values()),473)
+        self.assertEqual(sum(z["invalid"]+z["outside"] for z in m["zones"].values()),0)
+        self.assertTrue(all(z["max_area_delta_m2"]==0 for z in m["repairs"].values()))
+        self.assertEqual(m["combined_mask_status"],"NOT_RUN_ON_FINAL_GRID")
+        self.assertEqual(m["boundary_status"],"BLOCKED_24_CHANGED_EDGE_CELLS_SEAMS_NOT_RUN")
+        for k in ("approved_for_generation","production_release","placement","rendered","geometry_exported","geometry_state_persisted","same_attempt_attachment"):
+            self.assertFalse(m[k])
+        self.assertTrue(m["pair_unchanged"] and m["legacy_unchanged"])
+        w=ROOT/"tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render"
+        for name,h in m["patches"].items():
+            self.assertEqual(hashlib.sha256((w/name).read_bytes()).hexdigest(),h)
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

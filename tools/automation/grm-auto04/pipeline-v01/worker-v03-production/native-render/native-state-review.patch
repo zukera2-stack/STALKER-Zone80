@@ -1,0 +1,77 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -11,0 +12 @@
++using GameRealisticMap.IO;
+@@ -38 +39 @@
+- bool combinedV04=args.Length==7&&args[0]=="--diagnose-v04-vegetation-geometry";
++ bool combinedV04=args.Length==7&&args[0]=="--review-v04-native-state";
+@@ -165 +166 @@
+-  ctx.SetData(new RawElevationData(grid));ctx.SetData(new ElevationData(grid));
++  ctx.SetData(new RawElevationData(grid));if(!combinedV04)ctx.SetData(new ElevationData(grid));
+@@ -199,0 +201,50 @@
++   // Native invalid-input route invokes GRM MakePolygon, not a custom repair algorithm.
++   bool Valid(TerrainPolygon p)=>p.AsPolygon.IsValid&&double.IsFinite(p.Area)&&p.Area>0;
++   bool Bounded(TerrainPolygon p)=>p.MinPoint.X>=-.1f&&p.MinPoint.Y>=-.1f&&p.MaxPoint.X<=10240.1f&&p.MaxPoint.Y<=10240.1f;
++   var repairs=new Dictionary<string,object>();
++   int failed=0,totalFixed=0,totalInvalid=0;
++   foreach(var layer in zones){
++    int invalid=0,fixedCount=0,parts=0,unresolved=0;double maxAreaDelta=0,totalAreaDelta=0;
++    foreach(var p in layer.Value.Where(p=>!Valid(p))){
++     invalid++;totalInvalid++;
++     var fixedPolys=TerrainPolygon.FromPolygon(p.AsPolygon,c=>new TerrainPoint((float)c.X,(float)c.Y)).ToList();
++     var delta=Math.Abs(fixedPolys.Sum(x=>x.Area)-p.Area);
++     maxAreaDelta=Math.Max(maxAreaDelta,delta);totalAreaDelta+=delta;
++     // Review tolerance only: no empty output, invalid output, or large area change.
++     if(fixedPolys.Count==0||fixedPolys.Any(x=>!Valid(x)||!Bounded(x))||!double.IsFinite(delta)||delta>Math.Max(1,Math.Abs(p.Area)*.001)){unresolved++;failed++;continue;}
++     fixedCount++;totalFixed++;parts+=fixedPolys.Count;
++    }
++    repairs[layer.Key]=new{invalid_input=invalid,repaired=fixedCount,unresolved,output_parts=parts,max_area_delta_m2=maxAreaDelta,total_area_delta_m2=totalAreaDelta};
++   }
++   Check(GridHash()==before,"repair diagnostics must not modify game grid");
++   var intermediateHash=GridHash();
++   // Invoke final native solver, rather than passing intermediate grid off as ElevationData.
++   var final=await ctx.GetDataAsync<ElevationData>();
++   byte[] Bytes(ElevationGrid x){using var mem=new MemoryStream();using(var wr=new BinaryWriter(mem,System.Text.Encoding.UTF8,true)){for(int y=0;y<512;y++)for(int x0=0;x0<512;x0++)wr.Write(x[x0,y]);}return mem.ToArray();}
++   var finalBytes=Bytes(final.Elevation);
++   int changes=0,edge=0;double maxDelta=0;
++   for(int y=0;y<512;y++)for(int x=0;x<512;x++){int i=4*(y*512+x);float a=BitConverter.ToSingle(h,i),b=BitConverter.ToSingle(finalBytes,i);Check(float.IsFinite(a)&&float.IsFinite(b),"finite final grid");double d=(double)b-a;if(d!=0){changes++;if(x==0||x==511||y==0||y==511)edge++;maxDelta=Math.Max(maxDelta,Math.Abs(d));}}
++   var finalHash=Hash(finalBytes);
++   // Native serialization contract. Package adapter only provides local streams with an exact allowlist.
++   Directory.CreateDirectory(args[5]);
++   var package=new StatePackage(args[5]);
++   var native=new BuildersCatalog(assets,new DenySources());
++   var elevationSerializer=(IDataSerializer<ElevationData>)native.Get<ElevationData>();
++   var lakeSerializer=(IDataSerializer<ElevationWithLakesData>)native.Get<ElevationWithLakesData>();
++   await elevationSerializer.Write(package,final);
++   await lakeSerializer.Write(package,gameLakeData!);
++   var restoreGuard=new LocalCatalog(native);
++   var restored=new BuildContext(restoreGuard,new NoProgress(),area,filtered,new MapProcessingOptions(10),new MemoryHugeImageStorage());
++   bool gridEqual,lakesEqual,restoredRef;int restoredBuilders;
++   try{
++    var readElevation=await elevationSerializer.Read(package,restored);
++    restored.SetData(readElevation);
++    var readLakes=await lakeSerializer.Read(package,restored);
++    restored.SetData(readLakes);
++    gridEqual=Hash(Bytes(readElevation.Elevation))==finalHash;
++    restoredRef=ReferenceEquals(readLakes.Elevation,readElevation.Elevation);
++    lakesEqual=readLakes.Lakes.Count==gameLakeData!.Lakes.Count&&readLakes.Lakes.Zip(gameLakeData.Lakes).All(x=>x.First.BorderElevation.Equals(x.Second.BorderElevation)&&x.First.WaterElevation.Equals(x.Second.WaterElevation)&&x.First.TerrainPolygon.Equals(x.Second.TerrainPolygon));
++    restoredBuilders=restoreGuard.Calls.Values.Sum();
++   }finally{restored.DisposeHugeImages();}
++   var persisted=new{elevation_sha256=Hash(File.ReadAllBytes(Path.Combine(args[5],"Elevation.ddc"))),lake_state_sha256=Hash(File.ReadAllBytes(Path.Combine(args[5],"LakesElevation.json"))),final_height_sha256=finalHash,intermediate_height_sha256=intermediateHash,final_changed_cells=changes,boundary_changed_cells=edge,max_absolute_delta_m=maxDelta,grid_roundtrip_exact=gridEqual,lake_roundtrip_equal=lakesEqual,restored_same_grid_reference=restoredRef,restore_builder_calls=restoredBuilders,local_native_state_only=true};
++
+@@ -201 +252 @@
+-   var vegetationResult=new{status="V04_VEGETATION_GEOMETRY_DIAGNOSTIC_ONLY",water_counts=new{lake_contours=actualLakes,paths=actualPaths,polygons=actualWaterPolygons},water_counts_match_prior=actualLakes==9&&actualPaths==12&&actualWaterPolygons==12,approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="NOT_RUN"};
++   var vegetationResult=new{status="V04_NATIVE_STATE_REPAIR_REVIEW_ONLY",repairs,total_invalid=totalInvalid,total_repaired=totalFixed,total_unresolved=failed,persisted,water_counts=new{lake_contours=actualLakes,paths=actualPaths,polygons=actualWaterPolygons},water_counts_match_prior=actualLakes==9&&actualPaths==12&&actualWaterPolygons==12,approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="RUN_REVIEW_ONLY"};
+@@ -271 +322 @@
+- static readonly HashSet<string> Allowed=new(){"CategoryAreaData","OceanData","CoastlineData","OrchardData","VineyardData","ForestData","MeadowsData","FarmlandsData","IceSurfaceData","SandSurfacesData","GrassData","WatercoursesData","ElevationWithLakesData","ScreeData","RocksData","AsphaltData","RoadsData","RailwaysData","BuildingsData","LakesData","AerowaysData","AirportData","CutlinesData","ScrubData","ForestEdgeData","ForestRadialData","ScrubRadialData"};
++ static readonly HashSet<string> Allowed=new(){"CategoryAreaData","OceanData","CoastlineData","OrchardData","VineyardData","ForestData","MeadowsData","FarmlandsData","IceSurfaceData","SandSurfacesData","GrassData","WatercoursesData","ElevationWithLakesData","ScreeData","RocksData","AsphaltData","RoadsData","RailwaysData","BuildingsData","LakesData","AerowaysData","AirportData","CutlinesData","ScrubData","ForestEdgeData","ForestRadialData","ScrubRadialData","ElevationData"};
+@@ -364,0 +416,9 @@
++
++sealed class StatePackage(string root):IPackageReader,IPackageWriter{
++ string PathFor(string name){
++  if(name!="Elevation.ddc"&&name!="LakesElevation.json")throw new InvalidDataException("native package path not allowed");
++  return Path.Combine(root,name);
++ }
++ public Stream CreateFile(string filename)=>new FileStream(PathFor(filename),FileMode.CreateNew,FileAccess.Write,FileShare.None);
++ public Stream ReadFile(string filename)=>new FileStream(PathFor(filename),FileMode.Open,FileAccess.Read,FileShare.Read);
++}
