@@ -631,6 +631,24 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((w/"tb-native-handoff/NuGet.Config").read_bytes()).hexdigest(),m["native_nuget_sha256"])
         self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
 
+    def test_tb_material_install_not_native_import(self):
+        import json
+        import hashlib
+        p=ROOT/"configs/grm/zone80-v04-owned-ice.tb-material-install.review.json"
+        m=json.loads(p.read_bytes())
+        self.assertEqual(m["file_count"],14)
+        self.assertEqual(len(m["files"]),14)
+        self.assertTrue(all(n.startswith("zone80/data/gdt/") for n in m["files"]))
+        self.assertEqual(m["stock_references_unchanged"],20)
+        self.assertEqual(m["common_files_unchanged"],2)
+        self.assertTrue(m["source_pair_unchanged"] and m["p_root_only_new_zone80"])
+        self.assertTrue(m["launch_observation"]["ready"])
+        self.assertFalse(m["launch_observation"]["own_foreground"])
+        self.assertFalse(m["production_release"] or m["approved_for_generation"] or m["placement"] or m["wrp"])
+        self.assertEqual(m["native_tb_import"],"NOT_RUN")
+        self.assertEqual(m["native_tb_save"],"NOT_RUN")
+        self.assertIn(hashlib.sha256(p.read_bytes()).hexdigest(),read("docs/PROJECT_STATE.yaml"))
+
     def test_history_not_silently_rewritten(self):
         # Old FAIL and later PASS must both remain visible.
         progress = read("docs/map/MAP_001_PROGRESS.md")

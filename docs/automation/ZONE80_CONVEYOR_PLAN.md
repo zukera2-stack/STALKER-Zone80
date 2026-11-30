@@ -74,3 +74,7 @@ Stop independent diagnostic variants. [First sector handoff](S04_03_V04_SECTOR_H
 ## 30.11 — native TB inputs ready
 
 [Native TB materials and elevation](S04_03_V04_TB_INPUTS.md): 19 files, stock GRM LayersCfgGenerator, unified sector offset. No new diagnostic map. Next scoped P installation and real TB import/save/visual.
+
+## 30.11 — native material installation
+
+[Scoped installation](S04_03_V04_TB_MATERIAL_INSTALL.md) PASS, editor ready but not foreground. Next activate own blank editor and native import/save/Mapframe/visual, no further P writes inferred.

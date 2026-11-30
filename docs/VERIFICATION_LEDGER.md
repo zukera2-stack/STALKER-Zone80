@@ -332,3 +332,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11 — native TB input package
 
 [Actual native input export](automation/S04_03_V04_TB_INPUTS.md): 19 files, all 11 base RVMAT and exact texture bindings, native ASC max 0.005021m delta, BMP/BPW. TB process exited before ready; import/Mapframe NOT RUN; P:/zone80 absent, no write. Existing pair preserved.
+
+## 30.11 — native material installation and editor readiness
+
+[Actual scoped install](automation/S04_03_V04_TB_MATERIAL_INSTALL.md): 14/14, 7753620 bytes, 20 referenced stock textures and two common files unchanged. Stable blank editor ready and independently alive, foreground false. Import/save/Mapframe/visual NOT RUN.
