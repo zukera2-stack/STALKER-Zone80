@@ -2,7 +2,7 @@
 Единственная точка входа; не журнал истории и не второе задание.
 
 ## Сначала прочитать
-1. [PROJECT_DECISIONS.md](docs/PROJECT_DECISIONS.md) — действующие решения владельца (D01–D11).
+1. [PROJECT_DECISIONS.md](docs/PROJECT_DECISIONS.md) — действующие решения владельца (D01–D12).
 2. [AGENTS.md](AGENTS.md) — правила и границы, включая иерархию наследования.
 3. [PROJECT_CONTROL.md](docs/PROJECT_CONTROL.md) — порядок работы.
 4. [PROJECT_STATE.yaml](docs/PROJECT_STATE.yaml), только current_package — текущий снимок, и верх [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42) — поручение и последние явные решения владельца. Сверить их; при противоречии остановить затронутую операцию, не выбирать старое задание. Новый пакет от актуального main, один PR; проверить фактический remote HEAD и локальный status, сохранить dirty checkout.
