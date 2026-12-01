@@ -359,7 +359,28 @@ current_package:
     controller: "mission-local review, selected admitted wetland only; corrected 3D polygon and native water wading eligibility; offline local AI probe, not full player/AI multiplayer integration"
     audio: "sound calls returned valid IDs; audible quality not assessed"
     prior_attempts: "Visual02 invalid capture regex, own game closed normally; Visual03 2D polygon error and invalid title-token invocation, exit0; both superseded by corrected Visual04"
-  next: "D12 native sea and bounded swamp locomotion/visual review PASS. Preserve RuntimeVisual04 and last-good; resolve watercourse orientation error and remaining slope edges, migrate Worker/profile/cache, regenerate full hydrology using patched GRM. Integrate reusable native swamp controller, test player/locality and subjective audio/material appearance; no production promotion."
+  native_sea_full_elevation_review:
+    status: "PASS scoped full elevation pipeline patch03; patch04 bank correction separately verified on solved grid"
+    local_result: "Zone80NativeWater03/NativePipelineReview02/result.json"
+    input: "pinned original GM height grid, 4096x4096; previously admitted civil water roots; one selected wetland"
+    native_builders: "LakesBuilder, WatercoursesBuilder, ElevationWithLakesBuilder, ElevationBuilder"
+    elapsed_s: 270.4422585
+    river_paths: 507
+    lake_polygons: 189
+    river_polygons: 366
+    stage1_water_contours: 107
+    negative_nodes: 13567
+    invalid_polygons: 0
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    pilot_depth_m: 0.44999695
+    candidate_sha256: "7f83d9b415f2cb4b8c0301d1daa0dcab518fa67bf0349fad7cd3e9d3d9d5e78c"
+    final_processor_edges_over_10pp: 33
+    complete_pipeline_adjacent_edges_over_10pp_vs_original_grid: 38387
+    original_grid_unchanged: true
+    failure_recovered: "first diagnostic build lacked MathNet.Numerics 4.15.0; fixed explicit reference and load preflight, rerun exit0"
+    limitations: "Patch03 only for full elevation run; patch04 tested separately. Raw-vs-final slope audit includes ordinary GRM excavation, not equivalent to final offset-only audit. No full revised renderer, WRP/PBO or runtime."
+  next: "D12: implement general native local water-level field for multiple admitted lakes/wetlands and coherent river regions; measure per-waterbody coverage and slope/terrain distortion against original and solved grids; resolve deterministic geometry counts and narrow channels; connect Worker profile/cache; run full native patch04+ successor pipeline and review before new build. Preserve last-good and tested water prototype; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
