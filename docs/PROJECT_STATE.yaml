@@ -299,25 +299,29 @@ current_package:
     original_unchanged: true
   native_sea_core:
     upstream_pin: "2aef2040836daa11a8a368bb0c7f9ecd8f405d65"
-    patch: "tools/grm/patches/zone80-native-sea-profile02.patch"
-    patch_sha256: "67a400c11833554ff89804190d006de4bbcc890a68ac35e3190205c66823e4ed"
-    core_dll_sha256: "831fd3edf9aa822e091f03b691d0c2d60e98fc6916e4d06756f8cab41bf76307"
-    tests: "9/9 PASS; standard ElevationBuilder opt-in, disabled unchanged, source/island/edge guard, bad config rejection"
-    review: "Zone80NativeWater03/NativeCoreReview02/result.json"
+    patch: "tools/grm/patches/zone80-native-sea-profile04.patch"
+    patch_sha256: "eab85f7f6c61f22c3010c389657490fd147c1443618170ebb1f25464dcb9f3f3"
+    core_dll_sha256: "7f170050140697d78511e7758afea22c8aedf49d249286c53a488fe49ec71214"
+    tests: "24/24 PASS, including two new no-original-vertex orientation cases and deep-bank smoothing"
+    review: "Zone80NativeWater03/NativeCoreReview05/result.json"
     grid_nodes: 16777216
     native_lake_polygons: 189
-    native_river_area_polygons: 24
-    linear_waterways: "BLOCKED upstream TerrainPath.KeepOrientation Unsupported edge case; 541 input way tags disabled for this area-only probe"
-    negative_nodes: 13586
+    native_river_polygons: 371
+    linear_waterways: "PASS 541 previously admitted source ways, 507 native paths; separate area/corridor geometry, no invalid polygons in native sea profile"
+    negative_nodes: 13581
     outside_negative_nodes: 0
     edge_negative_nodes: 0
     min_edge_height_m: 0.25
     pilot_depth_m: 0.44999695
-    max_slope_delta_percentage_points: 12.641677
-    edges_over_10pp: 33
-    dry_raised_nodes: 66788
-    candidate_sha256: "1c886d7610a5492b200cd5ceeb13764624a4e1f8f72d48d39b7a0077aa8c22e2"
-    runtime: "NOT RUN; no WRP/PBO build; Arma3 decorative pond suppression patch not compiled; Worker/profile activation not yet migrated"
+    max_slope_delta_percentage_points: 7.000001
+    edges_over_10pp: 0
+    dry_raised_nodes: 66843
+    wet_raised_nodes: 69
+    max_wet_raise_m: 1.1283356
+    bank_drying_nodes: 0
+    candidate_sha256: "de414679283713e684bef74c2dfa4436d1e2d1e1c0f74453b1835388dbfad96f"
+    runtime: "Review05 is native core on previously solved grid; no new renderer, WRP/PBO or runtime. Existing Build01/RuntimeVisual04 still last-good water prototype."
+    limitations: "Counts of river polygons varied across native runs (366–378); reproducibility not established. 20m terrain cannot represent narrow 4/10m water corridors conservatively. Only one wetland pilot has local shift; automatic multi-waterbody levels and broader OSM admission not implemented. Worker/profile/cache and Arma3 layer integration pending."
     baseline_unchanged: true
   native_sea_runtime:
     status: "PASS native inland sea water and oxygen in isolated area-only candidate; not release"
