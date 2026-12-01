@@ -319,7 +319,27 @@ current_package:
     candidate_sha256: "1c886d7610a5492b200cd5ceeb13764624a4e1f8f72d48d39b7a0077aa8c22e2"
     runtime: "NOT RUN; no WRP/PBO build; Arma3 decorative pond suppression patch not compiled; Worker/profile activation not yet migrated"
     baseline_unchanged: true
-  next: "D12 owner confirmed transfer into GRM, not external map calculator. Continue the native core patch: resolve native watercourse orientation error without silently dropping rivers, improve remaining 33 slope edges, verify actual tide reserve, wire existing Worker to opt-in profile and cache identity, build Arma3 layer and review candidate before authorized WRP/PBO/runtime. No release promotion."
+  native_sea_runtime:
+    status: "PASS native inland sea water and oxygen in isolated area-only candidate; not release"
+    build: "Zone80NativeWater03/Build01"
+    source_wrp_sha256: "dfa4c8491adb9c2754fea5f310b8c39b2ab60c3d9c77bedc25ff12b47ef92281"
+    pbo_sha256: "ed54411c14576fbb5792db48286d203012bec5a779e72112670f01fa02340dc3"
+    pbo_bytes: 134512917
+    pbo_entries: 982
+    binarize: "exit 0, 256.24s, 73 inherited No entry warnings; 16777216 heights and 1048576 material cells exact, zero objects"
+    runtime: "Zone80NativeWater03/Runtime01/result.json; PID3764 exit0, 74.21s, seven observations, no matched errors"
+    sea_level_m: 0
+    max_tide: 0
+    max_wave: 0
+    shallow_depth_m: 0.449997
+    prone_oxygen_4s: 0.954125
+    prone_oxygen_9s: 0.891487
+    deep_water_depth_m: 2.34303
+    deep_oxygen_3s: 0.815025
+    dry_recovery_oxygen: 1
+    original_unchanged: true
+    visual: "NOT RUN; no walking or mud audio assessment"
+  next: "D12 native sea runtime PASS on isolated area-only derivative. Resolve native watercourse orientation error, remaining slope edges, and migrate Worker/profile/cache; then regenerate full hydrology using patched GRM. Preserve accepted and native-water test builds; inspect visual shore/water and walking/swamp effects. No production promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
