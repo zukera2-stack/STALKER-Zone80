@@ -425,7 +425,34 @@ current_package:
     worker: "profile and cache activation requirements documented in tools/grm/profiles/README-native-sea.md; actual Worker migration and audit persistence pending"
     last_good: "original P WRP, original PBO and Build01 native-water PBO all hash-verified unchanged"
     runtime: "No new renderer, WRP/PBO or Arma launch; no diagnostic processes left"
-  next: "D12: diagnose and repair the invalid admitted polygon without enlarging geographic mask; improve multi-datum conflict handling and coverage (221/317 basin contours, 9/22 tagged river areas), assess raw-to-final terrain changes and narrow channels; rerun full optimized native chain and verify repeat output. Migrate Worker profile/cache with audit receipt and fail-closed gates before new WRP/PBO. Preserve last-good, no promotion."
+  native_sea_wetland_topology_review:
+    status: "PASS bounded native wetland repair; full chain PARTIAL"
+    patch: "tools/grm/patches/zone80-native-sea-profile07.patch"
+    patch_sha256: "52b85183de09d861baf08a7cb071d11f286d2ae79153835740b72a2abf4ec91a"
+    core_sha256: "466f9df2594f53dbfa0a57e7951c9747041b30aab5cb4c5b4caf5b9d14d089c5"
+    diagnostic: "NativeInvalidDiagnostic02/result.json; one 6038876.77 m2 wetland RingSelfIntersection"
+    tests: "28/28 selected tests PASS including 3/3 dedicated topology tests; net11.0 local candidate project retarget only"
+    repaired_polygons: 1
+    repair_area_delta_m2: 0
+    interior_grid_added_lost: [0, 0]
+    clearance_grid_added_lost: [0, 0]
+    native_review: "NativeWetlandNative07Review01/result.json; direct native processor on stage1 grid, not full stage2 chain"
+    result_sha256: "7d16c7631d817d54c43e7736bdcd1f788e1c8eea82802cb716d5f5a2f8ff0727"
+    candidate_sha256: "218af60213bfca15d0fc5cf7dee4b6048436eff2b2a83d17996600404a668267"
+    grid_nodes: 16777216
+    negative_nodes: 60492
+    invalid_polygons: 0
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    final_offset_edges_over_10pp: 0
+    wet_generated_basin_contours: 224
+    wet_tagged_river_polygons: 11
+    conflicting_datum_seeds: 2036
+    rejected_basin_shift_nodes: 502
+    raw_to_final_adjacent_edges_over_10pp: 3301
+    original_grid_unchanged: true
+    limitations: "Native builder and independent repair harness produce identical height SHA; no full river solve, Worker migration or new runtime. Build01 PBO hash unchanged."
+  next: "D12: diagnose remaining datum conflicts and rejected shifts, distinguish zero certified nodes from dry targeted regions, assess narrow channels and raw-to-final deformation. Verify complete optimized native elevation chain and repeat, migrate Worker profile/cache and audit receipt before new WRP/PBO. Preserve last-good; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
