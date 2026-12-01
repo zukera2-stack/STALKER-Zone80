@@ -288,3 +288,9 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual own-world mission runtime
 
 [Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.
+
+## 01.12.2026 — D12 Native Water (reported local evidence)
+
+- **PASS copy:** separate `Zone80NativeWater03`; 989 source files, accepted PBO and height grid independently copied and verified by SHA256; original unchanged.
+- **PASS numerical candidate:** 16,777,216 nodes; global shift -102 m, local pilot shift -9.30236 m with 1 km falloff. 14,560 negative nodes (5.824 km² node-area estimate), none outside conservatively eroded admitted polygons; 13 negative pilot nodes; pilot depth 0.4499964 m. Candidate SHA256 `58bbdc203aa9d19fb388b390ef8737b478d486465b4b625f1bd2c7d85faf1bae`. Triangle clearance check assumes zero water plane, not runtime proof.
+- **PARTIAL / blockers:** four negative world-edge nodes, 66 adjacent edges with slope delta >10 percentage points, maximum 23.965 percentage points; dry guard 25,670 nodes, maximum raise 5.645 m. Tide/wave reserve not verified; full watershed adaptation not implemented. No candidate WRP/PBO or runtime test. Existing map remains last-good. Local `result.json` and `baseline-manifest.json`.
