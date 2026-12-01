@@ -452,7 +452,30 @@ current_package:
     raw_to_final_adjacent_edges_over_10pp: 3301
     original_grid_unchanged: true
     limitations: "Native builder and independent repair harness produce identical height SHA; no full river solve, Worker migration or new runtime. Build01 PBO hash unchanged."
-  next: "D12: diagnose remaining datum conflicts and rejected shifts, distinguish zero certified nodes from dry targeted regions, assess narrow channels and raw-to-final deformation. Verify complete optimized native elevation chain and repeat, migrate Worker profile/cache and audit receipt before new WRP/PBO. Preserve last-good; no promotion."
+  native_sea_coverage_review:
+    status: "PASS audit and classification; numerical solver unchanged, full chain PARTIAL"
+    patch: "tools/grm/patches/zone80-native-sea-profile08.patch"
+    patch_sha256: "12347930b71b9c6dac4ac5fa2f54ed3683d8f2a6aafe79f12ebb67a463b2f128"
+    core_sha256: "2e3f37cb39a6f659ecd6ccabf6551a7b116396e558be822968fe2812f7d5d713"
+    tests: "31/31 selected tests PASS including 3 coverage regressions"
+    review: "NativeDatumAudit08Review01/result.json; stage1 + direct final processor, no stage2 solve"
+    result_sha256: "766952b265efabbda20a96dba6d4b24473240f9ed62205f9028cd69a008998f2"
+    candidate_sha256: "218af60213bfca15d0fc5cf7dee4b6048436eff2b2a83d17996600404a668267"
+    identical_to_patch07: true
+    envelope_conflicting_seeds: 2036
+    overlapping_inconsistent_seeds: 0
+    river_target_error_wet_before_guard: 523
+    river_target_error_dry_before_guard: 125
+    rejected_high_shift_nodes: 502
+    rejected_basin_regions: 9
+    rejected_low_shift_nodes: 0
+    region_no_certificate: { native_basin: 83, mapped_river_area: 11 }
+    region_dry_with_targets: { native_basin: 1, mapped_river_area: 0 }
+    own_polygon_wet_counts: { lake: 37, wetland: 54, river_polygon: 9, tagged_river: 9 }
+    own_polygon_no_certificate_or_interior: { lake: 149, wetland: 74, river_polygon: 343, tagged_river: 13 }
+    own_polygon_certified_dry: { lake: 2, wetland: 33, river_polygon: 0, tagged_river: 0 }
+    limitations: "Own-polygon certificate differs from union mask target coverage; no loosening of 20m terrain safety, 30m shift cap or gradient. 3301 raw-to-final steep edges remain. No new runtime or Worker migration."
+  next: "D12: run complete optimized native elevation chain using patch08, measure full-stage coverage/conflicts and separate stage1/stage2/final deformation, verify deterministic repeat. Evaluate narrow-channel representation separately without widening geographic mask; do not silently change datum cap or slope. Migrate Worker profile/cache with audit receipt before new WRP/PBO. Preserve last-good; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
