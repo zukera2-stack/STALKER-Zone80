@@ -92,7 +92,7 @@ current_package:
   date: "2026-12-01"
   id: "D12 native sea water experiment / isolated game derivative"
   branch: "feat/native-sea-water-review"
-  draft_pr: null
+  draft_pr: 59
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"
   functional_breakdown: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
