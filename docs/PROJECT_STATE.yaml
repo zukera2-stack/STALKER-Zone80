@@ -339,7 +339,23 @@ current_package:
     dry_recovery_oxygen: 1
     original_unchanged: true
     visual: "NOT RUN; no walking or mud audio assessment"
-  next: "D12 native sea runtime PASS on isolated area-only derivative. Resolve native watercourse orientation error, remaining slope edges, and migrate Worker/profile/cache; then regenerate full hydrology using patched GRM. Preserve accepted and native-water test builds; inspect visual shore/water and walking/swamp effects. No production promotion."
+  native_sea_visual_movement:
+    status: "PASS bounded offline native water visual/movement probe; not production integration"
+    local_result: "Zone80NativeWater03/RuntimeVisual04/result.json"
+    runtime: "PID14316 exit0, elapsed76.27s, no matched errors; PBO unchanged"
+    base_walk_distance_m: 11.0064
+    mud_walk_distance_m: 5.80382
+    test_duration_s: 8
+    distance_reduction_pct: 47.27
+    mean_mud_animation_coefficient: 0.517893
+    step_sound_valid_ids: 8
+    splash_requests: 8
+    restore: "animation coefficient 1, mudDepth 0"
+    visual: "4 verified WGC frames; standing, prone and movement scenes inspected; native water and grass visible, water looks too blue/clear for final swamp; no custom sinking"
+    controller: "mission-local review, selected admitted wetland only; corrected 3D polygon and native water wading eligibility; offline local AI probe, not full player/AI multiplayer integration"
+    audio: "sound calls returned valid IDs; audible quality not assessed"
+    prior_attempts: "Visual02 invalid capture regex, own game closed normally; Visual03 2D polygon error and invalid title-token invocation, exit0; both superseded by corrected Visual04"
+  next: "D12 native sea and bounded swamp locomotion/visual review PASS. Preserve RuntimeVisual04 and last-good; resolve watercourse orientation error and remaining slope edges, migrate Worker/profile/cache, regenerate full hydrology using patched GRM. Integrate reusable native swamp controller, test player/locality and subjective audio/material appearance; no production promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
