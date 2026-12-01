@@ -281,7 +281,7 @@ current_package:
   arma: "NOT RUN"
   suspended_next: "D01/D02/D03: v04 owned-ice native mission runtime PASS 39/39 +33/33, no repeat or diagnostic polygon expansion. Owner approved integrate PR57 as review-only foundation; migrate existing Worker/CC03 to exact v04 with separate identity, fail-closed gate, last-good preservation and first S04_03 native layer pipeline. Visual clutter, slope physics, entitlement and 73 Binarize residuals remain; no production generation/real placement/other sectors or stage promotion without required gates."
   native_sea_experiment:
-    status: "PARTIAL; isolated candidate, not release"
+    status: "PARTIAL; native GRM C# core integrated and tested, isolated area-only candidate, not release"
     owner_authorization: "2026-12-01: copy accepted world, document transition, start native sea experiment"
     local_directory: 'D:\Zone80\Production\WorldGIS_20261130\WorldAssembly01\Zone80NativeWater03'
     baseline_copy: "PASS 989 source files plus accepted PBO and height grid hash parity"
@@ -297,7 +297,29 @@ current_package:
     pilot_depth_m: 0.4499964
     engine_runtime: "NOT RUN; no WRP or PBO compiled from candidate"
     original_unchanged: true
-  next: "D12: continue isolated candidate only; close negative world edge, improve slope transitions, verify dry guard against tides and triangle geometry, preserve last-good. Review before candidate WRP/PBO and separate authorized Arma runtime. No production promotion or expansion of placement rights."
+  native_sea_core:
+    upstream_pin: "2aef2040836daa11a8a368bb0c7f9ecd8f405d65"
+    patch: "tools/grm/patches/zone80-native-sea-profile02.patch"
+    patch_sha256: "67a400c11833554ff89804190d006de4bbcc890a68ac35e3190205c66823e4ed"
+    core_dll_sha256: "831fd3edf9aa822e091f03b691d0c2d60e98fc6916e4d06756f8cab41bf76307"
+    tests: "9/9 PASS; standard ElevationBuilder opt-in, disabled unchanged, source/island/edge guard, bad config rejection"
+    review: "Zone80NativeWater03/NativeCoreReview02/result.json"
+    grid_nodes: 16777216
+    native_lake_polygons: 189
+    native_river_area_polygons: 24
+    linear_waterways: "BLOCKED upstream TerrainPath.KeepOrientation Unsupported edge case; 541 input way tags disabled for this area-only probe"
+    negative_nodes: 13586
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    min_edge_height_m: 0.25
+    pilot_depth_m: 0.44999695
+    max_slope_delta_percentage_points: 12.641677
+    edges_over_10pp: 33
+    dry_raised_nodes: 66788
+    candidate_sha256: "1c886d7610a5492b200cd5ceeb13764624a4e1f8f72d48d39b7a0077aa8c22e2"
+    runtime: "NOT RUN; no WRP/PBO build; Arma3 decorative pond suppression patch not compiled; Worker/profile activation not yet migrated"
+    baseline_unchanged: true
+  next: "D12 owner confirmed transfer into GRM, not external map calculator. Continue the native core patch: resolve native watercourse orientation error without silently dropping rivers, improve remaining 33 slope edges, verify actual tide reserve, wire existing Worker to opt-in profile and cache identity, build Arma3 layer and review candidate before authorized WRP/PBO/runtime. No release promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
