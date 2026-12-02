@@ -538,7 +538,22 @@ current_package:
     max_sea_level: 0
     fixed_ocean_level: true
     existing_geometry_certificate_preserved: true
-  next: "D12: run fixed-ocean patch10 full native chain on pinned admission10 inputs (owner prefers local compute; transfer full inputs or explicitly authorize PC native run). Measure fixed-ocean cuts, beyond-cap, slope, actual area and continuity, exact repeat; change shoreline certificate only where necessary for coverage. Preserve native stages, Q3, materials and last-good; Worker/cache gate before new PBO. No production promotion."
+  native_patch10_fixed_ocean_game_review:
+    status: "PASS isolated full calculation and native PBO readback; PARTIAL coverage and terrain cuts; manual runtime pending"
+    candidate_sha256: "6c02a49e43a5f28f59fca1910e9a278e7df2028dfbf866f4261248ba01bf094e"
+    submerged_nodes: 157211
+    fixed_ocean_forced_nodes: 8842
+    beyond_cap_nodes: 1511
+    max_additional_lowering_m: 59.91725
+    tagged_river_wet_centers: 311417
+    tagged_river_total_centers: 437262
+    owner_component_wet_centers: 298480
+    owner_component_total_centers: 423609
+    pbo_sha256: "e6a75203f9c27e8475dc4ecbd0e3bd7d4b39e288b01e2e529d27c6df0b095bbe"
+    pbo_bytes: 136938864
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FixedOceanQ3Review01/Build01/@Zone80"
+    runtime: "Client launched PID28948; manual QA pending"
+  next: "D12: owner visual review of fixed-ocean patch10, inspect screenshot river and large cuts/remaining dry mapped water. Preserve existing native solver; adjust only necessary shoreline/coverage constraints after measured QA, validate repeat and Worker/cache, vegetation separately. No production promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
