@@ -1,0 +1,71 @@
+{
+  "status": "OPEN_WATER_CORNER_ROUNDING_REVIEW",
+  "candidate_sha256": "74000fa2f78b9f00c0d00fba612316ce8d5817aef7bf3731aa2944792aaebc57",
+  "negative_nodes": 296206,
+  "changed_nodes": 38218,
+  "max_raise": 0.4500000476837158,
+  "outside_new_water": "none by pointwise monotonic terrain increase (linear interpolation)",
+  "native_10m_exact": true,
+  "wetland_nodes_preserved": true,
+  "wetland_samples_preserved": true,
+  "metrics_before": [
+    {
+      "diagonal": 0,
+      "crossings": 305998,
+      "turns_over45": 74680,
+      "turns_over90": 17661,
+      "angle_squared": 613669626.0794675
+    },
+    {
+      "diagonal": 1,
+      "crossings": 293622,
+      "turns_over45": 60575,
+      "turns_over90": 14531,
+      "angle_squared": 513999166.78480846
+    }
+  ],
+  "metrics_after": [
+    {
+      "diagonal": 0,
+      "crossings": 305998,
+      "turns_over45": 70966,
+      "turns_over90": 17210,
+      "angle_squared": 576738328.6366451
+    },
+    {
+      "diagonal": 1,
+      "crossings": 293622,
+      "turns_over45": 58484,
+      "turns_over90": 14172,
+      "angle_squared": 487160105.19589615
+    }
+  ],
+  "coverage": {
+    "river": {
+      "total": 437262,
+      "before": 427118,
+      "after": 427118,
+      "loss_pp": 0.0
+    },
+    "lake": {
+      "total": 754341,
+      "before": 669820,
+      "after": 669820,
+      "loss_pp": 0.0
+    },
+    "wetland": {
+      "total": 407301,
+      "before": 37249,
+      "after": 37249,
+      "loss_pp": 0.0
+    },
+    "permanent": {
+      "total": 1191603,
+      "before": 1096938,
+      "after": 1096938,
+      "loss_pp": 0.0
+    }
+  },
+  "elapsed": 11.469000000004598,
+  "source_sha256": "03dd738fcef0ebc38c2b4aa9ebf2a0579fbda0ff76a037cc7a463809a275aa34"
+}

@@ -570,7 +570,19 @@ current_package:
     pbo_bytes: 137400897
     local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80MaskShoreQ3Review01/Build01/@Zone80"
     runtime: "Launched PID31276; manual QA pending"
-  next: "D12: owner visual review of patch11 mask shoreline, tiny water, marsh and large terrain cuts; retain existing GRM fixed ocean, address measured defects only, validate full repeat and Worker/cache before production. Preserve Q3 and last-good; vegetation separate. No promotion."
+  native_rounded_shore12_game_review:
+    status: "PASS local corner correction and WRP-only PBO; visual review pending"
+    candidate_sha256: "74000fa2f78b9f00c0d00fba612316ce8d5817aef7bf3731aa2944792aaebc57"
+    changed_vertices: 38218
+    max_raise_m: 0.45000005
+    turns_over45_before: 135255
+    turns_over45_after: 129450
+    native_water_10m_exact: true
+    wetland_unchanged: true
+    pbo_sha256: "e7e40d60bb6b55efe73a6d677af5405d2e63e61e5709cefc2e0e7811437fe38f"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RoundedQ3Review02/Build01/@Zone80"
+    runtime: "Launched PID21176; manual QA pending"
+  next: "D12: owner visual review of rounded open-water contours, then separate wetland relief and vegetation contract; keep accepted open water and Q3, validate repeat and Worker/cache before production. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
