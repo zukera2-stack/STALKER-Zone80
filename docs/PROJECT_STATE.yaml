@@ -475,7 +475,14 @@ current_package:
     own_polygon_no_certificate_or_interior: { lake: 149, wetland: 74, river_polygon: 343, tagged_river: 13 }
     own_polygon_certified_dry: { lake: 2, wetland: 33, river_polygon: 0, tagged_river: 0 }
     limitations: "Own-polygon certificate differs from union mask target coverage; no loosening of 20m terrain safety, 30m shift cap or gradient. 3301 raw-to-final steep edges remain. No new runtime or Worker migration."
-  next: "D12: run complete optimized native elevation chain using patch08, measure full-stage coverage/conflicts and separate stage1/stage2/final deformation, verify deterministic repeat. Evaluate narrow-channel representation separately without widening geographic mask; do not silently change datum cap or slope. Migrate Worker profile/cache with audit receipt before new WRP/PBO. Preserve last-good; no promotion."
+  native_full_chain09_diagnostic:
+    status: "PARTIAL: stage1 grid checked; native stage2 SolveAndApplyOnGrid exceeded bounded 180s run; no final grid or repeat"
+    stage1_sha256: "c6dfd22bfd8cc6c9d1c7b03a36014fca7791780ddd73c42723b443a16a77e113"
+    stage1_changed_nodes: 35487
+    stage1_edges_over_10pp: 1732
+    satellite_q3_owner_visual_accepted: true
+    wetland_render_contract: "docs/map/D12_WETLAND_SURFACE_CONTRACT.md"
+  next: "D12: instrument native stage2 Solve/Smooth/ApplyOnGrid separately, address bottleneck and stable soft-cell order with regression fixtures, then run complete optimized chain; measure stage1/stage2/final deformation and deterministic repeat. Preserve Q3 imagery; implement reviewed mud/marsh/freshwater bank surface and vegetation contract separately, including narrow-feature audit, no silent mask widening or cap/slope changes. Worker audit/cache before new WRP/PBO. Preserve last-good; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
