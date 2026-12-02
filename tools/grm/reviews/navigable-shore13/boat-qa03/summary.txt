@@ -1,0 +1,3 @@
+﻿22:39:24 "Z80_NAV13|ENGINE_ROUTE|depth=2.85|bad=0|segments=1"
+22:41:09 "Z80_NAV13|RESULT|pass=true|reached=true|distance=489.102|minDepth=2.87822|maxKmh=17.8513|dry=0|damage=0|endDistance=10.8984|elapsed=104.948|stall=0"
+22:41:11 Shutdown normally

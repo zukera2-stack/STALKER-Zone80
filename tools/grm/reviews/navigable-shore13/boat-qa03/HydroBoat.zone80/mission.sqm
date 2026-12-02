@@ -1,0 +1,20 @@
+version=53;
+binarizationWanted=0;
+addons[]={"arm_zone80","A3_Characters_F"};
+randomSeed=10928;
+class EditorData { moveGridStep=1; angleGridStep=0.2617994; scaleGridStep=1; autoGroupingDist=10; toggles=1; class ItemIDProvider {nextID=2;};};
+class ScenarioData {author="Zone80 QA";};
+class Mission {
+ class Intel {timeOfChanges=1800;startWeather=0;forecastWeather=0;year=2035;month=6;day=24;hour=12;minute=0;};
+ class Entities {
+  items=1;
+  class Item0 {
+   dataType="Group";side="West";id=0;
+   class Entities {
+    items=1;
+    class Item0 {dataType="Object";class PositionInfo {position[]={40320,3.80944967269897,41520};angles[]={0,0,0};};side="West";flags=6;class Attributes {isPlayer=1;};id=1;type="B_Soldier_F";atlOffset=0;};
+   };
+   class Attributes {};
+  };
+ };
+};
