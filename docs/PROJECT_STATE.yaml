@@ -598,7 +598,13 @@ current_package:
     straight_boat_damage: 0
     curved_boat_actual_m: 147.777
     curved_boat_damage: 1
-  next: "D12: visual review of shore13; diagnose failed curved boat route with passive physics telemetry and verify additional reaches; retain fixed ocean, small waters, wetlands and Q3; separate wetland contract after open-water review. Full repeat and Worker/cache before production. No promotion."
+  daytime_shore13_owner_review:
+    detail_map_blend_m: [150, 500]
+    detail_status: "Owner visually accepts; manual FPS snapshots 55.56-56.54, not controlled benchmark; mission-only setting"
+    wetland_defect: "Owner screenshot: steep artificial basin at shallow wetland X36240 Y4440; original elevated wetland, no lake or river samples in 1100x900m audit crop"
+    wetland_slope_example: "X36240 Y4400=39.01m ASL, Y4420=2.19m ASL; 36.82m drop per 20m"
+    runtime: "Day mission READY, 12:00 clear, manual jumps and blend actions confirmed in RPT"
+  next: "D12: address owner-reported elevated wetland artificial basin and steep banks in separate wetland contract; retain open-water shore13, Q3 and owner-selected 150/500m detail blend. Diagnose failed curved boat route separately. Full repeat and Worker/cache before production. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
