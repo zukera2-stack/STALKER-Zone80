@@ -9,3 +9,7 @@ Stage-001 scanner only produces a basic physical file inventory and checksums; i
 Prefer external mod dependencies for final terrain. Matching requires width, depth, floors, category, orientation and manual review for landmarks such as CNPP and iconic Pripyat architecture. Never automatically scale every P3D to fit an arbitrary polygon.
 
 Sources: https://community.bohemia.net/wiki/BankRev and https://community.bohemia.net/wiki/CfgConvert
+
+## CHZ 0.47 donor checkpoint — 2026-12-02
+
+[Inventory and evidence register](integration/CHZ_047_DONOR_INVENTORY.md): 1,115 converted and structurally inventoried MLOD models, 1,075 matched original previews, 403 preliminary priority-A candidates. Conversion/inventory PASS; visual qualification PARTIAL; license UNKNOWN and production intake NO-GO. Donor artifacts remain local; no redistribution or automatic acceptance. This measured donor checkpoint supplements the earlier Stage-001 scanner description without changing its scope or the map stage gates.
