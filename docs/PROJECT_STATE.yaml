@@ -497,7 +497,21 @@ current_package:
     conflicting_datum_seeds: 9061
     rejected_shift_nodes: 502
     exact_repeat: true
-  next: "D12: diagnose and reduce stage2 native river/lake constraint deformation (36621 edges >10pp), distinguish protected lake/river interactions and target errors; compare stage1-only and full candidates without silently skipping constraints or changing cap/slope/admitted geometry. Keep narrow-feature representation separately audited and Q3 imagery unchanged; wetland rendering contract remains separate. Worker audit/cache before new WRP/PBO. Preserve last-good; no promotion."
+  native_patch09_q3_game_review:
+    status: "PASS isolated source/Binarize/PBO readback; PARTIAL hydrology quality/coverage; runtime NOT RUN"
+    owner_authorization: "2026-12-02 experimental hydrology integration"
+    pbo_sha256: "964aeae4105bd5700c3694e4927334e7d07e60696a2543e48e4b46cb317baf6e"
+    pbo_bytes: 135996303
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80HydrologyQ3Review01/Build01/@Zone80"
+    changed_entries: 287
+    unchanged_entries: 695
+    satellite_textures_exact: 326
+    submerged_nodes: 59481
+    mask_tiles_changed: 144
+    rvmat_tiles_changed: 142
+    marsh_fallback_pixels: 4488
+    runtime: "NOT RUN; four inspection sites prepared"
+  next: "D12: owner-controlled isolated game visual QA of patch09 Q3 hydrology with accepted satellite and new mud/marsh mask. Distinguish natural steep banks from artificial defects; record missing small/narrow water features and surface/clutter behavior. Correct measured defects with native solver and audited coverage; complete Worker/cache migration and wetland vegetation gates before production. Preserve last-good; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
