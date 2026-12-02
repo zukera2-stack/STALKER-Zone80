@@ -68,3 +68,7 @@ Other local evidence: conversion_report.tsv, worker logs, build_inventory.py, bu
 Start with the 57 small urban props. Compare against the existing Zone80 prop library and establish per-model provenance before reuse. Mark each as duplicate / reference only / eligible candidate / reject / needs repair. For eligible assets, validate geometry, materials, UV and visual LODs, correct collisions where applicable, test in Object Builder and Buldozer, and record a reproducible acceptance report. Keep furniture and typical building/room-passport work under their existing separate contracts. Do not copy donor models into production or change the project's current map pipeline at this checkpoint.
 
 See [asset provenance and legal gates](../ASSET_PROVENANCE.md) and [library policy](../LIBRARY_INDEX.md).
+
+## Follow-up review — 2026-12-02
+
+[Small urban props review](CHZ_047_SMALL_PROPS_REVIEW.md): 57/57 original previews screened; 32 candidates, 12 compare-own, 6 building queue, 5 composite review, 2 reference only. Per-asset rights and runtime QA remain pending; no production intake.
