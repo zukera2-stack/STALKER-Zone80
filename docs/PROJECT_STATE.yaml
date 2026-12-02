@@ -615,7 +615,21 @@ current_package:
     open_water_or_overlap_max_drop_m: 64.29
     outside_proximity_clusters: 0
     caveat: "Connected vertex clusters, not distinct waterbodies; threshold fragments and proximity association are not exact source attribution"
-  next: "D12: use steep-bank audit13 to target artificial terrain cuts; review highest-severity sites and classify elevated marsh versus permanent water before selecting corrections. Preserve accepted open-water extent, navigation, Q3 and 150/500m detail blend; no blanket regrading. Curved boat route, repeat and Worker/cache remain open. No promotion."
+  steep_bank14_review:
+    status: "PASS targeted full-grid dry-bank correction, exact repeat, independent native mask and route geometry; PBO/runtime not run"
+    candidate_sha256: "428270115071e37590804a4026326d6ec99043c9e4ec53b478a6de426f4da859"
+    changed_vertices: 102042
+    max_lower_m: 62.042095
+    wetland_induced_max_drop_m: 9.967084
+    open_water_induced_max_drop_m: 9.999582
+    hydro_near_induced_ge10m_vertices: 0
+    full_grid_induced_ge20m_vertices: 0
+    wet_vertices_exact: true
+    native_water_10m_exact: true
+    both_boat_route_min_depths_preserved: true
+    edge_floor_m: 0.25
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80NativeWater03/NativeSteepBank14Review03"
+  next: "D12: owner-authorized WRP/PBO and daytime visual review of targeted bank14, keep shore13 last-good, Q3, 150/500m detail blend; validate broad lowered transition areas and preserve navigation. Curved route physical diagnosis, raised-marsh/vegetation contract and Worker/cache remain open. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
