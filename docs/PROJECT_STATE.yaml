@@ -629,7 +629,14 @@ current_package:
     both_boat_route_min_depths_preserved: true
     edge_floor_m: 0.25
     local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80NativeWater03/NativeSteepBank14Review03"
-  next: "D12: owner-authorized WRP/PBO and daytime visual review of targeted bank14, keep shore13 last-good, Q3, 150/500m detail blend; validate broad lowered transition areas and preserve navigation. Curved route physical diagnosis, raised-marsh/vegetation contract and Worker/cache remain open. No promotion."
+  steep_bank14_build_attempt:
+    status: "Editable WRP exact height replacement PASS; native Binarize timeout, no new PBO or runtime"
+    editable_wrp_sha256: "d75c4db7af4c276a0401b43e487ce964af5249db99a3f10baf498de0dde71a15"
+    height_offset_bytes: 24
+    binarize_timeout_s: 330
+    runtime: "NOT RUN; daytime teleport mission prepared; all own build workers exited"
+    last_good_pbo: "shore13 unchanged"
+  next: "D12: resume bank14 native build only after diagnosing unusually slow local tool execution, then daytime teleport visual review; keep shore13 last-good and 150/500m blend. D11 agent-side compute first; owner PC only when necessary. Curved route, raised-marsh/vegetation and Worker/cache remain open. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."

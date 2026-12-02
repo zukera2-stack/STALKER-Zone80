@@ -1,0 +1,10 @@
+{
+  "status": "EXACT_EDITABLE_WRP_HEIGHT_REPLACEMENT",
+  "orientation": 0,
+  "nodes": 16777216,
+  "negative": 296206,
+  "sha256": "d75c4db7af4c276a0401b43e487ce964af5249db99a3f10baf498de0dde71a15",
+  "bytes": 69220360,
+  "height_offset": 24,
+  "source_wrp_sha256": "16b19cb35734844b267ad04606ff7df0c90c56eac4d97bf3e5a35464844ae29b"
+}
