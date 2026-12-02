@@ -528,7 +528,17 @@ current_package:
     owner_component_mapped_centers: 423609
     outside_wet_sample_centers: 0
     source_review: "tools/grm/reviews/admission10"
-  next: "D12: fix river shoreline/mesh containment and connected water coverage; audit narrow-water alternatives, remaining wetland/source types and explicit unresolved objects. Require continuous major river, area/connected-component QA and repeat before new game package. Integrate reviewed admission/topology source in Worker/cache and preserve accepted Q3, previous PBOs and wetland contract. No production promotion."
+  native_patch10_fixed_ocean:
+    status: "PASS 41 selected native tests and review build; full real world NOT RUN; coverage unaccepted"
+    owner_decision: "Embed fixed zero ocean level in existing solver; minimal changes, not standalone replacement"
+    patch_sha256: "a51bcd2fd31a3019c776c0e946ea409711084f8e7de74a50edbe3d1c745c1127"
+    core_sha256: "760db0a7252169b5ee208b2f4ef5605b049cc4f5a78e8c36f8dda1ee247ccf89"
+    source_review: "tools/grm/reviews/fixed-ocean10"
+    tests_pass: 41
+    max_sea_level: 0
+    fixed_ocean_level: true
+    existing_geometry_certificate_preserved: true
+  next: "D12: run fixed-ocean patch10 full native chain on pinned admission10 inputs (owner prefers local compute; transfer full inputs or explicitly authorize PC native run). Measure fixed-ocean cuts, beyond-cap, slope, actual area and continuity, exact repeat; change shoreline certificate only where necessary for coverage. Preserve native stages, Q3, materials and last-good; Worker/cache gate before new PBO. No production promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
