@@ -1,0 +1,23 @@
+{
+  "Resolution": 10,
+  "PrivateServiceRoadThreshold": 25,
+  "Wetlands": {
+    "MaxDepth": 0.45,
+    "ShoreFreeboard": 0.05,
+    "BankWidth": 40,
+    "MaxCut": 0.8
+  },
+  "NativeSea": {
+    "BaseElevation": 102,
+    "MaximumSeaLevel": 0,
+    "DryClearance": 0.25,
+    "LocalFalloff": 1000,
+    "MaxLocalShift": 30,
+    "DryRaiseSlopeLimit": 0.07,
+    "AutomaticDatum": true,
+    "FixedOceanLevel": true,
+    "MaskShoreline": true,
+    "DatumSlopeLimit": 0.03,
+    "RiverTargetDepth": 0.8
+  }
+}

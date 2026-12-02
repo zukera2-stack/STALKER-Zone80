@@ -553,7 +553,24 @@ current_package:
     pbo_bytes: 136938864
     local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FixedOceanQ3Review01/Build01/@Zone80"
     runtime: "Client launched PID28948; manual QA pending"
-  next: "D12: owner visual review of fixed-ocean patch10, inspect screenshot river and large cuts/remaining dry mapped water. Preserve existing native solver; adjust only necessary shoreline/coverage constraints after measured QA, validate repeat and Worker/cache, vegetation separately. No production promotion."
+  native_patch11_mask_shore_game_review:
+    status: "PASS selected tests and isolated full calculation/PBO readback; PARTIAL coverage and cuts; manual runtime pending"
+    patch_sha256: "3e793dd6c0026d28d5b6d05a4defbef2d1081b92ea3ebc59df27dd5d2e7d4111"
+    core_sha256: "759e37e3d8a92742a9f2a05733c267814a7e6f0ab4e7df3452f6d17489b5adbb"
+    candidate_sha256: "03dd738fcef0ebc38c2b4aa9ebf2a0579fbda0ff76a037cc7a463809a275aa34"
+    submerged_nodes: 296206
+    tagged_river_wet_centers: 427118
+    tagged_river_total_centers: 437262
+    owner_component_wet_centers: 409733
+    owner_component_total_centers: 423609
+    wet_lake_polygons: 1705
+    wet_wetland_polygons: 86
+    max_additional_lowering_m: 61.54449
+    pbo_sha256: "a5daccba10ee6c544474b8628874987edf778d945edf8dfb68125380028b067f"
+    pbo_bytes: 137400897
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80MaskShoreQ3Review01/Build01/@Zone80"
+    runtime: "Launched PID31276; manual QA pending"
+  next: "D12: owner visual review of patch11 mask shoreline, tiny water, marsh and large terrain cuts; retain existing GRM fixed ocean, address measured defects only, validate full repeat and Worker/cache before production. Preserve Q3 and last-good; vegetation separate. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
