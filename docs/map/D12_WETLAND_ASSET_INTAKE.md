@@ -63,3 +63,7 @@ PASS: stock file presence, SHA-256, ODOL header and direct CfgPatches/surface bi
 4. Only if stock visual review identifies a gap, author original repeatable mud/silt/wetland material or plant models in project-owned scratch. No stock duplication or global surface modifications.
 
 No map solver changes, no P: writes, no PBO/WRP, no change to accepted imagery, no production promotion.
+
+## Compact handoff
+
+[Сводка материалов и растительности D12](D12_WETLAND_MATERIALS_SUMMARY.md): exact resource paths, surface roles, dependency tiers and placement gates for the map agent.
