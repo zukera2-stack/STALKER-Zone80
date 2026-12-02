@@ -1,0 +1,2645 @@
+{
+  "method": "8-connected clusters of vertices touching edges with >=5m increase in absolute drop vs original GM, thresholds in m per 20m; hydrology neighbourhood is 5 cardinal dilations of 20m cells (100m Manhattan proxy); clusters not individual waterbodies",
+  "groups": {
+    "wetland_only": {
+      "10": {
+        "count": 24,
+        "nodes": 908,
+        "top": [
+          {
+            "nodes": 52,
+            "bbox_m": [
+              31120,
+              7700,
+              31320,
+              7880
+            ],
+            "peak_xy": [
+              31120,
+              7780
+            ],
+            "drop_m": 45.47,
+            "original_drop_m": 4.702,
+            "excess_m": 40.767,
+            "slope_pct": 227.35,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 227,
+            "bbox_m": [
+              36020,
+              4400,
+              36840,
+              4880
+            ],
+            "peak_xy": [
+              36580,
+              4420
+            ],
+            "drop_m": 44.719,
+            "original_drop_m": 6.63,
+            "excess_m": 38.089,
+            "slope_pct": 223.59,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 36,
+            "bbox_m": [
+              29020,
+              8820,
+              29160,
+              8960
+            ],
+            "peak_xy": [
+              29020,
+              8880
+            ],
+            "drop_m": 40.221,
+            "original_drop_m": 6.189,
+            "excess_m": 34.033,
+            "slope_pct": 201.11,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 38,
+            "bbox_m": [
+              28960,
+              9320,
+              29100,
+              9440
+            ],
+            "peak_xy": [
+              29080,
+              9380
+            ],
+            "drop_m": 38.571,
+            "original_drop_m": 3.664,
+            "excess_m": 34.907,
+            "slope_pct": 192.86,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 37,
+            "bbox_m": [
+              30540,
+              9320,
+              30680,
+              9460
+            ],
+            "peak_xy": [
+              30660,
+              9400
+            ],
+            "drop_m": 38.029,
+            "original_drop_m": 2.99,
+            "excess_m": 35.039,
+            "slope_pct": 190.15,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 49,
+            "bbox_m": [
+              35160,
+              9160,
+              35320,
+              9340
+            ],
+            "peak_xy": [
+              35300,
+              9240
+            ],
+            "drop_m": 37.558,
+            "original_drop_m": 1.636,
+            "excess_m": 35.922,
+            "slope_pct": 187.79,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 94,
+            "bbox_m": [
+              47700,
+              26340,
+              48020,
+              26580
+            ],
+            "peak_xy": [
+              48000,
+              26400
+            ],
+            "drop_m": 37.008,
+            "original_drop_m": 3.412,
+            "excess_m": 33.597,
+            "slope_pct": 185.04,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 31,
+            "bbox_m": [
+              39700,
+              23820,
+              39820,
+              23920
+            ],
+            "peak_xy": [
+              39780,
+              23840
+            ],
+            "drop_m": 36.474,
+            "original_drop_m": 5.536,
+            "excess_m": 30.937,
+            "slope_pct": 182.37,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 29,
+            "bbox_m": [
+              36080,
+              9220,
+              36200,
+              9340
+            ],
+            "peak_xy": [
+              36140,
+              9320
+            ],
+            "drop_m": 30.233,
+            "original_drop_m": 4.327,
+            "excess_m": 25.906,
+            "slope_pct": 151.17,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 31,
+            "bbox_m": [
+              32500,
+              10740,
+              32640,
+              10860
+            ],
+            "peak_xy": [
+              32540,
+              10760
+            ],
+            "drop_m": 27.654,
+            "original_drop_m": 1.527,
+            "excess_m": 26.127,
+            "slope_pct": 138.27,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 33,
+            "bbox_m": [
+              29440,
+              9160,
+              29580,
+              9280
+            ],
+            "peak_xy": [
+              29500,
+              9260
+            ],
+            "drop_m": 26.467,
+            "original_drop_m": 1.758,
+            "excess_m": 24.709,
+            "slope_pct": 132.33,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 28,
+            "bbox_m": [
+              36440,
+              32880,
+              36580,
+              32980
+            ],
+            "peak_xy": [
+              36540,
+              32960
+            ],
+            "drop_m": 24.066,
+            "original_drop_m": 5.767,
+            "excess_m": 18.298,
+            "slope_pct": 120.33,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 24,
+            "bbox_m": [
+              29500,
+              11260,
+              29600,
+              11360
+            ],
+            "peak_xy": [
+              29560,
+              11280
+            ],
+            "drop_m": 22.7,
+            "original_drop_m": 1.812,
+            "excess_m": 20.888,
+            "slope_pct": 113.5,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 41,
+            "bbox_m": [
+              42660,
+              13300,
+              42760,
+              13660
+            ],
+            "peak_xy": [
+              42720,
+              13540
+            ],
+            "drop_m": 22.037,
+            "original_drop_m": 1.985,
+            "excess_m": 20.052,
+            "slope_pct": 110.19,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 19,
+            "bbox_m": [
+              42700,
+              12900,
+              42840,
+              13000
+            ],
+            "peak_xy": [
+              42780,
+              12980
+            ],
+            "drop_m": 21.841,
+            "original_drop_m": 1.737,
+            "excess_m": 20.104,
+            "slope_pct": 109.2,
+            "near_wetland": true,
+            "near_open_water": false
+          }
+        ]
+      },
+      "20": {
+        "count": 26,
+        "nodes": 553,
+        "top": [
+          {
+            "nodes": 48,
+            "bbox_m": [
+              31120,
+              7700,
+              31320,
+              7880
+            ],
+            "peak_xy": [
+              31120,
+              7780
+            ],
+            "drop_m": 45.47,
+            "original_drop_m": 4.702,
+            "excess_m": 40.767,
+            "slope_pct": 227.35,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 164,
+            "bbox_m": [
+              36040,
+              4400,
+              36840,
+              4880
+            ],
+            "peak_xy": [
+              36580,
+              4420
+            ],
+            "drop_m": 44.719,
+            "original_drop_m": 6.63,
+            "excess_m": 38.089,
+            "slope_pct": 223.59,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 30,
+            "bbox_m": [
+              29020,
+              8820,
+              29160,
+              8940
+            ],
+            "peak_xy": [
+              29020,
+              8880
+            ],
+            "drop_m": 40.221,
+            "original_drop_m": 6.189,
+            "excess_m": 34.033,
+            "slope_pct": 201.11,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 28,
+            "bbox_m": [
+              36040,
+              4520,
+              36180,
+              4760
+            ],
+            "peak_xy": [
+              36100,
+              4680
+            ],
+            "drop_m": 39.161,
+            "original_drop_m": 4.708,
+            "excess_m": 34.453,
+            "slope_pct": 195.81,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 30,
+            "bbox_m": [
+              28960,
+              9320,
+              29100,
+              9440
+            ],
+            "peak_xy": [
+              29080,
+              9380
+            ],
+            "drop_m": 38.571,
+            "original_drop_m": 3.664,
+            "excess_m": 34.907,
+            "slope_pct": 192.86,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 30,
+            "bbox_m": [
+              30560,
+              9340,
+              30680,
+              9440
+            ],
+            "peak_xy": [
+              30660,
+              9400
+            ],
+            "drop_m": 38.029,
+            "original_drop_m": 2.99,
+            "excess_m": 35.039,
+            "slope_pct": 190.15,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 22,
+            "bbox_m": [
+              35180,
+              9160,
+              35320,
+              9280
+            ],
+            "peak_xy": [
+              35300,
+              9240
+            ],
+            "drop_m": 37.558,
+            "original_drop_m": 1.636,
+            "excess_m": 35.922,
+            "slope_pct": 187.79,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 75,
+            "bbox_m": [
+              47700,
+              26360,
+              48020,
+              26580
+            ],
+            "peak_xy": [
+              48000,
+              26400
+            ],
+            "drop_m": 37.008,
+            "original_drop_m": 3.412,
+            "excess_m": 33.597,
+            "slope_pct": 185.04,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 13,
+            "bbox_m": [
+              35180,
+              9260,
+              35260,
+              9340
+            ],
+            "peak_xy": [
+              35240,
+              9320
+            ],
+            "drop_m": 36.491,
+            "original_drop_m": 0.494,
+            "excess_m": 35.997,
+            "slope_pct": 182.46,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 25,
+            "bbox_m": [
+              39700,
+              23820,
+              39820,
+              23920
+            ],
+            "peak_xy": [
+              39780,
+              23840
+            ],
+            "drop_m": 36.474,
+            "original_drop_m": 5.536,
+            "excess_m": 30.937,
+            "slope_pct": 182.37,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 13,
+            "bbox_m": [
+              36080,
+              9260,
+              36180,
+              9340
+            ],
+            "peak_xy": [
+              36140,
+              9320
+            ],
+            "drop_m": 30.233,
+            "original_drop_m": 4.327,
+            "excess_m": 25.906,
+            "slope_pct": 151.17,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 7,
+            "bbox_m": [
+              32520,
+              10740,
+              32580,
+              10780
+            ],
+            "peak_xy": [
+              32540,
+              10760
+            ],
+            "drop_m": 27.654,
+            "original_drop_m": 1.527,
+            "excess_m": 26.127,
+            "slope_pct": 138.27,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 10,
+            "bbox_m": [
+              32600,
+              10760,
+              32640,
+              10840
+            ],
+            "peak_xy": [
+              32620,
+              10800
+            ],
+            "drop_m": 27.136,
+            "original_drop_m": 2.914,
+            "excess_m": 24.222,
+            "slope_pct": 135.68,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              29500,
+              9240,
+              29560,
+              9280
+            ],
+            "peak_xy": [
+              29500,
+              9260
+            ],
+            "drop_m": 26.467,
+            "original_drop_m": 1.758,
+            "excess_m": 24.709,
+            "slope_pct": 132.33,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              36180,
+              9280,
+              36200,
+              9280
+            ],
+            "peak_xy": [
+              36180,
+              9280
+            ],
+            "drop_m": 26.325,
+            "original_drop_m": 4.398,
+            "excess_m": 21.928,
+            "slope_pct": 131.63,
+            "near_wetland": true,
+            "near_open_water": false
+          }
+        ]
+      },
+      "30": {
+        "count": 42,
+        "nodes": 309,
+        "top": [
+          {
+            "nodes": 40,
+            "bbox_m": [
+              31120,
+              7700,
+              31300,
+              7880
+            ],
+            "peak_xy": [
+              31120,
+              7780
+            ],
+            "drop_m": 45.47,
+            "original_drop_m": 4.702,
+            "excess_m": 40.767,
+            "slope_pct": 227.35,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 8,
+            "bbox_m": [
+              36520,
+              4420,
+              36580,
+              4440
+            ],
+            "peak_xy": [
+              36580,
+              4440
+            ],
+            "drop_m": 44.719,
+            "original_drop_m": 6.63,
+            "excess_m": 38.089,
+            "slope_pct": 223.59,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 21,
+            "bbox_m": [
+              36620,
+              4440,
+              36820,
+              4480
+            ],
+            "peak_xy": [
+              36760,
+              4460
+            ],
+            "drop_m": 42.915,
+            "original_drop_m": 7.637,
+            "excess_m": 35.277,
+            "slope_pct": 214.57,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 22,
+            "bbox_m": [
+              36220,
+              4400,
+              36420,
+              4420
+            ],
+            "peak_xy": [
+              36380,
+              4420
+            ],
+            "drop_m": 42.398,
+            "original_drop_m": 8.17,
+            "excess_m": 34.228,
+            "slope_pct": 211.99,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 48,
+            "bbox_m": [
+              36180,
+              4740,
+              36640,
+              4880
+            ],
+            "peak_xy": [
+              36520,
+              4760
+            ],
+            "drop_m": 42.163,
+            "original_drop_m": 6.489,
+            "excess_m": 35.674,
+            "slope_pct": 210.82,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 7,
+            "bbox_m": [
+              29020,
+              8880,
+              29060,
+              8940
+            ],
+            "peak_xy": [
+              29020,
+              8880
+            ],
+            "drop_m": 40.221,
+            "original_drop_m": 6.189,
+            "excess_m": 34.033,
+            "slope_pct": 201.11,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 17,
+            "bbox_m": [
+              36680,
+              4640,
+              36820,
+              4760
+            ],
+            "peak_xy": [
+              36760,
+              4700
+            ],
+            "drop_m": 39.831,
+            "original_drop_m": 3.881,
+            "excess_m": 35.951,
+            "slope_pct": 199.16,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 22,
+            "bbox_m": [
+              36040,
+              4580,
+              36160,
+              4760
+            ],
+            "peak_xy": [
+              36100,
+              4680
+            ],
+            "drop_m": 39.161,
+            "original_drop_m": 4.708,
+            "excess_m": 34.453,
+            "slope_pct": 195.81,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              31300,
+              7780,
+              31320,
+              7780
+            ],
+            "peak_xy": [
+              31300,
+              7780
+            ],
+            "drop_m": 38.984,
+            "original_drop_m": 3.643,
+            "excess_m": 35.341,
+            "slope_pct": 194.92,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              29080,
+              9380,
+              29100,
+              9380
+            ],
+            "peak_xy": [
+              29080,
+              9380
+            ],
+            "drop_m": 38.571,
+            "original_drop_m": 3.664,
+            "excess_m": 34.907,
+            "slope_pct": 192.86,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              30640,
+              9380,
+              30680,
+              9440
+            ],
+            "peak_xy": [
+              30660,
+              9400
+            ],
+            "drop_m": 38.029,
+            "original_drop_m": 2.99,
+            "excess_m": 35.039,
+            "slope_pct": 190.15,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              35300,
+              9240,
+              35320,
+              9280
+            ],
+            "peak_xy": [
+              35300,
+              9240
+            ],
+            "drop_m": 37.558,
+            "original_drop_m": 1.636,
+            "excess_m": 35.922,
+            "slope_pct": 187.79,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 5,
+            "bbox_m": [
+              30560,
+              9340,
+              30580,
+              9380
+            ],
+            "peak_xy": [
+              30560,
+              9360
+            ],
+            "drop_m": 37.149,
+            "original_drop_m": 3.591,
+            "excess_m": 33.557,
+            "slope_pct": 185.74,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 8,
+            "bbox_m": [
+              47980,
+              26360,
+              48020,
+              26460
+            ],
+            "peak_xy": [
+              48000,
+              26400
+            ],
+            "drop_m": 37.008,
+            "original_drop_m": 3.412,
+            "excess_m": 33.597,
+            "slope_pct": 185.04,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              35240,
+              9320,
+              35260,
+              9340
+            ],
+            "peak_xy": [
+              35240,
+              9340
+            ],
+            "drop_m": 36.491,
+            "original_drop_m": 0.494,
+            "excess_m": 35.997,
+            "slope_pct": 182.46,
+            "near_wetland": true,
+            "near_open_water": false
+          }
+        ]
+      },
+      "35": {
+        "count": 28,
+        "nodes": 164,
+        "top": [
+          {
+            "nodes": 15,
+            "bbox_m": [
+              31120,
+              7700,
+              31220,
+              7780
+            ],
+            "peak_xy": [
+              31120,
+              7780
+            ],
+            "drop_m": 45.47,
+            "original_drop_m": 4.702,
+            "excess_m": 40.767,
+            "slope_pct": 227.35,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              36540,
+              4420,
+              36580,
+              4440
+            ],
+            "peak_xy": [
+              36580,
+              4440
+            ],
+            "drop_m": 44.719,
+            "original_drop_m": 6.63,
+            "excess_m": 38.089,
+            "slope_pct": 223.59,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 13,
+            "bbox_m": [
+              31140,
+              7820,
+              31280,
+              7880
+            ],
+            "peak_xy": [
+              31220,
+              7860
+            ],
+            "drop_m": 43.761,
+            "original_drop_m": 4.788,
+            "excess_m": 38.973,
+            "slope_pct": 218.8,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 8,
+            "bbox_m": [
+              36700,
+              4440,
+              36760,
+              4460
+            ],
+            "peak_xy": [
+              36760,
+              4460
+            ],
+            "drop_m": 42.915,
+            "original_drop_m": 7.637,
+            "excess_m": 35.277,
+            "slope_pct": 214.57,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 22,
+            "bbox_m": [
+              36220,
+              4400,
+              36420,
+              4420
+            ],
+            "peak_xy": [
+              36380,
+              4420
+            ],
+            "drop_m": 42.398,
+            "original_drop_m": 8.17,
+            "excess_m": 34.228,
+            "slope_pct": 211.99,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              36620,
+              4440,
+              36660,
+              4460
+            ],
+            "peak_xy": [
+              36640,
+              4460
+            ],
+            "drop_m": 42.163,
+            "original_drop_m": 7.486,
+            "excess_m": 34.677,
+            "slope_pct": 210.81,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 20,
+            "bbox_m": [
+              36380,
+              4740,
+              36560,
+              4760
+            ],
+            "peak_xy": [
+              36520,
+              4760
+            ],
+            "drop_m": 42.163,
+            "original_drop_m": 6.489,
+            "excess_m": 35.674,
+            "slope_pct": 210.82,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              36600,
+              4760,
+              36640,
+              4780
+            ],
+            "peak_xy": [
+              36600,
+              4780
+            ],
+            "drop_m": 41.368,
+            "original_drop_m": 5.315,
+            "excess_m": 36.053,
+            "slope_pct": 206.84,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              29020,
+              8880,
+              29040,
+              8880
+            ],
+            "peak_xy": [
+              29020,
+              8880
+            ],
+            "drop_m": 40.221,
+            "original_drop_m": 6.189,
+            "excess_m": 34.033,
+            "slope_pct": 201.11,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 9,
+            "bbox_m": [
+              36240,
+              4760,
+              36320,
+              4840
+            ],
+            "peak_xy": [
+              36320,
+              4780
+            ],
+            "drop_m": 39.889,
+            "original_drop_m": 5.63,
+            "excess_m": 34.259,
+            "slope_pct": 199.44,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              36760,
+              4680,
+              36800,
+              4720
+            ],
+            "peak_xy": [
+              36760,
+              4700
+            ],
+            "drop_m": 39.831,
+            "original_drop_m": 3.881,
+            "excess_m": 35.951,
+            "slope_pct": 199.16,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              36080,
+              4680,
+              36140,
+              4700
+            ],
+            "peak_xy": [
+              36100,
+              4700
+            ],
+            "drop_m": 39.161,
+            "original_drop_m": 4.708,
+            "excess_m": 34.453,
+            "slope_pct": 195.81,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              36140,
+              4580,
+              36160,
+              4620
+            ],
+            "peak_xy": [
+              36140,
+              4600
+            ],
+            "drop_m": 39.147,
+            "original_drop_m": 2.391,
+            "excess_m": 36.756,
+            "slope_pct": 195.74,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              31300,
+              7780,
+              31320,
+              7780
+            ],
+            "peak_xy": [
+              31300,
+              7780
+            ],
+            "drop_m": 38.984,
+            "original_drop_m": 3.643,
+            "excess_m": 35.341,
+            "slope_pct": 194.92,
+            "near_wetland": true,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              29080,
+              9380,
+              29100,
+              9380
+            ],
+            "peak_xy": [
+              29080,
+              9380
+            ],
+            "drop_m": 38.571,
+            "original_drop_m": 3.664,
+            "excess_m": 34.907,
+            "slope_pct": 192.86,
+            "near_wetland": true,
+            "near_open_water": false
+          }
+        ]
+      }
+    },
+    "open_water_or_overlap": {
+      "10": {
+        "count": 1517,
+        "nodes": 16139,
+        "top": [
+          {
+            "nodes": 66,
+            "bbox_m": [
+              1180,
+              32620,
+              1380,
+              32820
+            ],
+            "peak_xy": [
+              1340,
+              32780
+            ],
+            "drop_m": 64.29,
+            "original_drop_m": 3.437,
+            "excess_m": 60.853,
+            "slope_pct": 321.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 35,
+            "bbox_m": [
+              700,
+              29180,
+              840,
+              29320
+            ],
+            "peak_xy": [
+              760,
+              29300
+            ],
+            "drop_m": 59.579,
+            "original_drop_m": 1.456,
+            "excess_m": 58.123,
+            "slope_pct": 297.89,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 153,
+            "bbox_m": [
+              3140,
+              18840,
+              3640,
+              19240
+            ],
+            "peak_xy": [
+              3620,
+              19180
+            ],
+            "drop_m": 53.732,
+            "original_drop_m": 4.828,
+            "excess_m": 48.904,
+            "slope_pct": 268.66,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 115,
+            "bbox_m": [
+              1840,
+              34520,
+              2140,
+              34920
+            ],
+            "peak_xy": [
+              1900,
+              34580
+            ],
+            "drop_m": 52.476,
+            "original_drop_m": 1.223,
+            "excess_m": 51.254,
+            "slope_pct": 262.38,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 74,
+            "bbox_m": [
+              9340,
+              24680,
+              9520,
+              24980
+            ],
+            "peak_xy": [
+              9380,
+              24800
+            ],
+            "drop_m": 51.986,
+            "original_drop_m": 6.706,
+            "excess_m": 45.28,
+            "slope_pct": 259.93,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 31,
+            "bbox_m": [
+              1900,
+              35340,
+              2020,
+              35460
+            ],
+            "peak_xy": [
+              1920,
+              35380
+            ],
+            "drop_m": 51.28,
+            "original_drop_m": 0.01,
+            "excess_m": 51.269,
+            "slope_pct": 256.4,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 112,
+            "bbox_m": [
+              1100,
+              80700,
+              1460,
+              81100
+            ],
+            "peak_xy": [
+              1440,
+              80800
+            ],
+            "drop_m": 49.354,
+            "original_drop_m": 2.362,
+            "excess_m": 46.992,
+            "slope_pct": 246.77,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 64,
+            "bbox_m": [
+              6600,
+              22960,
+              6800,
+              23160
+            ],
+            "peak_xy": [
+              6660,
+              22980
+            ],
+            "drop_m": 47.441,
+            "original_drop_m": 1.799,
+            "excess_m": 45.643,
+            "slope_pct": 237.21,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 28,
+            "bbox_m": [
+              1220,
+              35860,
+              1320,
+              35960
+            ],
+            "peak_xy": [
+              1220,
+              35920
+            ],
+            "drop_m": 46.497,
+            "original_drop_m": 0.37,
+            "excess_m": 46.127,
+            "slope_pct": 232.49,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 49,
+            "bbox_m": [
+              2020,
+              37340,
+              2180,
+              37500
+            ],
+            "peak_xy": [
+              2120,
+              37480
+            ],
+            "drop_m": 45.747,
+            "original_drop_m": 0.102,
+            "excess_m": 45.645,
+            "slope_pct": 228.74,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 65,
+            "bbox_m": [
+              33320,
+              6660,
+              33540,
+              6900
+            ],
+            "peak_xy": [
+              33460,
+              6680
+            ],
+            "drop_m": 45.18,
+            "original_drop_m": 6.305,
+            "excess_m": 38.876,
+            "slope_pct": 225.9,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 41,
+            "bbox_m": [
+              48280,
+              21180,
+              48420,
+              21320
+            ],
+            "peak_xy": [
+              48320,
+              21300
+            ],
+            "drop_m": 43.286,
+            "original_drop_m": 4.426,
+            "excess_m": 38.86,
+            "slope_pct": 216.43,
+            "near_wetland": true,
+            "near_open_water": true
+          },
+          {
+            "nodes": 37,
+            "bbox_m": [
+              39560,
+              26980,
+              39700,
+              27120
+            ],
+            "peak_xy": [
+              39560,
+              27040
+            ],
+            "drop_m": 43.09,
+            "original_drop_m": 3.416,
+            "excess_m": 39.674,
+            "slope_pct": 215.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 106,
+            "bbox_m": [
+              45680,
+              22540,
+              45880,
+              22900
+            ],
+            "peak_xy": [
+              45800,
+              22560
+            ],
+            "drop_m": 42.43,
+            "original_drop_m": 4.908,
+            "excess_m": 37.522,
+            "slope_pct": 212.15,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 38,
+            "bbox_m": [
+              2300,
+              38240,
+              2440,
+              38380
+            ],
+            "peak_xy": [
+              2300,
+              38300
+            ],
+            "drop_m": 42.261,
+            "original_drop_m": 0.313,
+            "excess_m": 41.948,
+            "slope_pct": 211.3,
+            "near_wetland": false,
+            "near_open_water": true
+          }
+        ]
+      },
+      "20": {
+        "count": 325,
+        "nodes": 3635,
+        "top": [
+          {
+            "nodes": 58,
+            "bbox_m": [
+              1180,
+              32620,
+              1380,
+              32820
+            ],
+            "peak_xy": [
+              1340,
+              32780
+            ],
+            "drop_m": 64.29,
+            "original_drop_m": 3.437,
+            "excess_m": 60.853,
+            "slope_pct": 321.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 35,
+            "bbox_m": [
+              700,
+              29180,
+              840,
+              29320
+            ],
+            "peak_xy": [
+              760,
+              29300
+            ],
+            "drop_m": 59.579,
+            "original_drop_m": 1.456,
+            "excess_m": 58.123,
+            "slope_pct": 297.89,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 132,
+            "bbox_m": [
+              3140,
+              18840,
+              3640,
+              19240
+            ],
+            "peak_xy": [
+              3620,
+              19180
+            ],
+            "drop_m": 53.732,
+            "original_drop_m": 4.828,
+            "excess_m": 48.904,
+            "slope_pct": 268.66,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 104,
+            "bbox_m": [
+              1840,
+              34520,
+              2140,
+              34900
+            ],
+            "peak_xy": [
+              1900,
+              34580
+            ],
+            "drop_m": 52.476,
+            "original_drop_m": 1.223,
+            "excess_m": 51.254,
+            "slope_pct": 262.38,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 63,
+            "bbox_m": [
+              9360,
+              24700,
+              9500,
+              24960
+            ],
+            "peak_xy": [
+              9380,
+              24800
+            ],
+            "drop_m": 51.986,
+            "original_drop_m": 6.706,
+            "excess_m": 45.28,
+            "slope_pct": 259.93,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 25,
+            "bbox_m": [
+              1900,
+              35340,
+              2020,
+              35460
+            ],
+            "peak_xy": [
+              1920,
+              35380
+            ],
+            "drop_m": 51.28,
+            "original_drop_m": 0.01,
+            "excess_m": 51.269,
+            "slope_pct": 256.4,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 96,
+            "bbox_m": [
+              1100,
+              80700,
+              1460,
+              81100
+            ],
+            "peak_xy": [
+              1440,
+              80800
+            ],
+            "drop_m": 49.354,
+            "original_drop_m": 2.362,
+            "excess_m": 46.992,
+            "slope_pct": 246.77,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 56,
+            "bbox_m": [
+              6600,
+              22960,
+              6800,
+              23160
+            ],
+            "peak_xy": [
+              6660,
+              22980
+            ],
+            "drop_m": 47.441,
+            "original_drop_m": 1.799,
+            "excess_m": 45.643,
+            "slope_pct": 237.21,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 24,
+            "bbox_m": [
+              1220,
+              35860,
+              1320,
+              35960
+            ],
+            "peak_xy": [
+              1220,
+              35920
+            ],
+            "drop_m": 46.497,
+            "original_drop_m": 0.37,
+            "excess_m": 46.127,
+            "slope_pct": 232.49,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 41,
+            "bbox_m": [
+              2020,
+              37340,
+              2180,
+              37500
+            ],
+            "peak_xy": [
+              2120,
+              37480
+            ],
+            "drop_m": 45.747,
+            "original_drop_m": 0.102,
+            "excess_m": 45.645,
+            "slope_pct": 228.74,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 58,
+            "bbox_m": [
+              33320,
+              6660,
+              33540,
+              6900
+            ],
+            "peak_xy": [
+              33460,
+              6680
+            ],
+            "drop_m": 45.18,
+            "original_drop_m": 6.305,
+            "excess_m": 38.876,
+            "slope_pct": 225.9,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 34,
+            "bbox_m": [
+              48280,
+              21180,
+              48420,
+              21320
+            ],
+            "peak_xy": [
+              48320,
+              21300
+            ],
+            "drop_m": 43.286,
+            "original_drop_m": 4.426,
+            "excess_m": 38.86,
+            "slope_pct": 216.43,
+            "near_wetland": true,
+            "near_open_water": true
+          },
+          {
+            "nodes": 32,
+            "bbox_m": [
+              39560,
+              26980,
+              39700,
+              27120
+            ],
+            "peak_xy": [
+              39560,
+              27040
+            ],
+            "drop_m": 43.09,
+            "original_drop_m": 3.416,
+            "excess_m": 39.674,
+            "slope_pct": 215.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 87,
+            "bbox_m": [
+              45680,
+              22540,
+              45880,
+              22900
+            ],
+            "peak_xy": [
+              45800,
+              22560
+            ],
+            "drop_m": 42.43,
+            "original_drop_m": 4.908,
+            "excess_m": 37.522,
+            "slope_pct": 212.15,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 28,
+            "bbox_m": [
+              2300,
+              38240,
+              2420,
+              38360
+            ],
+            "peak_xy": [
+              2300,
+              38300
+            ],
+            "drop_m": 42.261,
+            "original_drop_m": 0.313,
+            "excess_m": 41.948,
+            "slope_pct": 211.3,
+            "near_wetland": false,
+            "near_open_water": true
+          }
+        ]
+      },
+      "30": {
+        "count": 196,
+        "nodes": 1307,
+        "top": [
+          {
+            "nodes": 51,
+            "bbox_m": [
+              1180,
+              32620,
+              1380,
+              32820
+            ],
+            "peak_xy": [
+              1340,
+              32780
+            ],
+            "drop_m": 64.29,
+            "original_drop_m": 3.437,
+            "excess_m": 60.853,
+            "slope_pct": 321.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 28,
+            "bbox_m": [
+              700,
+              29180,
+              840,
+              29320
+            ],
+            "peak_xy": [
+              760,
+              29300
+            ],
+            "drop_m": 59.579,
+            "original_drop_m": 1.456,
+            "excess_m": 58.123,
+            "slope_pct": 297.89,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 9,
+            "bbox_m": [
+              3600,
+              19120,
+              3640,
+              19220
+            ],
+            "peak_xy": [
+              3620,
+              19180
+            ],
+            "drop_m": 53.732,
+            "original_drop_m": 4.828,
+            "excess_m": 48.904,
+            "slope_pct": 268.66,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 43,
+            "bbox_m": [
+              1840,
+              34580,
+              1960,
+              34900
+            ],
+            "peak_xy": [
+              1900,
+              34580
+            ],
+            "drop_m": 52.476,
+            "original_drop_m": 1.223,
+            "excess_m": 51.254,
+            "slope_pct": 262.38,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 55,
+            "bbox_m": [
+              9360,
+              24700,
+              9500,
+              24960
+            ],
+            "peak_xy": [
+              9380,
+              24800
+            ],
+            "drop_m": 51.986,
+            "original_drop_m": 6.706,
+            "excess_m": 45.28,
+            "slope_pct": 259.93,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 22,
+            "bbox_m": [
+              1900,
+              35340,
+              2020,
+              35460
+            ],
+            "peak_xy": [
+              1920,
+              35380
+            ],
+            "drop_m": 51.28,
+            "original_drop_m": 0.01,
+            "excess_m": 51.269,
+            "slope_pct": 256.4,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 8,
+            "bbox_m": [
+              3380,
+              19080,
+              3420,
+              19140
+            ],
+            "peak_xy": [
+              3380,
+              19080
+            ],
+            "drop_m": 49.936,
+            "original_drop_m": 5.735,
+            "excess_m": 44.201,
+            "slope_pct": 249.68,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 25,
+            "bbox_m": [
+              1960,
+              34520,
+              2120,
+              34700
+            ],
+            "peak_xy": [
+              2000,
+              34560
+            ],
+            "drop_m": 49.893,
+            "original_drop_m": 0.45,
+            "excess_m": 49.443,
+            "slope_pct": 249.46,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 31,
+            "bbox_m": [
+              1280,
+              80700,
+              1460,
+              80880
+            ],
+            "peak_xy": [
+              1440,
+              80800
+            ],
+            "drop_m": 49.354,
+            "original_drop_m": 2.362,
+            "excess_m": 46.992,
+            "slope_pct": 246.77,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 12,
+            "bbox_m": [
+              1980,
+              34760,
+              2080,
+              34860
+            ],
+            "peak_xy": [
+              2060,
+              34780
+            ],
+            "drop_m": 49.338,
+            "original_drop_m": 0.413,
+            "excess_m": 48.925,
+            "slope_pct": 246.69,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 17,
+            "bbox_m": [
+              3160,
+              18940,
+              3320,
+              18980
+            ],
+            "peak_xy": [
+              3260,
+              18960
+            ],
+            "drop_m": 49.336,
+            "original_drop_m": 9.548,
+            "excess_m": 39.787,
+            "slope_pct": 246.68,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 11,
+            "bbox_m": [
+              3460,
+              19020,
+              3560,
+              19120
+            ],
+            "peak_xy": [
+              3540,
+              19080
+            ],
+            "drop_m": 47.685,
+            "original_drop_m": 4.706,
+            "excess_m": 42.98,
+            "slope_pct": 238.43,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 5,
+            "bbox_m": [
+              6620,
+              22960,
+              6660,
+              22980
+            ],
+            "peak_xy": [
+              6660,
+              22980
+            ],
+            "drop_m": 47.441,
+            "original_drop_m": 1.799,
+            "excess_m": 45.643,
+            "slope_pct": 237.21,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              3480,
+              19180,
+              3480,
+              19200
+            ],
+            "peak_xy": [
+              3480,
+              19200
+            ],
+            "drop_m": 47.375,
+            "original_drop_m": 4.773,
+            "excess_m": 42.601,
+            "slope_pct": 236.87,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              3360,
+              18980,
+              3380,
+              19040
+            ],
+            "peak_xy": [
+              3360,
+              19020
+            ],
+            "drop_m": 47.272,
+            "original_drop_m": 6.359,
+            "excess_m": 40.913,
+            "slope_pct": 236.36,
+            "near_wetland": false,
+            "near_open_water": true
+          }
+        ]
+      },
+      "35": {
+        "count": 121,
+        "nodes": 653,
+        "top": [
+          {
+            "nodes": 48,
+            "bbox_m": [
+              1180,
+              32620,
+              1380,
+              32820
+            ],
+            "peak_xy": [
+              1340,
+              32780
+            ],
+            "drop_m": 64.29,
+            "original_drop_m": 3.437,
+            "excess_m": 60.853,
+            "slope_pct": 321.45,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              760,
+              29300,
+              760,
+              29320
+            ],
+            "peak_xy": [
+              760,
+              29320
+            ],
+            "drop_m": 59.579,
+            "original_drop_m": 1.456,
+            "excess_m": 58.123,
+            "slope_pct": 297.89,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 18,
+            "bbox_m": [
+              700,
+              29180,
+              840,
+              29280
+            ],
+            "peak_xy": [
+              820,
+              29240
+            ],
+            "drop_m": 54.397,
+            "original_drop_m": 0.368,
+            "excess_m": 54.028,
+            "slope_pct": 271.98,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 7,
+            "bbox_m": [
+              3600,
+              19120,
+              3640,
+              19180
+            ],
+            "peak_xy": [
+              3620,
+              19180
+            ],
+            "drop_m": 53.732,
+            "original_drop_m": 4.828,
+            "excess_m": 48.904,
+            "slope_pct": 268.66,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              1900,
+              34580,
+              1920,
+              34600
+            ],
+            "peak_xy": [
+              1900,
+              34580
+            ],
+            "drop_m": 52.476,
+            "original_drop_m": 1.223,
+            "excess_m": 51.254,
+            "slope_pct": 262.38,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              9380,
+              24780,
+              9400,
+              24820
+            ],
+            "peak_xy": [
+              9380,
+              24800
+            ],
+            "drop_m": 51.986,
+            "original_drop_m": 6.706,
+            "excess_m": 45.28,
+            "slope_pct": 259.93,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 3,
+            "bbox_m": [
+              1920,
+              35360,
+              1940,
+              35380
+            ],
+            "peak_xy": [
+              1920,
+              35380
+            ],
+            "drop_m": 51.28,
+            "original_drop_m": 0.01,
+            "excess_m": 51.269,
+            "slope_pct": 256.4,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 15,
+            "bbox_m": [
+              1920,
+              35360,
+              2020,
+              35460
+            ],
+            "peak_xy": [
+              1980,
+              35380
+            ],
+            "drop_m": 50.483,
+            "original_drop_m": 0.299,
+            "excess_m": 50.184,
+            "slope_pct": 252.41,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 24,
+            "bbox_m": [
+              9360,
+              24860,
+              9480,
+              24960
+            ],
+            "peak_xy": [
+              9360,
+              24940
+            ],
+            "drop_m": 50.386,
+            "original_drop_m": 2.676,
+            "excess_m": 47.71,
+            "slope_pct": 251.93,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              3380,
+              19080,
+              3400,
+              19080
+            ],
+            "peak_xy": [
+              3380,
+              19080
+            ],
+            "drop_m": 49.936,
+            "original_drop_m": 5.735,
+            "excess_m": 44.201,
+            "slope_pct": 249.68,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 13,
+            "bbox_m": [
+              1960,
+              34520,
+              2040,
+              34620
+            ],
+            "peak_xy": [
+              2000,
+              34560
+            ],
+            "drop_m": 49.893,
+            "original_drop_m": 0.45,
+            "excess_m": 49.443,
+            "slope_pct": 249.46,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 10,
+            "bbox_m": [
+              2040,
+              34660,
+              2120,
+              34700
+            ],
+            "peak_xy": [
+              2060,
+              34680
+            ],
+            "drop_m": 49.686,
+            "original_drop_m": 0.651,
+            "excess_m": 49.035,
+            "slope_pct": 248.43,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 18,
+            "bbox_m": [
+              1840,
+              34800,
+              1940,
+              34900
+            ],
+            "peak_xy": [
+              1840,
+              34840
+            ],
+            "drop_m": 49.459,
+            "original_drop_m": 1.537,
+            "excess_m": 47.922,
+            "slope_pct": 247.29,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 16,
+            "bbox_m": [
+              1380,
+              80720,
+              1460,
+              80880
+            ],
+            "peak_xy": [
+              1440,
+              80800
+            ],
+            "drop_m": 49.354,
+            "original_drop_m": 2.362,
+            "excess_m": 46.992,
+            "slope_pct": 246.77,
+            "near_wetland": false,
+            "near_open_water": true
+          },
+          {
+            "nodes": 11,
+            "bbox_m": [
+              1980,
+              34760,
+              2080,
+              34860
+            ],
+            "peak_xy": [
+              2060,
+              34780
+            ],
+            "drop_m": 49.338,
+            "original_drop_m": 0.413,
+            "excess_m": 48.925,
+            "slope_pct": 246.69,
+            "near_wetland": false,
+            "near_open_water": true
+          }
+        ]
+      }
+    },
+    "outside_100m_proxy": {
+      "10": {
+        "count": 43,
+        "nodes": 148,
+        "top": [
+          {
+            "nodes": 14,
+            "bbox_m": [
+              52660,
+              7560,
+              52720,
+              7660
+            ],
+            "peak_xy": [
+              52680,
+              7620
+            ],
+            "drop_m": 17.561,
+            "original_drop_m": 3.44,
+            "excess_m": 14.12,
+            "slope_pct": 87.8,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 6,
+            "bbox_m": [
+              55960,
+              8980,
+              56000,
+              9020
+            ],
+            "peak_xy": [
+              55980,
+              9000
+            ],
+            "drop_m": 15.098,
+            "original_drop_m": 8.45,
+            "excess_m": 6.648,
+            "slope_pct": 75.49,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              50240,
+              8160,
+              50260,
+              8180
+            ],
+            "peak_xy": [
+              50260,
+              8180
+            ],
+            "drop_m": 15.055,
+            "original_drop_m": 5.733,
+            "excess_m": 9.322,
+            "slope_pct": 75.27,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              49240,
+              9040,
+              49260,
+              9060
+            ],
+            "peak_xy": [
+              49240,
+              9040
+            ],
+            "drop_m": 14.252,
+            "original_drop_m": 4.777,
+            "excess_m": 9.476,
+            "slope_pct": 71.26,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 13,
+            "bbox_m": [
+              1840,
+              58260,
+              1920,
+              58300
+            ],
+            "peak_xy": [
+              1920,
+              58280
+            ],
+            "drop_m": 13.637,
+            "original_drop_m": 7.853,
+            "excess_m": 5.784,
+            "slope_pct": 68.18,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              65320,
+              63340,
+              65320,
+              63360
+            ],
+            "peak_xy": [
+              65320,
+              63360
+            ],
+            "drop_m": 13.628,
+            "original_drop_m": 6.372,
+            "excess_m": 7.256,
+            "slope_pct": 68.14,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              53780,
+              7280,
+              53800,
+              7320
+            ],
+            "peak_xy": [
+              53800,
+              7300
+            ],
+            "drop_m": 13.297,
+            "original_drop_m": 4.019,
+            "excess_m": 9.278,
+            "slope_pct": 66.48,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              63760,
+              63500,
+              63780,
+              63540
+            ],
+            "peak_xy": [
+              63780,
+              63520
+            ],
+            "drop_m": 13.165,
+            "original_drop_m": 7.12,
+            "excess_m": 6.045,
+            "slope_pct": 65.83,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              65100,
+              63520,
+              65100,
+              63540
+            ],
+            "peak_xy": [
+              65100,
+              63540
+            ],
+            "drop_m": 13.029,
+            "original_drop_m": 7.439,
+            "excess_m": 5.59,
+            "slope_pct": 65.15,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              52740,
+              7320,
+              52780,
+              7340
+            ],
+            "peak_xy": [
+              52740,
+              7320
+            ],
+            "drop_m": 12.911,
+            "original_drop_m": 7.402,
+            "excess_m": 5.509,
+            "slope_pct": 64.55,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 4,
+            "bbox_m": [
+              6500,
+              44560,
+              6540,
+              44580
+            ],
+            "peak_xy": [
+              6520,
+              44560
+            ],
+            "drop_m": 12.826,
+            "original_drop_m": 7.63,
+            "excess_m": 5.197,
+            "slope_pct": 64.13,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 3,
+            "bbox_m": [
+              50960,
+              8100,
+              50960,
+              8140
+            ],
+            "peak_xy": [
+              50960,
+              8120
+            ],
+            "drop_m": 12.387,
+            "original_drop_m": 6.907,
+            "excess_m": 5.48,
+            "slope_pct": 61.93,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 5,
+            "bbox_m": [
+              59580,
+              51640,
+              59620,
+              51660
+            ],
+            "peak_xy": [
+              59600,
+              51640
+            ],
+            "drop_m": 12.192,
+            "original_drop_m": 7.137,
+            "excess_m": 5.056,
+            "slope_pct": 60.96,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              55800,
+              9040,
+              55800,
+              9060
+            ],
+            "peak_xy": [
+              55800,
+              9060
+            ],
+            "drop_m": 12.097,
+            "original_drop_m": 5.579,
+            "excess_m": 6.519,
+            "slope_pct": 60.49,
+            "near_wetland": false,
+            "near_open_water": false
+          },
+          {
+            "nodes": 2,
+            "bbox_m": [
+              56040,
+              8920,
+              56060,
+              8920
+            ],
+            "peak_xy": [
+              56040,
+              8920
+            ],
+            "drop_m": 12.024,
+            "original_drop_m": 6.084,
+            "excess_m": 5.94,
+            "slope_pct": 60.12,
+            "near_wetland": false,
+            "near_open_water": false
+          }
+        ]
+      },
+      "20": {
+        "count": 0,
+        "nodes": 0,
+        "top": []
+      },
+      "30": {
+        "count": 0,
+        "nodes": 0,
+        "top": []
+      },
+      "35": {
+        "count": 0,
+        "nodes": 0,
+        "top": []
+      }
+    }
+  }
+}

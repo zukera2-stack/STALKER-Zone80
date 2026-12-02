@@ -604,7 +604,18 @@ current_package:
     wetland_defect: "Owner screenshot: steep artificial basin at shallow wetland X36240 Y4440; original elevated wetland, no lake or river samples in 1100x900m audit crop"
     wetland_slope_example: "X36240 Y4400=39.01m ASL, Y4420=2.19m ASL; 36.82m drop per 20m"
     runtime: "Day mission READY, 12:00 clear, manual jumps and blend actions confirmed in RPT"
-  next: "D12: address owner-reported elevated wetland artificial basin and steep banks in separate wetland contract; retain open-water shore13, Q3 and owner-selected 150/500m detail blend. Diagnose failed curved boat route separately. Full repeat and Worker/cache before production. No promotion."
+  steep_bank_audit13:
+    status: "Full-grid read-only audit; reported wetland not unique"
+    criteria: "20m axis edges, absolute drop >=20m and >=5m increase over raw GM, within 100m Manhattan hydro proximity proxy"
+    wetland_only_clusters: 26
+    wetland_only_nodes: 553
+    wetland_only_max_drop_m: 45.47
+    open_water_or_overlap_clusters: 325
+    open_water_or_overlap_nodes: 3635
+    open_water_or_overlap_max_drop_m: 64.29
+    outside_proximity_clusters: 0
+    caveat: "Connected vertex clusters, not distinct waterbodies; threshold fragments and proximity association are not exact source attribution"
+  next: "D12: use steep-bank audit13 to target artificial terrain cuts; review highest-severity sites and classify elevated marsh versus permanent water before selecting corrections. Preserve accepted open-water extent, navigation, Q3 and 150/500m detail blend; no blanket regrading. Curved boat route, repeat and Worker/cache remain open. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
