@@ -1,0 +1,1519 @@
+diff --git a/GameRealisticMap.Arma3/Nature/Lakes/LakeSurfaceGenerator.cs b/GameRealisticMap.Arma3/Nature/Lakes/LakeSurfaceGenerator.cs
+index 8a26187..7f8d16d 100644
+--- a/GameRealisticMap.Arma3/Nature/Lakes/LakeSurfaceGenerator.cs
++++ b/GameRealisticMap.Arma3/Nature/Lakes/LakeSurfaceGenerator.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Numerics;
++using System.Numerics;
+ using GameRealisticMap.Arma3.Assets;
+ using GameRealisticMap.Arma3.TerrainBuilder;
+ using GameRealisticMap.ElevationModel;
+@@ -24,6 +24,8 @@ namespace GameRealisticMap.Arma3.Nature.Lakes
+ 
+         public async Task<IEnumerable<TerrainBuilderObject>> Generate(IArma3MapConfig config, IContext context, IProgressScope scope)
+         {
++            if (context is IBuildContext build && build.Options.NativeSea != null)
++                return Array.Empty<TerrainBuilderObject>();
+             var lakes = (await context.GetDataAsync<ElevationWithLakesData>()).Lakes;
+             var result = new List<TerrainBuilderObject>();
+             var minimalPondSize = GetMinimalPondSize();
+diff --git a/GameRealisticMap.Test/ElevationModel/NativeDirectedWavesTest.cs b/GameRealisticMap.Test/ElevationModel/NativeDirectedWavesTest.cs
+new file mode 100644
+index 0000000..4feff48
+--- /dev/null
++++ b/GameRealisticMap.Test/ElevationModel/NativeDirectedWavesTest.cs
+@@ -0,0 +1,78 @@
++using GameRealisticMap.ElevationModel;
++using GameRealisticMap.ElevationModel.Constrained;
++using GameRealisticMap.Geometries;
++using Pmad.ProgressTracking;
++using Xunit;
++using System.Reflection;
++
++namespace GameRealisticMap.Test.ElevationModel;
++public class NativeDirectedWavesTest
++{
++    static void CheckGraph(int seed)
++    {
++        var random = new Random(seed);
++        var area = new TerrainAreaUTM(new CoordinateSharp.UniversalTransverseMercator("U",35,661777,5667823),20,64);
++        var a = new ElevationConstraintGrid(area,new ElevationGrid(64,20),new NoProgress());
++        var b = new ElevationConstraintGrid(area,new ElevationGrid(64,20),new NoProgress());
++        var aa = new List<ElevationConstraintNode>();
++        var bb = new List<ElevationConstraintNode>();
++        for (int i=0;i<200;i++)
++        {
++            var p = new TerrainPoint(20+(i%20)*10,20+(i/20)*10);
++            aa.Add(a.NodeSoft(p)); bb.Add(b.NodeSoft(p));
++            var h = random.Next(-10,30);
++            aa[i].WantedInitialRelativeElevation=h;bb[i].WantedInitialRelativeElevation=h;
++            if(i%11==0){aa[i].SetElevation(h);bb[i].SetElevation(h);}
++            if(i%7==0){aa[i].LowerLimitRelativeElevation=-2;bb[i].LowerLimitRelativeElevation=-2;}
++        }
++        // Random DAG plus duplicate dependencies, a cycle, and self-loop.
++        for(int i=1;i<200;i++)for(int j=0;j<3;j++)
++        {int k=random.Next(i);aa[i].MustBeLowerThan(aa[k]);bb[i].MustBeLowerThan(bb[k]);}
++        aa[4].MustBeLowerThan(aa[5]);aa[5].MustBeLowerThan(aa[4]);
++        bb[4].MustBeLowerThan(bb[5]);bb[5].MustBeLowerThan(bb[4]);
++        aa[3].MustBeLowerThan(aa[3]);bb[3].MustBeLowerThan(bb[3]);
++        typeof(ElevationConstraintGrid).GetMethod("Solve",BindingFlags.Instance|BindingFlags.NonPublic)!.Invoke(a,null);
++        Assert.True(b.TrySolveDirectedWaves());
++        Assert.Equal(aa.Select(x=>x.Elevation).ToArray(),bb.Select(x=>x.Elevation).ToArray());
++    }
++    [Theory]
++    [InlineData(0)][InlineData(1)][InlineData(42)][InlineData(87)]
++    public void DirectedSolverMatchesStock(int seed)=>CheckGraph(seed);
++
++    [Fact]
++    public void EqualHeightConstraintsFailClosedToStock()
++    {
++        var area=new TerrainAreaUTM(new CoordinateSharp.UniversalTransverseMercator("U",35,661777,5667823),20,64);
++        var a=new ElevationConstraintGrid(area,new ElevationGrid(64,20),new NoProgress());
++        var x=a.NodeSoft(new TerrainPoint(10,10));var y=a.NodeSoft(new TerrainPoint(20,20));
++        x.MustBeSameThan(y);
++        Assert.False(a.TrySolveDirectedWaves());
++        Assert.Null(x.Elevation);Assert.Null(y.Elevation);
++    }
++    [Fact]
++    public void NativeGridRepeatIsExact()
++    {
++        var area=new TerrainAreaUTM(new CoordinateSharp.UniversalTransverseMercator("U",35,661777,5667823),20,64);
++        float[] Run()
++        {
++            var grid=new ElevationGrid(64,20);
++            for(int y=0;y<64;y++)for(int x=0;x<64;x++)grid[x,y]=100+x*0.2f+y*0.1f;
++            var a=new ElevationConstraintGrid(area,grid,new NoProgress());
++            ElevationConstraintNode? last=null;
++            for(int i=0;i<100;i++)
++            {
++                var node=a.NodeSoft(new TerrainPoint(80+i*9,300+(i%7)*3));
++                node.WantedInitialRelativeElevation=-1;
++                node.LowerLimitRelativeElevation=-4;
++                if(last!=null)node.MustBeLowerThan(last);
++                last=node;
++            }
++            a.SolveAndApplyOnGridNative();
++            return Enumerable.Range(0,64*64).Select(i=>grid[i%64,i/64]).ToArray();
++        }
++        var a=Run();var b=Run();
++        Assert.Equal(a,b);
++        Assert.All(a,v=>Assert.True(float.IsFinite(v)));
++        Assert.True(a.Where((v,i)=>v!=100+(i%64)*0.2f+(i/64)*0.1f).Any());
++    }
++}
+diff --git a/GameRealisticMap.Test/ElevationModel/NativeSeaCoverageAuditTest.cs b/GameRealisticMap.Test/ElevationModel/NativeSeaCoverageAuditTest.cs
+new file mode 100644
+index 0000000..ac2faab
+--- /dev/null
++++ b/GameRealisticMap.Test/ElevationModel/NativeSeaCoverageAuditTest.cs
+@@ -0,0 +1,44 @@
++using GameRealisticMap.ElevationModel;
++using GameRealisticMap.Geometries;
++using GameRealisticMap.Nature.Lakes;
++using GameRealisticMap.Nature.Watercourses;
++namespace GameRealisticMap.Test.ElevationModel
++{
++    public class NativeSeaCoverageAuditTest
++    {
++        static TerrainPolygon Box(float x0,float y0,float x1,float y1)=>TerrainPolygon.FromRectangle(new TerrainPoint(x0,y0),new TerrainPoint(x1,y1));
++        static NativeSeaResult Run(ElevationGrid grid,List<TerrainPolygon> lakes,List<LakeWithElevation> basins,List<TerrainPolygon>? rivers=null)
++        {
++            var r=rivers??new();
++            return NativeSeaElevationProcessor.Apply(grid,new LakesData(lakes),new WatercoursesData(new List<Watercourse>(),r){TaggedPolygons=r},basins,new NativeSeaProfile{AutomaticDatum=true});
++        }
++        [Fact] public void NarrowAndHighAreSeparateFailureReasons()
++        {
++            var g=new ElevationGrid(64,20);g.Fill(140);
++            var narrow=Box(100,100,140,600);var high=Box(400,400,700,700);
++            var r=Run(g,new(){narrow,high},new(){new(narrow,140.2f,140),new(high,140.2f,140)});
++            var a=r.Audit.Regions;
++            Assert.Contains(a,x=>x.InteriorNodes>0&&x.CertifiedNodes==0&&x.RejectedShiftNodes==0);
++            Assert.Contains(a,x=>x.CertifiedNodes>0&&x.TargetNodes==0&&x.RejectedHighShiftNodes==x.CertifiedNodes);
++            Assert.All(r.Audit.Coverage,x=>Assert.Equal(0,x.WetNodes));
++        }
++        [Fact] public void OverlapAndDepthErrorAreReportedWithoutChangingContainment()
++        {
++            var g=new ElevationGrid(64,20);g.Fill(111);
++            var p=Box(200,200,600,600);
++            var r=Run(g,new(){p},new(){new(p,112.2f,112),new(p,120.2f,120)});
++            Assert.True(r.Audit.OverlappingInconsistentSeeds>0);
++            Assert.Contains(r.Audit.Regions,x=>x.ConflictStillWetNodes>0&&x.ConflictDryNodes==0);
++            Assert.All(r.Audit.Regions,x=>Assert.Equal(x.ConflictingNodes,x.ConflictStillWetNodes+x.ConflictDryNodes));
++            Assert.Equal(0,r.Audit.OutsideSubmergedNodes);Assert.Equal(0,r.Audit.EdgesOverTenPercentagePoints);
++        }
++        [Fact] public void CoverageCountsThePolygonsOwnCertifiedNodes()
++        {
++            var g=new ElevationGrid(64,20);g.Fill(111);
++            var p=Box(100,100,500,500);var narrow=Box(200,200,240,450);
++            var r=Run(g,new(){p},new(){new(p,112.2f,112)},new(){narrow});
++            var river=Assert.Single(r.Audit.Coverage.Where(x=>x.Kind=="river_polygon"));
++            Assert.True(river.InteriorNodes>0);Assert.Equal(0,river.CertifiedNodes);Assert.Equal(0,river.WetNodes);
++        }
++    }
++}
+\ No newline at end of file
+diff --git a/GameRealisticMap.Test/ElevationModel/NativeSeaElevationProcessorTest.cs b/GameRealisticMap.Test/ElevationModel/NativeSeaElevationProcessorTest.cs
+new file mode 100644
+index 0000000..d644c9b
+--- /dev/null
++++ b/GameRealisticMap.Test/ElevationModel/NativeSeaElevationProcessorTest.cs
+@@ -0,0 +1,174 @@
++using GameRealisticMap.ElevationModel;
++using GameRealisticMap.Geometries;
++using GameRealisticMap.ManMade.Airports;
++using GameRealisticMap.ManMade.Buildings;
++using GameRealisticMap.ManMade.Railways;
++using GameRealisticMap.ManMade.Roads;
++using GameRealisticMap.Nature.Lakes;
++using GameRealisticMap.Nature.Watercourses;
++using GameRealisticMap.Osm;
++using Pmad.ProgressTracking;
++
++namespace GameRealisticMap.Test.ElevationModel
++{
++    public class NativeSeaElevationProcessorTest
++    {
++        private static TerrainPolygon Box(float x0,float y0,float x1,float y1) =>
++            TerrainPolygon.FromRectangle(new TerrainPoint(x0,y0),new TerrainPoint(x1,y1));
++        private static WatercoursesData NoRivers() => new(new List<Watercourse>(),new List<TerrainPolygon>());
++
++        [Fact]
++        public void DryGuardPreservesIslandAndWorldEdgeAndInput()
++        {
++            var grid=new ElevationGrid(32,20);grid.Fill(101.5f);
++            var poly=Assert.Single(Box(0,0,500,500).Substract(Box(220,220,300,300)));
++            var lakes=new LakesData(new List<TerrainPolygon>{poly});
++            var r=NativeSeaElevationProcessor.Apply(grid,lakes,NoRivers(),
++                Array.Empty<LakeWithElevation>(),new NativeSeaProfile{MaximumSeaLevel=0.1f});
++            Assert.Equal(101.5f,grid[8,8]);
++            Assert.Equal(-0.5f,r.Elevation[8,8],3);
++            Assert.True(r.Elevation[13,13]>=0.35f);
++            Assert.True(r.Elevation[0,8]>=0.35f);
++            Assert.True(r.Elevation[31,8]>=0.35f);
++            Assert.True(r.Audit.SubmergedNodes>0);
++            Assert.Equal(0,r.Audit.OutsideSubmergedNodes);
++            Assert.Equal(0,r.Audit.SubmergedWorldEdgeNodes);
++        }
++
++        [Fact]
++        public void PilotUsesComputedWaterLevelAndOriginalGridIsUnchanged()
++        {
++            var grid=new ElevationGrid(64,20);grid.Fill(111.75f);
++            var p=Box(400,400,800,800);
++            var anchor=new TerrainPoint(600,600);
++            grid[30,30]=110.85f;
++            var l=new LakesData(new List<TerrainPolygon>()){WetlandPolygons=new(){p}};
++            var generated=new[]{new LakeWithElevation(p,111.35f,111.30f)};
++            var result=NativeSeaElevationProcessor.Apply(grid,l,NoRivers(),generated,
++                new NativeSeaProfile{WetlandAnchor=anchor,LocalFalloff=300});
++            Assert.Equal(-0.45f,result.Elevation[30,30],3);
++            Assert.Equal(110.85f,grid[30,30]);
++            Assert.Equal(111.30f,result.Audit.PilotSourceWaterLevel!.Value,3);
++            Assert.Equal(9.75f,result.Elevation[1,1],3);
++            Assert.Equal(0,result.Audit.OutsideSubmergedNodes);
++        }
++
++        [Fact]
++        public void StandardElevationBuilderUsesOptInProcessor()
++        {
++            var area=TerrainAreaUTM.CreateFromCenter(new CoordinateSharp.Coordinate(0,0),20,32);
++            var grid=new ElevationGrid(32,20);grid.Fill(101.5f);
++            var options=new MapProcessingOptions{NativeSea=new NativeSeaProfile()};
++            var ctx=new BuildContextMock(area,new NoneOsmDataSource(),options);
++            var poly=Box(80,80,440,440);
++            ctx.SetData(new LakesData(new List<TerrainPolygon>{poly}));
++            ctx.SetData(new ElevationWithLakesData(grid,new List<LakeWithElevation>()));
++            ctx.SetData(new RoadsData(new List<Road>()));
++            ctx.SetData(new RailwaysData(new List<Railway>()));
++            ctx.SetData(NoRivers());
++            var r=new ElevationBuilder().Build(ctx,new NoProgress());
++            Assert.NotNull(r.NativeSeaAudit);
++            Assert.Equal(-0.5f,r.Elevation[12,12],3);
++            Assert.True(r.Elevation[0,0]>=0.25f);
++            Assert.Equal(101.5f,grid[12,12]);
++        }
++
++        [Fact]
++        public void DisabledProfileLeavesStandardElevations()
++        {
++            var area=TerrainAreaUTM.CreateFromCenter(new CoordinateSharp.Coordinate(0,0),20,32);
++            var grid=new ElevationGrid(32,20);grid.Fill(101.5f);
++            var ctx=new BuildContextMock(area,new NoneOsmDataSource(),new MapProcessingOptions());
++            ctx.SetData(new ElevationWithLakesData(grid,new List<LakeWithElevation>()));
++            ctx.SetData(new RoadsData(new List<Road>()));
++            ctx.SetData(new RailwaysData(new List<Railway>()));
++            ctx.SetData(NoRivers());
++            var r=new ElevationBuilder().Build(ctx,new NoProgress());
++            Assert.Null(r.NativeSeaAudit);
++            Assert.Equal(101.5f,r.Elevation[12,12]);
++        }
++
++        [Fact]
++        public void DeepWaterBankCorrectionIsBounded()
++        {
++            var grid=new ElevationGrid(32,20);grid.Fill(99.5f);
++            var poly=Box(100,100,500,500);
++            var r=NativeSeaElevationProcessor.Apply(grid,new LakesData(new List<TerrainPolygon>{poly}),NoRivers(),
++                Array.Empty<LakeWithElevation>(),new NativeSeaProfile());
++            Assert.Equal(0,r.Audit.OutsideSubmergedNodes);
++            Assert.Equal(0,r.Audit.SubmergedWorldEdgeNodes);
++            Assert.Equal(0,r.Audit.EdgesOverTenPercentagePoints);
++            Assert.True(r.Audit.WetRaisedNodes>0);
++            Assert.Equal(-2.5f,r.Elevation[15,15],3);
++            Assert.Equal(99.5f,grid[15,15],3);
++        }
++
++
++        [Fact]
++        public void AutomaticDatumHandlesIndependentLakesAndRiverArea()
++        {
++            var grid=new ElevationGrid(128,20);grid.Fill(112f);
++            var a=Box(200,200,600,600);var b=Box(1300,1300,1800,1800);
++            var river=Box(1200,200,1600,600);
++            for(int y=10;y<=30;y++)for(int x=10;x<=30;x++)grid[x,y]=109f;
++            for(int y=65;y<=90;y++)for(int x=65;x<=90;x++)grid[x,y]=119f;
++            var lakes=new LakesData(new List<TerrainPolygon>{a,b});
++            var rivers=new WatercoursesData(new List<Watercourse>(),new List<TerrainPolygon>{river}){TaggedPolygons=new(){river}};
++            var basins=new[]{new LakeWithElevation(a,110.2f,110),new LakeWithElevation(b,120.2f,120)};
++            var p=new NativeSeaProfile{AutomaticDatum=true};
++            var r=NativeSeaElevationProcessor.Apply(grid,lakes,rivers,basins,p);
++            Assert.Equal(-1,r.Elevation[20,20],3);
++            Assert.Equal(-1,r.Elevation[75,75],3);
++            Assert.Equal(-0.8f,r.Elevation[70,20],3);
++            Assert.Equal(0,r.Audit.OutsideSubmergedNodes);
++            Assert.Equal(0,r.Audit.EdgesOverTenPercentagePoints);
++            Assert.Equal(3,r.Audit.Regions.Count);
++            Assert.Equal(112f,grid[70,20]);
++            var rr=NativeSeaElevationProcessor.Apply(grid,new LakesData(new List<TerrainPolygon>{b,a}),rivers,basins.Reverse().ToArray(),p);
++            for(int y=0;y<128;y++)for(int x=0;x<128;x++)Assert.Equal(r.Elevation[x,y],rr.Elevation[x,y]);
++        }
++
++        [Fact]
++        public void ConflictingDatumUsesShallowerBoundAndAuditsFailure()
++        {
++            var grid=new ElevationGrid(64,20);grid.Fill(111f);
++            var a=Box(100,200,400,500);var b=Box(440,200,740,500);
++            var basins=new[]{new LakeWithElevation(a,112.2f,112),new LakeWithElevation(b,130.2f,130)};
++            var p=new NativeSeaProfile{AutomaticDatum=true};
++            var r=NativeSeaElevationProcessor.Apply(grid,new LakesData(new List<TerrainPolygon>{a,b}),NoRivers(),basins,p);
++            Assert.True(r.Audit.ConflictingDatumSeeds>0);
++            Assert.Equal(0,r.Audit.OutsideSubmergedNodes);
++            Assert.Equal(0,r.Audit.EdgesOverTenPercentagePoints);
++            Assert.True(r.Audit.Regions.Any(x=>x.ConflictingNodes>0));
++        }
++
++
++        [Fact]
++        public void RasterCertificateAgreesWithNativeGeometry()
++        {
++            var poly=new TerrainPolygon(new List<TerrainPoint>{new(10,10),new(350,25),new(350,350),new(210,260),new(10,350),new(10,10)},
++                new List<List<TerrainPoint>>{new(){new(60,60),new(140,60),new(140,140),new(60,140),new(60,60)}});
++            Assert.True(poly.AsPolygon.IsValid);
++            const int n=20;const float cell=20;
++            float clear=MathF.Sqrt(2)*cell+1.001f;
++            var visited=new HashSet<int>();
++            NativeSeaPolygonRaster.VisitInterior(poly,n,cell,clear,k=>Assert.True(visited.Add(k)));
++            for(int y=1;y<n-1;y++)for(int x=1;x<n-1;x++)
++            {
++                var point=new TerrainPoint(x*cell,y*cell);
++                Assert.Equal(poly.ContainsRaw(point)&&poly.DistanceFromBoundary(point)>clear,visited.Contains(y*n+x));
++            }
++        }
++
++
++        [Fact]
++        public void InvalidProfileAndMissingPilotFailClosed()
++        {
++            Assert.Throws<ArgumentOutOfRangeException>(()=>new NativeSeaProfile{MaximumSeaLevel=float.NaN}.Validate());
++            var grid=new ElevationGrid(32,20);grid.Fill(110f);
++            Assert.Throws<InvalidOperationException>(()=>NativeSeaElevationProcessor.Apply(grid,
++                new LakesData(new List<TerrainPolygon>()),NoRivers(),Array.Empty<LakeWithElevation>(),
++                new NativeSeaProfile{WetlandAnchor=new TerrainPoint(200,200)}));
++        }
++    }
++}
+diff --git a/GameRealisticMap.Test/ElevationModel/NativeWetlandTopologyTest.cs b/GameRealisticMap.Test/ElevationModel/NativeWetlandTopologyTest.cs
+new file mode 100644
+index 0000000..28f9c59
+--- /dev/null
++++ b/GameRealisticMap.Test/ElevationModel/NativeWetlandTopologyTest.cs
+@@ -0,0 +1,28 @@
++using GameRealisticMap.Geometries;
++using GameRealisticMap.Nature.Lakes;
++namespace GameRealisticMap.Test.ElevationModel
++{
++    public class NativeWetlandTopologyTest
++    {
++        [Fact] public void ValidPolygonIsNotChanged()
++        {
++            var p=TerrainPolygon.FromRectangle(new TerrainPoint(80,80),new TerrainPoint(400,400));
++            Assert.Same(p,NativeWetlandTopology.Repair(p,32,20));
++        }
++        [Fact] public void UnreviewedBowTieFailsClosed()
++        {
++            var p=new TerrainPolygon(new List<TerrainPoint>{new(80,80),new(400,400),new(80,400),new(400,80),new(80,80)});
++            Assert.False(p.AsPolygon.IsValid);
++            Assert.Throws<InvalidDataException>(()=>NativeWetlandTopology.Repair(p,32,20));
++        }
++        [Fact] public void SelfTouchWithUnchangedFootprintIsRepaired()
++        {
++            // Exterior walks around a hole which touches its boundary at a single point.
++            var p=new TerrainPolygon(new List<TerrainPoint>{new(80,80),new(400,80),new(400,400),new(80,400),new(80,240),new(120,280),new(160,240),new(120,200),new(80,240),new(80,80)});
++            Assert.False(p.AsPolygon.IsValid);
++            var r=NativeWetlandTopology.Repair(p,32,20);
++            Assert.True(r.AsPolygon.IsValid);
++            Assert.Equal(p.Area,r.Area,3);
++        }
++    }
++}
+\ No newline at end of file
+diff --git a/GameRealisticMap.Test/ElevationModel/WetlandDepthProfileTest.cs b/GameRealisticMap.Test/ElevationModel/WetlandDepthProfileTest.cs
+new file mode 100644
+index 0000000..bfdad48
+--- /dev/null
++++ b/GameRealisticMap.Test/ElevationModel/WetlandDepthProfileTest.cs
+@@ -0,0 +1,46 @@
++using GameRealisticMap.ElevationModel;
++using GameRealisticMap.Geometries;
++using Pmad.ProgressTracking;
++
++namespace GameRealisticMap.Test.ElevationModel
++{
++    public class WetlandDepthProfileTest
++    {
++        [Fact]
++        public void ShallowBasinPreservesBankAndIsland()
++        {
++            var grid = new ElevationGrid(32, 20);
++            grid.Fill(5);
++            var outer = TerrainPolygon.FromRectangle(new TerrainPoint(80, 80), new TerrainPoint(520, 520));
++            var island = TerrainPolygon.FromRectangle(new TerrainPoint(240, 240), new TerrainPoint(320, 320));
++            var poly = Assert.Single(outer.Substract(island));
++            grid[7,7] = 7; // high island, inside the outer polygon
++            var profile = new WetlandDepthProfile { MaxDepth = 0.45f };
++            var lakes = ElevationWithLakesBuilder.DigWetlands(grid, new[] { poly }, profile, new NoProgress());
++            Assert.NotEmpty(lakes);
++            Assert.All(lakes, l =>
++            {
++                Assert.Equal(4.95f, l.WaterElevation, 3);
++                Assert.True(l.TerrainPolygon.AsPolygon.IsValid);
++                Assert.False(l.TerrainPolygon.ContainsRaw(new TerrainPoint(280, 280)));
++            });
++            Assert.Equal(4.5f, grid[8,8], 3);
++            Assert.Equal(7, grid[7,7]);
++            Assert.Equal(5, grid[14,14]);
++            for (int y = 0; y < grid.Size; y++)
++            for (int x = 0; x < grid.Size; x++)
++            {
++                var point = new TerrainPoint(x * 20, y * 20);
++                if (!poly.ContainsRaw(point)) Assert.Equal(5, grid[x,y]);
++                Assert.True(grid[x,y] >= 4.5f);
++            }
++        }
++
++        [Fact]
++        public void RejectsInvalidProfile()
++        {
++            Assert.Throws<ArgumentOutOfRangeException>(() => new WetlandDepthProfile { MaxDepth = float.NaN }.Validate());
++            Assert.Throws<ArgumentOutOfRangeException>(() => new WetlandDepthProfile { MaxDepth = 1.0f, MaxCut = 0.5f }.Validate());
++        }
++    }
++}
+diff --git a/GameRealisticMap.Test/Geometries/TerrainPathTest.cs b/GameRealisticMap.Test/Geometries/TerrainPathTest.cs
+index 6527a4d..8f80eed 100644
+--- a/GameRealisticMap.Test/Geometries/TerrainPathTest.cs
++++ b/GameRealisticMap.Test/Geometries/TerrainPathTest.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Numerics;
++using System.Numerics;
+ using GameRealisticMap.Geometries;
+ 
+ namespace GameRealisticMap.Test.Geometries
+@@ -193,6 +193,30 @@ namespace GameRealisticMap.Test.Geometries
+             Assert.Equal(new TerrainPoint[] { new(12019.221f, 0), new(11699.635f, 1066.635f) }, clipPath.Points);
+         }
+ 
++        [Fact]
++        public void TerrainPath_ClippedKeepOrientation_NoOriginalVertex()
++        {
++            var path = new TerrainPath(new(100, 0), new(0, 0));
++            var area = TerrainPolygon.FromRectangle(new(20, -5), new(80, 5));
++            var result = Assert.Single(path.ClippedKeepOrientation(area));
++            Assert.Equal(new TerrainPoint[] {new(80,0), new(20,0)}, result.Points);
++            var reversed = Assert.Single(path.Reversed().ClippedKeepOrientation(area));
++            Assert.Equal(new TerrainPoint[] {new(20,0), new(80,0)}, reversed.Points);
++        }
++
++        [Fact]
++        public void TerrainPath_SubstractKeepOrientation_NoOriginalVertex()
++        {
++            var path = new TerrainPath(new(80000, 80000), new(81000, 80000));
++            var polygon = TerrainPolygon.FromRectangle(new(79990,79990),new(81010,80010))
++                .Substract(TerrainPolygon.FromRectangle(new(80200,79995),new(80800,80005))).Single();
++            var result = Assert.Single(path.SubstractKeepOrientation(polygon));
++            Assert.Equal(new TerrainPoint[] {new(80200,80000),new(80800,80000)},result.Points);
++            var reversed = Assert.Single(path.Reversed().SubstractKeepOrientation(polygon));
++            Assert.Equal(new TerrainPoint[] {new(80800,80000),new(80200,80000)},reversed.Points);
++        }
++
++
+         [Fact]
+         public void TerrainPath_Substract()
+         {
+diff --git a/GameRealisticMap/ElevationModel/Constrained/ElevationConstraintGrid.cs b/GameRealisticMap/ElevationModel/Constrained/ElevationConstraintGrid.cs
+index dbb8ec9..ff5d6e4 100644
+--- a/GameRealisticMap/ElevationModel/Constrained/ElevationConstraintGrid.cs
++++ b/GameRealisticMap/ElevationModel/Constrained/ElevationConstraintGrid.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Collections.Concurrent;
++using System.Collections.Concurrent;
+ using System.Numerics;
+ using GameRealisticMap.Geometries;
+ using GameRealisticMap.Reporting;
+@@ -140,6 +140,56 @@ namespace GameRealisticMap.ElevationModel.Constrained
+             }
+         }
+ 
++        // Water-only dependency graph: preserve the stock wave semantics and
++        // insertion-order fallback for cycles. Equal-height groups retain the old solver.
++        internal bool TrySolveDirectedWaves()
++        {
++            var nodes = Values.ToArray();
++            if (nodes.Any(v => v.SameThan.Count != 0)) return false;
++            var ids = nodes.Select((node, id) => (node, id)).ToDictionary(x => x.node, x => x.id);
++            var pending = new int[nodes.Length];
++            var reverse = new List<int>?[nodes.Length];
++            var ready = new List<int>();
++            for (int i = 0; i < nodes.Length; i++)
++            {
++                if (nodes[i].IsSolved) continue;
++                foreach (var c in nodes[i].Constraints)
++                {
++                    if (c.IsSolved) continue;
++                    if (!ids.TryGetValue(c.LowerThan, out var predecessor)) return false;
++                    pending[i]++;
++                    (reverse[predecessor] ??= new List<int>()).Add(i);
++                }
++                if (pending[i] == 0) ready.Add(i);
++            }
++            using var report = progress.CreateInteger("Solve", nodes.Length);
++            while (ready.Count != 0)
++            {
++                ready.Sort();
++                var next = new List<int>();
++                foreach (int i in ready)
++                {
++                    nodes[i].Solve();
++                    report.ReportOneDone();
++                    if (reverse[i] is { } followers)
++                        foreach (int j in followers)
++                            if (--pending[j] == 0) next.Add(j);
++                }
++                ready = next;
++            }
++            // Same order as Solve(): cyclic and dependent unresolved nodes give up.
++            foreach (var node in nodes)
++                if (!node.IsSolved) node.GiveUp();
++            return true;
++        }
++
++        public void SolveAndApplyOnGridNative()
++        {
++            if (!TrySolveDirectedWaves()) Solve();
++            Smooth();
++            ApplyOnGrid(deterministic: true);
++        }
++
+         private void Smooth()
+         {
+             using var report = progress.CreateInteger("Smooth", smoothSegments.Count);
+@@ -159,7 +209,7 @@ namespace GameRealisticMap.ElevationModel.Constrained
+             ApplyOnGrid();
+         }
+ 
+-        private void ApplyOnGrid()
++        private void ApplyOnGrid(bool deterministic = false)
+         {
+             var unit = new Vector2(area.GridCellSize);
+             var two = new Vector2(area.GridCellSize * 2);
+@@ -192,6 +242,8 @@ namespace GameRealisticMap.ElevationModel.Constrained
+             });
+             report.Dispose();
+ 
++            // Soft writes read neighboring cells: fix traversal order only for the native profile.
++            var softOrder = deterministic ? listSoft.OrderBy(t => t.Item2).ThenBy(t => t.Item1).ToArray() : listSoft.ToArray();
+             report = progress.CreateInteger("ApplyGrid", (listHard.Count + listSoft.Count) * 20);
+             for (var i = 0; i < 20; ++i)
+             {
+@@ -212,7 +264,7 @@ namespace GameRealisticMap.ElevationModel.Constrained
+                 });
+ 
+                 // Now that all hard points have been applied, try to smooth around soft points
+-                foreach (var (x, y, point, constraints) in listSoft)
++                foreach (var (x, y, point, constraints) in softOrder)
+                 {
+                     var intialElevation = initial[x, y];
+                     var elevation = SoftAround(intialElevation, point, initial, constraints);
+diff --git a/GameRealisticMap/ElevationModel/ElevationBuilder.cs b/GameRealisticMap/ElevationModel/ElevationBuilder.cs
+index 16a41f0..3493986 100644
+--- a/GameRealisticMap/ElevationModel/ElevationBuilder.cs
++++ b/GameRealisticMap/ElevationModel/ElevationBuilder.cs
+@@ -1,4 +1,4 @@
+-﻿using GameRealisticMap.ElevationModel.Constrained;
++using GameRealisticMap.ElevationModel.Constrained;
+ using GameRealisticMap.Geometries;
+ using GameRealisticMap.IO;
+ using GameRealisticMap.ManMade;
+@@ -20,7 +20,8 @@ namespace GameRealisticMap.ElevationModel
+             var railways = context.GetData<RailwaysData>();
+             var waterData = context.GetData<WatercoursesData>();
+ 
+-            var constraintGrid = new ElevationConstraintGrid(context.Area, raw.Elevation, scope);
++            var input = context.Options.NativeSea == null ? raw.Elevation : new ElevationGrid(raw.Elevation);
++            var constraintGrid = new ElevationConstraintGrid(context.Area, input, scope);
+ 
+             ProcessWays(constraintGrid, roadsData.Roads.Where(r => r.RoadType < RoadTypeId.Trail).WithProgress(scope, "Roads"));
+ 
+@@ -30,8 +31,15 @@ namespace GameRealisticMap.ElevationModel
+ 
+             ProtectLakes(constraintGrid, raw.Lakes, context.Area, scope);
+ 
+-            constraintGrid.SolveAndApplyOnGrid();
++            if (context.Options.NativeSea is { AutomaticDatum: true }) constraintGrid.SolveAndApplyOnGridNative();
++            else constraintGrid.SolveAndApplyOnGrid();
+ 
++            if (context.Options.NativeSea is { } nativeSea)
++            {
++                var result = NativeSeaElevationProcessor.Apply(constraintGrid.Grid,
++                    context.GetData<GameRealisticMap.Nature.Lakes.LakesData>(), waterData, raw.Lakes, nativeSea);
++                return new ElevationData(result.Elevation) { NativeSeaAudit = result.Audit };
++            }
+             return new ElevationData(constraintGrid.Grid);
+         }
+ 
+diff --git a/GameRealisticMap/ElevationModel/ElevationData.cs b/GameRealisticMap/ElevationModel/ElevationData.cs
+index 9ce2a15..eaf0a0b 100644
+--- a/GameRealisticMap/ElevationModel/ElevationData.cs
++++ b/GameRealisticMap/ElevationModel/ElevationData.cs
+@@ -1,4 +1,4 @@
+-﻿namespace GameRealisticMap.ElevationModel
++namespace GameRealisticMap.ElevationModel
+ {
+     /// <summary>
+     /// Final processed elevation data with all terrain constraints applied:
+@@ -14,5 +14,6 @@
+         }
+ 
+         public ElevationGrid Elevation { get; }
++        public NativeSeaAudit? NativeSeaAudit { get; init; }
+     }
+ }
+diff --git a/GameRealisticMap/ElevationModel/ElevationWithLakesBuilder.cs b/GameRealisticMap/ElevationModel/ElevationWithLakesBuilder.cs
+index e5290a2..cfa6de9 100644
+--- a/GameRealisticMap/ElevationModel/ElevationWithLakesBuilder.cs
++++ b/GameRealisticMap/ElevationModel/ElevationWithLakesBuilder.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Numerics;
++using System.Numerics;
+ using GameRealisticMap.Geometries;
+ using GameRealisticMap.IO;
+ using GameRealisticMap.ManMade;
+@@ -49,11 +49,18 @@ namespace GameRealisticMap.ElevationModel
+             var roads = context.GetData<RoadsData>();
+             var railways = context.GetData<RailwaysData>();
+ 
+-            var grid = raw.RawElevation;
++            var grid = context.Options.NativeSea == null ? raw.RawElevation : new ElevationGrid(raw.RawElevation);
+ 
+             MakeWayEmbankmentsSmooth(grid, roads.Roads.Cast<IWay>().Concat(railways.Railways).Where(r => r.SpecialSegment == WaySpecialSegment.Embankment), scope);
+ 
+             var lakes = DigLakes(grid, lakesData, context.Area, scope);
++            if (context.Options is MapProcessingOptions { Wetlands: { } wetlandProfile })
++            {
++                IEnumerable<TerrainPolygon> wetlands = lakesData.WetlandPolygons;
++                if (context.Options.NativeSea is { WetlandAnchor: not null } native)
++                    wetlands = new[] { native.SelectWetland(wetlands) };
++                lakes.AddRange(DigWetlands(grid, wetlands, wetlandProfile, scope));
++            }
+ 
+             var withElevation = context.OsmSource.Ways.Where(w => w.Tags != null && (w.Tags.ContainsKey("ele") || w.Tags.ContainsKey("ele:wgs84"))).ToList();
+ 
+@@ -209,6 +216,46 @@ namespace GameRealisticMap.ElevationModel
+             return lakes;
+         }
+ 
++        internal static List<LakeWithElevation> DigWetlands(ElevationGrid grid,
++            IEnumerable<TerrainPolygon> polygons, WetlandDepthProfile profile, IProgressScope scope)
++        {
++            profile.Validate();
++            var lakes = new List<LakeWithElevation>();
++            foreach (var poly in polygons.WithProgress(scope, "DigWetlands"))
++            {
++                if (!poly.AsPolygon.IsValid || poly.Area < grid.CellSize.X * grid.CellSize.Y * 4)
++                    continue;
++                var border = GeometryHelper.PointsOnPath(poly.Shell, grid.CellSize.X / 10f)
++                    .Min(grid.ElevationAt);
++                var level = border - profile.ShoreFreeboard;
++                var shape = poly.AsPolygon;
++                var cell = grid.CellSize.X;
++                var bank = Math.Max(profile.BankWidth, cell * 2);
++                int x0 = Math.Max(1, (int)Math.Ceiling(poly.MinPoint.X / cell));
++                int y0 = Math.Max(1, (int)Math.Ceiling(poly.MinPoint.Y / cell));
++                int x1 = Math.Min(grid.Size - 2, (int)Math.Floor(poly.MaxPoint.X / cell));
++                int y1 = Math.Min(grid.Size - 2, (int)Math.Floor(poly.MaxPoint.Y / cell));
++                var boundary = shape.Boundary;
++                for (int y = y0; y <= y1; y++)
++                for (int x = x0; x <= x1; x++)
++                {
++                    var p = new TerrainPoint(x * cell, y * cell);
++                    if (!poly.ContainsRaw(p)) continue;
++                    var point = shape.Factory.CreatePoint(new GeoAPI.Geometries.Coordinate(p.X, p.Y));
++                    var t = (float)Math.Clamp(boundary.Distance(point) / bank, 0, 1);
++                    var fade = t * t * (3 - 2 * t);
++                    var current = grid[x, y];
++                    var target = level - profile.MaxDepth * fade;
++                    if (current <= target || current - target > profile.MaxCut) continue;
++                    grid[x, y] = current + (target - current) * fade;
++                }
++                foreach (var c in GetElevationSurfaceBelow(grid, poly.MinPoint, poly.MaxPoint, level))
++                foreach (var part in TerrainPolygon.FromPmadGeometry(c).ClippedBy(poly))
++                    if (part.AsPolygon.IsValid && part.Area >= cell * cell)
++                        lakes.Add(new LakeWithElevation(part, border, level));
++            }
++            return lakes;
++        }
+         private static void DigLake(ElevationGrid elevationGrid, List<LakeWithElevation> lakes, TerrainPolygon lakePolygon, float borderElevation, int lakeIndex)
+         {
+             ApplyLakeElevation(elevationGrid, lakePolygon, borderElevation, lakes.Count);
+diff --git a/GameRealisticMap/ElevationModel/NativeSeaDatumField.cs b/GameRealisticMap/ElevationModel/NativeSeaDatumField.cs
+new file mode 100644
+index 0000000..f1077ae
+--- /dev/null
++++ b/GameRealisticMap/ElevationModel/NativeSeaDatumField.cs
+@@ -0,0 +1,72 @@
++using GameRealisticMap.Geometries;
++using GameRealisticMap.Nature.Watercourses;
++namespace GameRealisticMap.ElevationModel
++{
++    // Bounded, non-additive datum field. All targets are game assumptions, not gauges.
++    internal static class NativeSeaDatumField
++    {
++        internal sealed record Region(string Kind, TerrainPolygon Polygon, float? Level);
++        internal sealed record Result(float[] Offset, List<NativeSeaRegionAudit> Regions, List<List<int>> RegionNodes, long ConflictingSeeds, long OverlappingInconsistentSeeds);
++        internal static Result Build(ElevationGrid grid, bool[] admitted, IEnumerable<Region> regions, NativeSeaProfile profile)
++        {
++            int n=grid.Size; float cell=grid.CellSize.X;
++            var target=new float[n*n]; Array.Fill(target,float.NaN); var conflictingOverlap=new bool[target.Length];
++            var ordered=regions.OrderBy(r=>r.Kind,StringComparer.Ordinal).ThenBy(r=>r.Polygon.MinPoint.X)
++                .ThenBy(r=>r.Polygon.MinPoint.Y).ThenBy(r=>r.Polygon.MaxPoint.X).ThenBy(r=>r.Polygon.MaxPoint.Y)
++                .ThenBy(r=>r.Level).ToList();
++            var regionNodes=new List<List<int>>();
++            var audit=new List<NativeSeaRegionAudit>();
++            foreach(var region in ordered)
++            {
++                var nodes=new List<int>();long rejected=0,interior=0,certified=0,high=0,low=0,nonfinite=0;
++                var p=region.Polygon;
++                NativeSeaPolygonRaster.VisitInterior(p,n,cell,0,k=>
++                {
++                    interior++; if(!admitted[k])return; certified++;
++                    float z=(region.Level??(grid[k%n,k/n]+profile.RiverTargetDepth))-profile.BaseElevation;
++                    if(!float.IsFinite(z)||Math.Abs(z)>profile.MaxLocalShift){rejected++;if(!float.IsFinite(z))nonfinite++;else if(z>profile.MaxLocalShift)high++;else low++;return;}
++                    nodes.Add(k); if(!float.IsNaN(target[k])&&Math.Abs(target[k]-z)>0.001f)conflictingOverlap[k]=true;
++                    target[k]=float.IsNaN(target[k])?z:Math.Min(target[k],z);
++                });
++                regionNodes.Add(nodes);
++                audit.Add(new NativeSeaRegionAudit(region.Kind,region.Level,nodes.Count,rejected,0,0,0){InteriorNodes=interior,CertifiedNodes=certified,RejectedHighShiftNodes=high,RejectedLowShiftNodes=low,RejectedNonfiniteNodes=nonfinite});
++            }
++            // Max of lower cones and min of upper cones, in octile distance.
++            // Two raster sweeps are exact for the eight-neighbor distance transform.
++            float cap=profile.MaxLocalShift, step=cell*profile.DatumSlopeLimit, diagonal=step*MathF.Sqrt(2);
++            var lo=new float[n*n];var hi=new float[n*n];
++            for(int k=0;k<target.Length;k++){lo[k]=float.IsNaN(target[k])?-cap:target[k];hi[k]=float.IsNaN(target[k])?cap:target[k];}
++            void Update(int k,int q,float d){lo[k]=Math.Max(lo[k],lo[q]-d);hi[k]=Math.Min(hi[k],hi[q]+d);}
++            for(int y=0;y<n;y++)for(int x=0;x<n;x++)
++            {
++                int k=y*n+x;
++                if(x>0)Update(k,k-1,step);
++                if(y>0){Update(k,k-n,step);if(x>0)Update(k,k-n-1,diagonal);if(x<n-1)Update(k,k-n+1,diagonal);}
++            }
++            for(int y=n-1;y>=0;y--)for(int x=n-1;x>=0;x--)
++            {
++                int k=y*n+x;
++                if(x<n-1)Update(k,k+1,step);
++                if(y<n-1){Update(k,k+n,step);if(x>0)Update(k,k+n-1,diagonal);if(x<n-1)Update(k,k+n+1,diagonal);}
++            }
++            long conflict=0;
++            for(int k=0;k<lo.Length;k++)
++            {
++                if(!float.IsNaN(target[k])&&lo[k]>hi[k]+0.001f)conflict++;
++                // If anchors conflict, use the shallower (upper) bound, never sum offsets.
++                lo[k]=Math.Clamp(Math.Min(Math.Max(0,lo[k]),hi[k]),-cap,cap);
++            }
++            for(int i=0;i<audit.Count;i++)
++            {
++                var a=audit[i];var nodes=regionNodes[i];long wet=0,miss=0,conflictWet=0,conflictDry=0;float maxError=0;
++                foreach(int k in nodes)
++                {
++                    float wanted=(a.SourceLevel??(grid[k%n,k/n]+profile.RiverTargetDepth))-profile.BaseElevation;
++                    float err=Math.Abs(lo[k]-wanted);maxError=Math.Max(maxError,err);bool isWet=grid[k%n,k/n]-profile.BaseElevation-lo[k]<profile.MaximumSeaLevel; if(err>0.05f){miss++;if(isWet)conflictWet++;else conflictDry++;} if(isWet)wet++;
++                }
++                audit[i]=a with { WetBeforeGuard=wet, ConflictingNodes=miss, MaxDatumError=maxError, ConflictStillWetNodes=conflictWet, ConflictDryNodes=conflictDry };
++            }
++            return new Result(lo,audit,regionNodes,conflict,conflictingOverlap.LongCount(x=>x));
++        }
++    }
++}
+diff --git a/GameRealisticMap/ElevationModel/NativeSeaElevationProcessor.cs b/GameRealisticMap/ElevationModel/NativeSeaElevationProcessor.cs
+new file mode 100644
+index 0000000..1ac0e0b
+--- /dev/null
++++ b/GameRealisticMap/ElevationModel/NativeSeaElevationProcessor.cs
+@@ -0,0 +1,225 @@
++using GameRealisticMap.Geometries;
++using GameRealisticMap.Nature.Lakes;
++using GameRealisticMap.Nature.Watercourses;
++using GeoAPI.Geometries;
++
++namespace GameRealisticMap.ElevationModel
++{
++    /// <summary>Final GRM height processor for an isolated Arma native-water derivative.
++    /// Uses native hydrographic polygons, not a pre-generated raster or measured bathymetry.
++    /// The original grid and original lake elevations are never modified.</summary>
++    public static class NativeSeaElevationProcessor
++    {
++        public static NativeSeaResult Apply(ElevationGrid source, LakesData lakes,
++            WatercoursesData rivers, IReadOnlyList<LakeWithElevation> generatedLakes,
++            NativeSeaProfile profile)
++        {
++            profile.Validate();
++            int n = source.Size;
++            float cell = source.CellSize.X;
++            if (n < 4 || !float.IsFinite(cell) || cell <= 0 || source.CellSize.Y != cell)
++                throw new ArgumentException("Expected square terrain grid");
++            var output = new ElevationGrid(source);
++            TerrainPolygon? pilot = null;
++            float? level = null;
++            float shift = 0;
++            if (profile.WetlandAnchor != null)
++            {
++                pilot = profile.SelectWetland(lakes.WetlandPolygons);
++                level = generatedLakes.Single(l => l.TerrainPolygon.ContainsRaw(profile.WetlandAnchor)).WaterElevation;
++                shift = level.Value - profile.BaseElevation;
++                if (!float.IsFinite(shift) || Math.Abs(shift) > profile.MaxLocalShift)
++                    throw new InvalidOperationException("Pilot shift exceeds configured limit");
++            }
++
++            // Global offset everywhere; bounded smooth local offset around the admitted wetland.
++            for (int y = 0; y < n; y++)
++            for (int x = 0; x < n; x++)
++            {
++                float v = source[x,y];
++                if (!float.IsFinite(v)) throw new InvalidDataException("Non-finite terrain input");
++                output[x,y] = v - profile.BaseElevation;
++            }
++            if (pilot != null)
++            {
++                var min = pilot.MinPoint; var max = pilot.MaxPoint;
++                int x0 = Math.Max(0, (int)Math.Floor((min.X-profile.LocalFalloff)/cell));
++                int y0 = Math.Max(0, (int)Math.Floor((min.Y-profile.LocalFalloff)/cell));
++                int x1 = Math.Min(n-1, (int)Math.Ceiling((max.X+profile.LocalFalloff)/cell));
++                int y1 = Math.Min(n-1, (int)Math.Ceiling((max.Y+profile.LocalFalloff)/cell));
++                for (int y=y0; y<=y1; y++)
++                for (int x=x0; x<=x1; x++)
++                {
++                    float dx = Math.Max(0, Math.Max(min.X-x*cell,x*cell-max.X));
++                    float dy = Math.Max(0, Math.Max(min.Y-y*cell,y*cell-max.Y));
++                    float t = Math.Clamp(1-MathF.Sqrt(dx*dx+dy*dy)/profile.LocalFalloff,0,1);
++                    output[x,y] -= shift*t*t*(3-2*t);
++                }
++            }
++
++            // Only potentially submerged vertices need a certificate. An entire incident
++            // triangle is within the same polygon when the vertex is farther than its diagonal.
++            // Exclude the outermost world vertices even if the polygon crosses the map edge.
++            float clearance = MathF.Sqrt(2)*cell + 1f;
++            var admitted = new bool[checked(n*n)];
++            int invalid = 0;
++            IEnumerable<TerrainPolygon> polygons = lakes.Polygons.Concat(rivers.Polygons);
++            if (pilot != null) polygons = polygons.Append(pilot);
++            if (profile.AutomaticDatum) polygons = polygons.Concat(lakes.WetlandPolygons);
++            foreach (var poly in polygons)
++            {
++                var shape = poly.AsPolygon;
++                if (!shape.IsValid) { invalid++; continue; }
++                if(profile.AutomaticDatum)
++                {
++                    NativeSeaPolygonRaster.VisitInterior(poly,n,cell,clearance+0.001f,k=>admitted[k]=true);
++                    continue;
++                }
++                var boundary = shape.Boundary;
++                foreach (var inner in poly.Offset(-clearance))
++                {
++                    int x0 = Math.Max(1, (int)Math.Ceiling(inner.MinPoint.X/cell));
++                    int y0 = Math.Max(1, (int)Math.Ceiling(inner.MinPoint.Y/cell));
++                    int x1 = Math.Min(n-2, (int)Math.Floor(inner.MaxPoint.X/cell));
++                    int y1 = Math.Min(n-2, (int)Math.Floor(inner.MaxPoint.Y/cell));
++                    for (int y=y0; y<=y1; y++)
++                    for (int x=x0; x<=x1; x++)
++                    {
++                        int k=y*n+x;
++                        if (admitted[k] || (!profile.AutomaticDatum && output[x,y]>=profile.DryFloor)) continue;
++                        var p=new TerrainPoint(x*cell,y*cell);
++                        if (!inner.ContainsRaw(p) || !poly.ContainsRaw(p)) continue;
++                        var point=shape.Factory.CreatePoint(new Coordinate(p.X,p.Y));
++                        if (boundary.Distance(point)>clearance) admitted[k]=true;
++                    }
++                }
++            }
++
++            NativeSeaDatumField.Result? field = null;
++            if(profile.AutomaticDatum)
++            {
++                var regions=generatedLakes.Select(l=>new NativeSeaDatumField.Region("native_basin",l.TerrainPolygon,l.WaterElevation))
++                    .Concat(rivers.TaggedPolygons.Select(p=>new NativeSeaDatumField.Region("mapped_river_area",p,null)));
++                field=NativeSeaDatumField.Build(source,admitted,regions,profile);
++                for(int y=0;y<n;y++)for(int x=0;x<n;x++)output[x,y]-=field.Offset[y*n+x];
++            }
++
++            // Dry guard plus a bounded-gradient extension of its raises into neighboring
++            // both dry and wet nodes. Only raise elevations; never enlarge submerged area.
++            var raise = new float[checked(n*n)];
++            var queue = new PriorityQueue<int,float>();
++            for(int y=0;y<n;y++)
++            for(int x=0;x<n;x++)
++            {
++                int k=y*n+x;
++                if(admitted[k])continue;
++                float r=profile.DryFloor-output[x,y];
++                if(r>0){raise[k]=r;queue.Enqueue(k,-r);}
++            }
++            // Include the worst smoothstep shift gradient in the total slope budget.
++            float limit=Math.Min(profile.DryRaiseSlopeLimit,0.0999f-(profile.AutomaticDatum?profile.DatumSlopeLimit:1.5f*Math.Abs(shift)/profile.LocalFalloff));
++            if(limit<=0) throw new InvalidOperationException("Local water shift exceeds slope budget");
++            float step=limit*cell;
++            while(queue.TryDequeue(out int k,out float priority))
++            {
++                float value=-priority;
++                if(value<raise[k])continue;
++                if(value<=step)continue;
++                int x=k%n,y=k/n;
++                void Extend(int q,float distance)
++                {
++                    float next=value-step*distance;
++                    if(next<=0||next<=raise[q])return;
++                    raise[q]=next;queue.Enqueue(q,-next);
++                }
++                if(x>0)Extend(k-1,1);
++                if(x<n-1)Extend(k+1,1);
++                if(y>0)Extend(k-n,1);
++                if(y<n-1)Extend(k+n,1);
++                float diagonal=MathF.Sqrt(2);
++                if(x>0&&y>0)Extend(k-n-1,diagonal);
++                if(x<n-1&&y>0)Extend(k-n+1,diagonal);
++                if(x>0&&y<n-1)Extend(k+n-1,diagonal);
++                if(x<n-1&&y<n-1)Extend(k+n+1,diagonal);
++            }
++
++            long protectedNodes=0,raised=0,submerged=0,outside=0,edge=0,wetRaised=0,bankDrying=0;
++            float maxRaise=0,maxWetRaise=0;
++            for(int y=0;y<n;y++)
++            for(int x=0;x<n;x++)
++            {
++                int k=y*n+x;
++                if(admitted[k])protectedNodes++;
++                if(raise[k]>0)
++                {
++                    if(admitted[k]) { wetRaised++;maxWetRaise=Math.Max(maxWetRaise,raise[k]); }
++                    else { raised++;maxRaise=Math.Max(maxRaise,raise[k]); }
++                    bool wasWet=output[x,y]<profile.MaximumSeaLevel;
++                    output[x,y]+=raise[k];
++                    if(admitted[k]&&wasWet&&output[x,y]>=profile.MaximumSeaLevel)bankDrying++;
++                }
++                if(!admitted[k])output[x,y]=Math.Max(profile.DryFloor,output[x,y]);
++                if(!float.IsFinite(output[x,y]))throw new InvalidDataException("Non-finite output");
++                if(output[x,y]<profile.MaximumSeaLevel)
++                {
++                    submerged++;
++                    if(!admitted[k])outside++;
++                    if(x==0||y==0||x==n-1||y==n-1)edge++;
++                }
++            }
++            if(outside!=0||edge!=0)throw new InvalidOperationException("Native sea containment failed");
++
++            float maxSlope=0;long over=0;
++            for(int y=0;y<n;y++)
++            for(int x=0;x<n;x++)
++            {
++                void Check(int xx,int yy,float distance)
++                {
++                    float delta=Math.Abs((output[xx,yy]-output[x,y])-(source[xx,yy]-source[x,y]))/distance;
++                    maxSlope=Math.Max(maxSlope,delta);if(delta>0.1f)over++;
++                }
++                if(x<n-1)Check(x+1,y,cell);
++                if(y<n-1)Check(x,y+1,cell);
++                // Both possible terrain diagonals: conservative slope check.
++                if(x<n-1&&y<n-1){Check(x+1,y+1,cell*MathF.Sqrt(2));float d=Math.Abs((output[x+1,y]-output[x,y+1])-(source[x+1,y]-source[x,y+1]))/(cell*MathF.Sqrt(2));maxSlope=Math.Max(maxSlope,d);if(d>0.1f)over++;}
++            }
++            if(field!=null)
++            {
++                for(int i=0;i<field.Regions.Count;i++)
++                {
++                    long wet=0;float depth=0;
++                    foreach(int k in field.RegionNodes[i])
++                    {
++                        float d=profile.MaximumSeaLevel-output[k%n,k/n];
++                        if(d>0){wet++;depth=Math.Max(depth,d);}
++                    }
++                    field.Regions[i]=field.Regions[i] with {WetAfterGuard=wet,MaxFinalDepth=depth};
++                }
++            }
++            var coverage=new List<NativeSeaCoverageAudit>();
++            if(profile.AutomaticDatum)
++            {
++                void Cover(string kind,IEnumerable<TerrainPolygon> shapes)
++                {
++                    foreach(var p in shapes)
++                    {
++                        if(!p.AsPolygon.IsValid)continue;
++                        long interior=0,certified=0,wet=0;float depth=0;
++                        NativeSeaPolygonRaster.VisitInterior(p,n,cell,0,k=>interior++);
++                        NativeSeaPolygonRaster.VisitInterior(p,n,cell,clearance+0.001f,k=>{
++                            certified++;float d=profile.MaximumSeaLevel-output[k%n,k/n];if(d>0){wet++;depth=Math.Max(depth,d);}
++                        });
++                        coverage.Add(new NativeSeaCoverageAudit(kind,interior,certified,wet,depth));
++                    }
++                }
++                Cover("lake",lakes.Polygons);Cover("wetland",lakes.WetlandPolygons);
++                Cover("river_polygon",rivers.Polygons);Cover("tagged_river",rivers.TaggedPolygons);
++            }
++            float? pilotHeight=profile.WetlandAnchor==null?null:output.ElevationAt(profile.WetlandAnchor);
++            if(pilotHeight.HasValue&&pilotHeight.Value>=0)
++                throw new InvalidOperationException("Pilot did not create native water; contour/clearance requires review");
++            return new NativeSeaResult(output,new NativeSeaAudit(submerged,outside,edge,
++                protectedNodes,raised,maxRaise,maxSlope,over,invalid,level,pilotHeight) { WetRaisedNodes=wetRaised, MaxWetRaise=maxWetRaise, BankDryingNodes=bankDrying, ConflictingDatumSeeds=field?.ConflictingSeeds??0, Regions=field?.Regions??new(), Coverage=coverage, OverlappingInconsistentSeeds=field?.OverlappingInconsistentSeeds??0 });
++        }
++    }
++}
+diff --git a/GameRealisticMap/ElevationModel/NativeSeaPolygonRaster.cs b/GameRealisticMap/ElevationModel/NativeSeaPolygonRaster.cs
+new file mode 100644
+index 0000000..44f879b
+--- /dev/null
++++ b/GameRealisticMap/ElevationModel/NativeSeaPolygonRaster.cs
+@@ -0,0 +1,81 @@
++using GameRealisticMap.Geometries;
++
++namespace GameRealisticMap.ElevationModel
++{
++    // Scanline interior and exact segment-clearance certificate in local terrain units.
++    // Valid simple shells/holes only. No expansion of a geographic polygon.
++    internal static class NativeSeaPolygonRaster
++    {
++        internal static void VisitInterior(TerrainPolygon p, int n, float cell, float clearance, Action<int> visit)
++        {
++            if(!p.AsPolygon.IsValid) return;
++            int x0=Math.Max(1,(int)Math.Ceiling(p.MinPoint.X/cell)),x1=Math.Min(n-2,(int)Math.Floor(p.MaxPoint.X/cell));
++            int y0=Math.Max(1,(int)Math.Ceiling(p.MinPoint.Y/cell)),y1=Math.Min(n-2,(int)Math.Floor(p.MaxPoint.Y/cell));
++            if(x1<x0||y1<y0)return;
++            int width=x1-x0+1,height=y1-y0+1;
++            var rows=new List<double>?[height];
++            var blocked=clearance>0?new bool[checked(width*height)]:null;
++            // Small additional margin protects against rounding of coordinates and
++            // keeps points touching boundaries out even in the zero-clearance mode.
++            double margin=Math.Max(clearance,0.001f);
++            var rings=new[]{p.Shell}.Concat(p.Holes);
++            foreach(var ring in rings)
++            for(int i=1;i<ring.Count;i++)
++            {
++                double ax=ring[i-1].X,ay=ring[i-1].Y,bx=ring[i].X,by=ring[i].Y;
++                double dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy;
++                if(dy!=0)
++                {
++                    int start=Math.Max(y0,(int)Math.Ceiling(Math.Min(ay,by)/cell));
++                    int end=Math.Min(y1,(int)Math.Ceiling(Math.Max(ay,by)/cell)-1);
++                    for(int y=start;y<=end;y++)
++                    {
++                        double cross=ax+(y*(double)cell-ay)*dx/dy;
++                        (rows[y-y0]??=new List<double>()).Add(cross);
++                    }
++                }
++                if(blocked==null)continue;
++                int ys=Math.Max(y0,(int)Math.Ceiling((Math.Min(ay,by)-margin)/cell));
++                int ye=Math.Min(y1,(int)Math.Floor((Math.Max(ay,by)+margin)/cell));
++                for(int y=ys;y<=ye;y++)
++                {
++                    // Tight segment interval for this row, including possible nearest
++                    // points within margin vertically. Avoid filling a diagonal bbox.
++                    double yy=y*(double)cell, t0=0,t1=1;
++                    if(dy!=0)
++                    {
++                        double u=(yy-margin-ay)/dy,v=(yy+margin-ay)/dy;
++                        t0=Math.Max(0,Math.Min(u,v));t1=Math.Min(1,Math.Max(u,v));
++                        if(t1<t0)continue;
++                    }
++                    double xa=ax+t0*dx,xb=ax+t1*dx;
++                    int xs=Math.Max(x0,(int)Math.Ceiling((Math.Min(xa,xb)-margin)/cell));
++                    int xe=Math.Min(x1,(int)Math.Floor((Math.Max(xa,xb)+margin)/cell));
++                    for(int x=xs;x<=xe;x++)
++                    {
++                        double xx=x*(double)cell;
++                        double t=len2==0?0:Math.Clamp(((xx-ax)*dx+(yy-ay)*dy)/len2,0,1);
++                        double rx=xx-(ax+t*dx),ry=yy-(ay+t*dy);
++                        if(rx*rx+ry*ry<=margin*margin)blocked[(y-y0)*width+x-x0]=true;
++                    }
++                }
++            }
++            for(int y=y0;y<=y1;y++)
++            {
++                var crosses=rows[y-y0];if(crosses==null)continue;
++                crosses.Sort();
++                if((crosses.Count&1)!=0)throw new InvalidDataException("Unpaired polygon scanline crossings");
++                for(int j=0;j<crosses.Count;j+=2)
++                {
++                    int xs=Math.Max(x0,(int)Math.Ceiling((crosses[j]+0.0001)/cell));
++                    int xe=Math.Min(x1,(int)Math.Floor((crosses[j+1]-0.0001)/cell));
++                    for(int x=xs;x<=xe;x++)
++                    {
++                        if(blocked!=null&&blocked[(y-y0)*width+x-x0])continue;
++                        visit(y*n+x);
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/GameRealisticMap/ElevationModel/NativeSeaProfile.cs b/GameRealisticMap/ElevationModel/NativeSeaProfile.cs
+new file mode 100644
+index 0000000..3e9328e
+--- /dev/null
++++ b/GameRealisticMap/ElevationModel/NativeSeaProfile.cs
+@@ -0,0 +1,75 @@
++using GameRealisticMap.Geometries;
++
++namespace GameRealisticMap.ElevationModel
++{
++    /// <summary>Opt-in fictional Arma game-height datum. Never use as geographic elevation.</summary>
++    public sealed record NativeSeaProfile
++    {
++        public float BaseElevation { get; init; } = 102f;
++        public float MaximumSeaLevel { get; init; } = 0f;
++        public float DryClearance { get; init; } = 0.25f;
++        public float LocalFalloff { get; init; } = 1000f;
++        public float MaxLocalShift { get; init; } = 30f;
++        public float DryRaiseSlopeLimit { get; init; } = 0.07f;
++        public TerrainPoint? WetlandAnchor { get; init; }
++        public bool AutomaticDatum { get; init; }
++        public float DatumSlopeLimit { get; init; } = 0.03f;
++        public float RiverTargetDepth { get; init; } = 0.8f;
++        public float DryFloor => MaximumSeaLevel + DryClearance;
++
++        public void Validate()
++        {
++            if (!float.IsFinite(BaseElevation) ||
++                !float.IsFinite(MaximumSeaLevel) || MaximumSeaLevel < 0 ||
++                !float.IsFinite(DryClearance) || DryClearance <= 0 ||
++                !float.IsFinite(DryFloor) ||
++                !float.IsFinite(LocalFalloff) || LocalFalloff <= 0 ||
++                !float.IsFinite(MaxLocalShift) || MaxLocalShift < 0 ||
++                !float.IsFinite(DryRaiseSlopeLimit) || DryRaiseSlopeLimit <= 0 ||
++                DryRaiseSlopeLimit > 0.1f ||
++                !float.IsFinite(DatumSlopeLimit) || DatumSlopeLimit <= 0 || DatumSlopeLimit >= 0.0999f ||
++                !float.IsFinite(RiverTargetDepth) || RiverTargetDepth <= 0 || RiverTargetDepth > 2 ||
++                (AutomaticDatum && WetlandAnchor != null) ||
++                (WetlandAnchor != null && (!float.IsFinite(WetlandAnchor.X) || !float.IsFinite(WetlandAnchor.Y))))
++                throw new ArgumentOutOfRangeException(nameof(NativeSeaProfile));
++        }
++
++        internal TerrainPolygon SelectWetland(IEnumerable<TerrainPolygon> polygons)
++        {
++            if (WetlandAnchor == null) throw new InvalidOperationException("No wetland anchor");
++            return polygons.Single(p => p.ContainsRaw(WetlandAnchor));
++        }
++    }
++
++    public sealed record NativeSeaAudit(
++        long SubmergedNodes, long OutsideSubmergedNodes, long SubmergedWorldEdgeNodes,
++        long ProtectedNodes, long DryRaisedNodes, float MaxDryRaise,
++        float MaxSlopeDelta, long EdgesOverTenPercentagePoints,
++        int InvalidPolygons, float? PilotSourceWaterLevel, float? PilotGameHeight)
++    {
++        public long WetRaisedNodes { get; init; }
++        public float MaxWetRaise { get; init; }
++        public long BankDryingNodes { get; init; }
++        public long ConflictingDatumSeeds { get; init; }
++        public List<NativeSeaRegionAudit> Regions { get; init; } = new();
++        public List<NativeSeaCoverageAudit> Coverage { get; init; } = new();
++        public long OverlappingInconsistentSeeds { get; init; }
++    }
++
++    public sealed record NativeSeaRegionAudit(string Kind, float? SourceLevel,
++        long TargetNodes, long RejectedShiftNodes, long WetBeforeGuard,
++        long ConflictingNodes, float MaxDatumError)
++    {
++        public long InteriorNodes { get; init; }
++        public long CertifiedNodes { get; init; }
++        public long RejectedHighShiftNodes { get; init; }
++        public long RejectedLowShiftNodes { get; init; }
++        public long RejectedNonfiniteNodes { get; init; }
++        public long ConflictStillWetNodes { get; init; }
++        public long ConflictDryNodes { get; init; }
++        public long WetAfterGuard { get; init; }
++        public float MaxFinalDepth { get; init; }
++    }
++    public sealed record NativeSeaCoverageAudit(string Kind, long InteriorNodes, long CertifiedNodes, long WetNodes, float MaxDepth);
++    public sealed record NativeSeaResult(ElevationGrid Elevation, NativeSeaAudit Audit);
++}
+diff --git a/GameRealisticMap/ElevationModel/WetlandDepthProfile.cs b/GameRealisticMap/ElevationModel/WetlandDepthProfile.cs
+new file mode 100644
+index 0000000..fcc9f13
+--- /dev/null
++++ b/GameRealisticMap/ElevationModel/WetlandDepthProfile.cs
+@@ -0,0 +1,19 @@
++namespace GameRealisticMap.ElevationModel
++{
++    // Game-design parameters, not measured bathymetry.
++    public sealed record WetlandDepthProfile
++    {
++        public float MaxDepth { get; init; } = 0.45f;
++        public float ShoreFreeboard { get; init; } = 0.05f;
++        public float BankWidth { get; init; } = 40f;
++        public float MaxCut { get; init; } = 0.8f;
++        public void Validate()
++        {
++            if (!float.IsFinite(MaxDepth) || MaxDepth <= 0 || MaxDepth > 1.5f ||
++                !float.IsFinite(ShoreFreeboard) || ShoreFreeboard < 0 || ShoreFreeboard > 0.3f ||
++                !float.IsFinite(BankWidth) || BankWidth <= 0 ||
++                !float.IsFinite(MaxCut) || MaxCut < MaxDepth || MaxCut > 2f)
++                throw new ArgumentOutOfRangeException(nameof(WetlandDepthProfile));
++        }
++    }
++}
+diff --git a/GameRealisticMap/Geometries/TerrainPath.cs b/GameRealisticMap/Geometries/TerrainPath.cs
+index 62e7937..982869d 100644
+--- a/GameRealisticMap/Geometries/TerrainPath.cs
++++ b/GameRealisticMap/Geometries/TerrainPath.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Diagnostics;
++using System.Diagnostics;
+ using System.Numerics;
+ using System.Text.Json.Serialization;
+ using ClipperLib;
+@@ -379,16 +379,61 @@ namespace GameRealisticMap.Geometries
+                         }
+                     }
+                 }
+-#if DEBUG
+                 else
+                 {
+-                    throw new InvalidOperationException("Unsupported edge case");
++                    OrientBetweenVertices(result, initialPoints);
+                 }
+-#endif
+             }
+             return clipped;
+         }
+ 
++        // A clipped fragment can lie wholly between two original vertices.
++        // Clipper introduces two new endpoints, so exact vertex matching cannot
++        // determine its orientation. Match a nonzero fragment edge to the original
++        // directed segment, allowing for millimetre quantization and float precision
++        // at the far end of an 82 km terrain. Reject ambiguous opposite directions.
++        private static void OrientBetweenVertices(TerrainPath fragment, List<TerrainPoint> initialPoints)
++        {
++            const double tolerance = 0.025;
++            bool? reverse = null;
++            for (int j = 1; j < fragment.Points.Count; j++)
++            {
++                var a = fragment.Points[j - 1];
++                var b = fragment.Points[j];
++                double ax = a.X, ay = a.Y, bx = b.X, by = b.Y;
++                double ex = bx - ax, ey = by - ay;
++                if (ex * ex + ey * ey < tolerance * tolerance) continue;
++                bool? edgeReverse = null;
++                for (int i = 1; i < initialPoints.Count; i++)
++                {
++                    var p = initialPoints[i - 1];
++                    var q = initialPoints[i];
++                    double dx = (double)q.X - p.X, dy = (double)q.Y - p.Y;
++                    double len2 = dx * dx + dy * dy;
++                    if (len2 == 0) continue;
++                    bool OnSegment(double x, double y)
++                    {
++                        double u = Math.Clamp(((x-p.X)*dx+(y-p.Y)*dy)/len2,0,1);
++                        double rx=x-(p.X+u*dx), ry=y-(p.Y+u*dy);
++                        return rx*rx+ry*ry <= tolerance*tolerance;
++                    }
++                    if (!OnSegment(ax,ay) || !OnSegment(bx,by)) continue;
++                    bool direction = ex*dx + ey*dy < 0;
++                    if (edgeReverse.HasValue && edgeReverse.Value != direction)
++                        throw new InvalidOperationException("Ambiguous clipped fragment orientation");
++                    edgeReverse = direction;
++                }
++                if (!edgeReverse.HasValue) continue;
++                if (reverse.HasValue && reverse.Value != edgeReverse.Value)
++                    throw new InvalidOperationException("Inconsistent clipped fragment orientation");
++                reverse = edgeReverse;
++            }
++            if (!reverse.HasValue)
++                throw new InvalidOperationException("Cannot locate clipped fragment on original path");
++            if (reverse.Value) fragment.Points.Reverse();
++        }
++
++
+         private static void CheckVector(TerrainPath result, TerrainPoint sharedReferencePoint, TerrainPoint resultComparePoint, TerrainPoint initialComparePoint)
+         {
+             var initialVect = Vector2.Normalize(initialComparePoint.Vector - sharedReferencePoint.Vector);
+diff --git a/GameRealisticMap/IMapProcessingOptions.cs b/GameRealisticMap/IMapProcessingOptions.cs
+index a0f3938..02be5f3 100644
+--- a/GameRealisticMap/IMapProcessingOptions.cs
++++ b/GameRealisticMap/IMapProcessingOptions.cs
+@@ -1,4 +1,4 @@
+-﻿using GameRealisticMap.Configuration;
++using GameRealisticMap.Configuration;
+ 
+ namespace GameRealisticMap
+ {
+@@ -32,5 +32,8 @@ namespace GameRealisticMap
+         /// Options for satellite image post processing : contrast, brightness, saturation.
+         /// </summary>
+         ISatelliteImageOptions Satellite { get; }
++
++        // Existing implementations remain opt-out.
++        ElevationModel.NativeSeaProfile? NativeSea => null;
+     }
+ }
+\ No newline at end of file
+diff --git a/GameRealisticMap/MapProcessingOptions.cs b/GameRealisticMap/MapProcessingOptions.cs
+index 4710e46..63a0085 100644
+--- a/GameRealisticMap/MapProcessingOptions.cs
++++ b/GameRealisticMap/MapProcessingOptions.cs
+@@ -1,4 +1,4 @@
+-﻿using GameRealisticMap.Configuration;
++using GameRealisticMap.Configuration;
+ 
+ namespace GameRealisticMap
+ {
+@@ -23,6 +23,8 @@ namespace GameRealisticMap
+             PrivateServiceRoadThreshold = privateServiceRoadThreshold;
+         }
+ 
++        public ElevationModel.WetlandDepthProfile? Wetlands { get; init; }
++        public ElevationModel.NativeSeaProfile? NativeSea { get; init; }
+         public double Resolution { get; }
+ 
+         public float PrivateServiceRoadThreshold { get; }
+diff --git a/GameRealisticMap/Nature/Lakes/LakesBuilder.cs b/GameRealisticMap/Nature/Lakes/LakesBuilder.cs
+index 215e16f..e96a4e2 100644
+--- a/GameRealisticMap/Nature/Lakes/LakesBuilder.cs
++++ b/GameRealisticMap/Nature/Lakes/LakesBuilder.cs
+@@ -1,4 +1,4 @@
+-﻿using GameRealisticMap.Geometries;
++using GameRealisticMap.Geometries;
+ using GameRealisticMap.ManMade;
+ using GameRealisticMap.ManMade.Railways;
+ using GameRealisticMap.ManMade.Roads;
+@@ -8,6 +8,34 @@ namespace GameRealisticMap.Nature.Lakes
+ {
+     internal class LakesBuilder : BasicBuilderBase<LakesData>
+     {
++        public override LakesData Build(IBuildContext context, Pmad.ProgressTracking.IProgressScope scope)
++        {
++            var lakes = base.Build(context, scope);
++            if (context.Options is not MapProcessingOptions { Wetlands: not null })
++                return lakes;
++            var wetlands = new WetlandPolygonBuilder(lakes.Polygons)
++                .GetPolygons(context, Enumerable.Empty<TerrainPolygon>(), scope);
++            int repairCount=0;
++            if(context.Options.NativeSea?.AutomaticDatum==true)
++            {
++                repairCount=wetlands.Count(p=>!p.AsPolygon.IsValid);
++                wetlands=wetlands.Select(p=>NativeWetlandTopology.Repair(p,context.Area.GridSize,context.Area.GridCellSize)).ToList();
++            }
++            return new LakesData(lakes.Polygons) { WetlandPolygons = wetlands, WetlandRepairCount=repairCount };
++        }
++        private sealed class WetlandPolygonBuilder : PolygonBuilderBase
++        {
++            private readonly List<TerrainPolygon> lakes;
++            public WetlandPolygonBuilder(List<TerrainPolygon> lakes) => this.lakes = lakes;
++            protected override bool IsTargeted(TagsCollectionBase tags) =>
++                tags.GetValue("natural") == "wetland" && tags.GetValue("wetland") is "swamp" or "marsh";
++            protected override TerrainPolygon GetClipArea(IBuildContext context) =>
++                context.Area.TerrainBounds.Offset(-Math.Max(25, 2 * context.Area.GridCellSize)).First();
++            protected override IEnumerable<TerrainPolygon> GetPriority(IBuildContext context) =>
++                lakes.Concat(context.GetData<RoadsData>().Roads.SelectMany(r => r.ClearPolygons))
++                    .Concat(context.GetData<RailwaysData>().Railways.SelectMany(r => r.ClearPolygons))
++                    .Concat(context.GetData<GameRealisticMap.ManMade.Buildings.BuildingsData>().Buildings.Select(b => b.Box.Polygon));
++        }
+         protected override LakesData CreateWrapper(List<TerrainPolygon> polygons)
+         {
+             return new LakesData(polygons);
+diff --git a/GameRealisticMap/Nature/Lakes/LakesData.cs b/GameRealisticMap/Nature/Lakes/LakesData.cs
+index 6dc0521..93be965 100644
+--- a/GameRealisticMap/Nature/Lakes/LakesData.cs
++++ b/GameRealisticMap/Nature/Lakes/LakesData.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Text.Json.Serialization;
++using System.Text.Json.Serialization;
+ using GameRealisticMap.Geometries;
+ using GeoJSON.Text.Feature;
+ using GeoJSON.Text.Geometry;
+@@ -19,6 +19,8 @@ namespace GameRealisticMap.Nature.Lakes
+         }
+ 
+         public List<TerrainPolygon> Polygons { get; }
++        public List<TerrainPolygon> WetlandPolygons { get; init; } = new();
++        public int WetlandRepairCount { get; init; }
+ 
+         public IEnumerable<Feature> ToGeoJson(Func<TerrainPoint, IPosition> project)
+         {
+diff --git a/GameRealisticMap/Nature/Lakes/NativeWetlandTopology.cs b/GameRealisticMap/Nature/Lakes/NativeWetlandTopology.cs
+new file mode 100644
+index 0000000..87fd6d6
+--- /dev/null
++++ b/GameRealisticMap/Nature/Lakes/NativeWetlandTopology.cs
+@@ -0,0 +1,46 @@
++using GameRealisticMap.Geometries;
++
++namespace GameRealisticMap.Nature.Lakes
++{
++    // D12 review: accept only the demonstrated self-touch repair. No arbitrary
++    // buffering, dropping invalid features, or widening the admitted water footprint.
++    internal static class NativeWetlandTopology
++    {
++        internal static TerrainPolygon Repair(TerrainPolygon original,int size,float cell)
++        {
++            if(original.AsPolygon.IsValid)return original;
++            var reason=new NetTopologySuite.Operation.Valid.IsValidOp(original.AsPolygon).ValidationError?.ErrorType.ToString();
++            if(reason!="RingSelfIntersection")throw new InvalidDataException("Unreviewed invalid wetland topology: "+reason);
++            var shape=original.AsPolygon.Buffer(0);
++            if(!shape.IsValid||shape.NumGeometries!=1||shape.GeometryType!="Polygon")throw new InvalidDataException("Wetland repair split or invalid");
++            var repaired=TerrainPolygon.FromGeometry(shape,c=>new TerrainPoint((float)c.X,(float)c.Y)).Single();
++            if(!repaired.AsPolygon.IsValid||Math.Abs(repaired.Area-original.Area)>=0.001||repaired.MinPoint.X!=original.MinPoint.X||repaired.MinPoint.Y!=original.MinPoint.Y||repaired.MaxPoint.X!=original.MaxPoint.X||repaired.MaxPoint.Y!=original.MaxPoint.Y)throw new InvalidDataException("Wetland repair changed area or bounds");
++            double clearance=Math.Sqrt(2)*cell+1.001;
++            for(int y=Math.Max(1,(int)Math.Floor(original.MinPoint.Y/cell)-1);y<=Math.Min(size-2,(int)Math.Ceiling(original.MaxPoint.Y/cell)+1);y++)
++            for(int x=Math.Max(1,(int)Math.Floor(original.MinPoint.X/cell)-1);x<=Math.Min(size-2,(int)Math.Ceiling(original.MaxPoint.X/cell)+1);x++)
++            {
++                bool before=Inside(original,x*cell,y*cell),after=Inside(repaired,x*cell,y*cell);
++                if(before!=after||(before&&((Distance(original,x*cell,y*cell)>clearance)!=(Distance(repaired,x*cell,y*cell)>clearance))))throw new InvalidDataException("Wetland repair changed grid footprint or clearance");
++            }
++            return repaired;
++        }
++        private static bool Inside(TerrainPolygon p,double x,double y)=>InsideRing(p.Shell,x,y)&&!p.Holes.Any(h=>InsideRing(h,x,y));
++        private static bool InsideRing(List<TerrainPoint> ring,double x,double y)
++        {
++            bool inside=false;
++            for(int i=1;i<ring.Count;i++) {var a=ring[i-1];var b=ring[i];if((a.Y>y)!=(b.Y>y)&&x<(b.X-a.X)*(y-a.Y)/(b.Y-a.Y)+a.X)inside=!inside;}
++            return inside;
++        }
++        private static double Distance(TerrainPolygon p,double x,double y)
++        {
++            double min=double.PositiveInfinity;
++            foreach(var ring in new[]{p.Shell}.Concat(p.Holes))for(int i=1;i<ring.Count;i++)
++            {
++                double ax=ring[i-1].X,ay=ring[i-1].Y,dx=ring[i].X-ax,dy=ring[i].Y-ay,len=dx*dx+dy*dy;
++                double t=len==0?0:Math.Clamp(((x-ax)*dx+(y-ay)*dy)/len,0,1);
++                min=Math.Min(min,(x-ax-t*dx)*(x-ax-t*dx)+(y-ay-t*dy)*(y-ay-t*dy));
++            }
++            return Math.Sqrt(min);
++        }
++    }
++}
+\ No newline at end of file
+diff --git a/GameRealisticMap/Nature/PolygonBuilderBase.cs b/GameRealisticMap/Nature/PolygonBuilderBase.cs
+index 4abf7c9..15d1cec 100644
+--- a/GameRealisticMap/Nature/PolygonBuilderBase.cs
++++ b/GameRealisticMap/Nature/PolygonBuilderBase.cs
+@@ -13,6 +13,8 @@ namespace GameRealisticMap.Nature
+         internal List<TerrainPolygon> GetPolygons(IBuildContext context, IEnumerable<TerrainPolygon> additionals, IProgressScope scope)
+         {
+             var priority = GetPriority(context).ToList();
++            bool stable = context.Options.NativeSea?.AutomaticDatum == true;
++            if (stable) priority = StableOrder(priority).ToList();
+ 
+             var clip = GetClipArea(context);
+ 
+@@ -32,9 +34,18 @@ namespace GameRealisticMap.Nature
+                 .SubstractAll(scope, "Priority", priority)
+                 .ToList();
+ 
+-            return MergeIfRequired(polygons, scope);
++            // Parallel subtraction returns in completion order; stabilize before
++            // the order-sensitive Clipper merge. Do not change legacy processing.
++            if (stable) polygons = StableOrder(polygons).ToList();
++            var merged = MergeIfRequired(polygons, scope);
++            return stable ? StableOrder(merged).ToList() : merged;
+         }
+ 
++        private static IOrderedEnumerable<TerrainPolygon> StableOrder(IEnumerable<TerrainPolygon> polygons) =>
++            polygons.OrderBy(p=>p.MinPoint.X).ThenBy(p=>p.MinPoint.Y)
++                .ThenBy(p=>p.MaxPoint.X).ThenBy(p=>p.MaxPoint.Y)
++                .ThenBy(p=>p.Area).ThenBy(p=>p.AsPolygon.AsText(), StringComparer.Ordinal);
++
+         protected virtual TerrainPolygon GetClipArea(IBuildContext context)
+         {
+             return context.Area.TerrainBounds;
+diff --git a/GameRealisticMap/Nature/Watercourses/WatercoursesBuilder.cs b/GameRealisticMap/Nature/Watercourses/WatercoursesBuilder.cs
+index 0cb9c90..ed19291 100644
+--- a/GameRealisticMap/Nature/Watercourses/WatercoursesBuilder.cs
++++ b/GameRealisticMap/Nature/Watercourses/WatercoursesBuilder.cs
+@@ -1,4 +1,4 @@
+-﻿using GameRealisticMap.Geometries;
++using GameRealisticMap.Geometries;
+ using GameRealisticMap.ManMade;
+ using GameRealisticMap.ManMade.Roads;
+ using GameRealisticMap.Nature.Lakes;
+@@ -65,11 +65,35 @@ namespace GameRealisticMap.Nature.Watercourses
+ 
+             var waterwaysPaths = GetPaths(context, lakesPolygons, waterwayNodes, scope);
+ 
+-            var polygons = GetSurface(context, lakesPolygons, waterwaysPaths, scope);
++            if (context.Options.NativeSea == null)
++                return new WatercoursesData(waterwaysPaths, GetSurface(context, lakesPolygons, waterwaysPaths, scope));
++            var polygons = GetNativeSeaSurface(context, lakesPolygons, waterwaysPaths, scope, out var tagged);
++            return new WatercoursesData(waterwaysPaths, polygons) { TaggedPolygons=tagged };
++        }
+ 
+-            return new WatercoursesData(waterwaysPaths, polygons);
++        // Native sea needs valid, conservative admission geometry. Keep explicitly
++        // mapped water areas separate from inferred 4/10m line corridors. Joining
++        // them in one enormous polygon can introduce self-intersections when
++        // converting Clipper coordinates back to terrain float precision.
++        private List<TerrainPolygon> GetNativeSeaSurface(IBuildContext context,
++            List<TerrainPolygon> lakesPolygons, List<Watercourse> paths, IProgressScope scope, out List<TerrainPolygon> tagged)
++        {
++            tagged = GetSurface(context, lakesPolygons, new List<Watercourse>(), scope);
++            if (tagged.Any(p => !p.AsPolygon.IsValid))
++                throw new InvalidDataException("Invalid explicitly mapped water area");
++            var priority = lakesPolygons.Concat(tagged)
++                .Concat(context.GetData<RoadsData>().Roads
++                    .Where(r => r.RoadType != RoadTypeId.Trail && r.SpecialSegment != WaySpecialSegment.Bridge)
++                    .SelectMany(r => r.ClearPolygons)).ToList();
++            var corridorBuilder = new PolygonBuilder(_ => false, priority);
++            var corridors = corridorBuilder.GetPolygons(context,
++                paths.Where(w => !w.IsTunnel).SelectMany(w => w.Polygons), scope);
++            if (corridors.Any(p => !p.AsPolygon.IsValid))
++                throw new InvalidDataException("Invalid native watercourse corridor");
++            return tagged.Concat(corridors).ToList();
+         }
+ 
++
+         private List<TerrainPolygon> GetSurface(IBuildContext context, List<TerrainPolygon> lakesPolygons, List<Watercourse> waterwaysPaths, IProgressScope scope)
+         {
+             var priority = lakesPolygons
+diff --git a/GameRealisticMap/Nature/Watercourses/WatercoursesData.cs b/GameRealisticMap/Nature/Watercourses/WatercoursesData.cs
+index ddb0ce8..c0310ba 100644
+--- a/GameRealisticMap/Nature/Watercourses/WatercoursesData.cs
++++ b/GameRealisticMap/Nature/Watercourses/WatercoursesData.cs
+@@ -1,4 +1,4 @@
+-﻿using System.Text.Json.Serialization;
++using System.Text.Json.Serialization;
+ using GameRealisticMap.Geometries;
+ using GeoJSON.Text.Feature;
+ using GeoJSON.Text.Geometry;
+@@ -22,6 +22,7 @@ namespace GameRealisticMap.Nature.Watercourses
+         public List<Watercourse> Paths { get; }
+ 
+         public List<TerrainPolygon> Polygons { get; }
++        public List<TerrainPolygon> TaggedPolygons { get; init; } = new();
+ 
+         public IEnumerable<Feature> ToGeoJson(Func<TerrainPoint, IPosition> project)
+         {

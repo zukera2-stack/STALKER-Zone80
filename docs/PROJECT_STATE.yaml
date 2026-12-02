@@ -482,7 +482,22 @@ current_package:
     stage1_edges_over_10pp: 1732
     satellite_q3_owner_visual_accepted: true
     wetland_render_contract: "docs/map/D12_WETLAND_SURFACE_CONTRACT.md"
-  next: "D12: instrument native stage2 Solve/Smooth/ApplyOnGrid separately, address bottleneck and stable soft-cell order with regression fixtures, then run complete optimized chain; measure stage1/stage2/final deformation and deterministic repeat. Preserve Q3 imagery; implement reviewed mud/marsh/freshwater bank surface and vegetation contract separately, including narrow-feature audit, no silent mask widening or cap/slope changes. Worker audit/cache before new WRP/PBO. Preserve last-good; no promotion."
+  native_patch09_full_chain:
+    status: "PASS performance and exact full-grid repeat; PARTIAL terrain deformation and feature coverage; not production Worker"
+    patch_sha256: "9ba5af3d07005cb5cc8c12888e15c28d764c4f4aea4ea5035ee74841cf7dec62"
+    core_sha256: "e68008c73c8fac1321562e494989160c64466ca083759cb9f00f20112b205567"
+    candidate_sha256: "c237c902a2665e843fc62e8d179f80a58cf51d3f2c353e696fba342f3870bc59"
+    tests_pass: 37
+    elapsed_seconds: [44.92, 44.80]
+    constraint_nodes: 269257
+    solve_seconds: 0.6492584
+    submerged_nodes: 59481
+    raw_stage1_stage2_final_edges_over_10pp: [1732, 36621, 0]
+    raw_to_final_edges_over_10pp: 40029
+    conflicting_datum_seeds: 9061
+    rejected_shift_nodes: 502
+    exact_repeat: true
+  next: "D12: diagnose and reduce stage2 native river/lake constraint deformation (36621 edges >10pp), distinguish protected lake/river interactions and target errors; compare stage1-only and full candidates without silently skipping constraints or changing cap/slope/admitted geometry. Keep narrow-feature representation separately audited and Q3 imagery unchanged; wetland rendering contract remains separate. Worker audit/cache before new WRP/PBO. Preserve last-good; no promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
