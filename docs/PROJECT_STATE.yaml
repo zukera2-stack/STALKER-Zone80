@@ -511,7 +511,24 @@ current_package:
     rvmat_tiles_changed: 142
     marsh_fallback_pixels: 4488
     runtime: "NOT RUN; four inspection sites prepared"
-  next: "D12: owner-controlled isolated game visual QA of patch09 Q3 hydrology with accepted satellite and new mud/marsh mask. Distinguish natural steep banks from artificial defects; record missing small/narrow water features and surface/clutter behavior. Correct measured defects with native solver and audited coverage; complete Worker/cache migration and wetland vegetation gates before production. Preserve last-good; no promotion."
+  native_admission10_corrective_review:
+    status: "PASS source admission and three certified topology repairs; PASS owner point; FAIL river coverage/continuity; NO-GO new game package"
+    owner_visual_patch09: "FAIL dry river"
+    candidate_sha256: "6ecb8cf5e50a2c5accd6739a72fb4c97e87a975e286dfe83a8ea80bbd6e20900"
+    fixture_tests_pass: 8
+    lake_topology_repairs: 3
+    lake_polygons: 1925
+    wetland_polygons: 168
+    river_polygons: 396
+    submerged_nodes: 148369
+    owner_point_height_m: -0.80000305
+    tagged_river_wet_centers: 302575
+    tagged_river_mapped_centers: 437262
+    owner_component_wet_centers: 228277
+    owner_component_mapped_centers: 423609
+    outside_wet_sample_centers: 0
+    source_review: "tools/grm/reviews/admission10"
+  next: "D12: fix river shoreline/mesh containment and connected water coverage; audit narrow-water alternatives, remaining wetland/source types and explicit unresolved objects. Require continuous major river, area/connected-component QA and repeat before new game package. Integrate reviewed admission/topology source in Worker/cache and preserve accepted Q3, previous PBOs and wetland contract. No production promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
