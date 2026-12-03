@@ -636,7 +636,21 @@ current_package:
     binarize_timeout_s: 330
     runtime: "NOT RUN; daytime teleport mission prepared; all own build workers exited"
     last_good_pbo: "shore13 unchanged"
-  next: "D12: resume bank14 native build only after diagnosing unusually slow local tool execution, then daytime teleport visual review; keep shore13 last-good and 150/500m blend. D11 agent-side compute first; owner PC only when necessary. Curved route, raised-marsh/vegetation and Worker/cache remain open. No promotion."
+  steep_bank14_native_package:
+    status: "Native Binarize retry PASS; PBO exact readback PASS; daytime mission READY; visual acceptance pending"
+    binary_wrp_sha256: "47ae856d25cccdaa5d9ff720cb680c7957e2576784715769d6a50e9aa6976f9a"
+    binarize_elapsed_s: 374.16
+    inherited_no_entry_warnings: 73
+    pbo_sha256: "dfcd8e893004d04ae252d6d668f86d3c0f3708989879d4f4993f3b3b2327634e"
+    pbo_bytes: 137442092
+    package_entries: 982
+    unchanged_entries: 981
+    exact_height_samples: 16777216
+    exact_material_cells: 1048576
+    detail_blend_m: [150, 500]
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80SteepBankQ3Review01/Build01/@Zone80"
+    runtime: "ManualDayQA01 READY, 12:00 clear, owner wetland spawn X36240 Y4360 height16.5334m; PID5372 intentionally left open"
+  next: "D12: owner visual review of bank14 steep slopes, retain shore13 last-good, Q3 and 150/500m detail blend; physical curved boat diagnosis, raised-marsh/vegetation contract, Worker/cache integration remain open. D11 agent-side compute first. No promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
