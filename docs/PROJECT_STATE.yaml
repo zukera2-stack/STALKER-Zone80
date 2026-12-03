@@ -674,7 +674,17 @@ current_package:
     audio_licenses: "Two Wikimedia PD-self recordings; original SHA1 verified; extracted Vorbis only from frog video; manifest with attribution and digests"
     config_bin_sha256: "b53b1569e8a9113ab0c0647424b39ccf7d4ec6b3e44ecbd2f8195d93ab96be4f"
     local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview01"
-  next: "D12: owner-authorized combined river-banks15 WRP/PBO plus freshwater audio config and two permitted audio assets; visual and auditory review near water at noon, dawn, dusk and dry land. Verify actual inherited environment list, controller values, playback and loops; keep last-good14/13, Q3 and 150/500m blend. Physical curved boat diagnosis, wetland materials/vegetation and Worker/cache remain open. D11 agent-side compute first. No promotion."
+  freshwater_audio02_review:
+    status: "Owner approved differentiated frog habitats and exact chorus recording. Zone index source validation and config readback PASS; chorus asset download blocked; SQF/runtime NOT RUN"
+    solo_sources: 35184
+    marsh_chorus_sources: 8264
+    marsh_sources_on_native_water: 1448
+    zone_tiles: 5557
+    index_sha256: "2b86971d8e2ea8ba0e570dd3174d1998493416ec0019a2089ebc2910b3110e71"
+    config_sha256: "8b443cc00d0e900a0819976a2b29cdeb9c8794c18f2797969f2f3e2d8f175314"
+    chorus_asset: "PENDING_DOWNLOAD, Wikimedia Dimitǎr Boevski CC BY-SA 4.0, exact owner-approved original"
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview02"
+  next: "D12: acquire exact approved chorus with credits/digest; owner-authorized combined river-banks15 WRP/PBO + freshwater audio02; auditory/visual review at river, marsh, dry land, noon, dawn and dusk, check runtime SQF/asset compatibility and client performance. Keep last-good14/13, Q3, 150/500m blend. No promotion. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."

@@ -1,0 +1,17 @@
+{
+  "status": "ZONE_INDEX_SOURCE_VALIDATED",
+  "counts": {
+    "1": 35184,
+    "2": 8264
+  },
+  "wet_marsh_anchors": 1448,
+  "tile_count": 5557,
+  "max_points_per_tile": 30,
+  "index_sha256": "2b86971d8e2ea8ba0e570dd3174d1998493416ec0019a2089ebc2910b3110e71",
+  "bytes": 746795,
+  "river_radius": 80,
+  "marsh_radius": 100,
+  "source_flags_sha256": "b30d23cec539c81181467e6a5cf9a9f917d60fccac41f99d61141b00497fc140",
+  "source_water_sha256": "1b395ec488e8840f1ddbf9effbea922a3877822acb7d96463fae60c4857d2e19",
+  "seconds": 3.42200000000048
+}
