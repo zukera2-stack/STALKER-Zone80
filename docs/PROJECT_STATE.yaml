@@ -716,7 +716,14 @@ current_package:
     unchanged_entries: 983
     wrp_sha256: "a7959d95333bc7b4eb3969fe52a4918c5498ee557c447cfaef9a383fc9ef60e8"
     local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/Build01/@Zone80"
-  next: "D12: owner-authorized native audio03 listening review at river/lake/marsh/dry land, dawn/dusk/noon, verify seamless quiet river loop and closed-water chorus. Reuse manual QA02 mission with isolated new profile. Then wetland materials/vegetation. Prior bank15/audio02 and 14/13 preserved. No promotion or new Binarize. D11 agent-side compute first."
+  freshwater_audio03_runtime:
+    status: "Native QA03 smoke PASS, manual listening pending"
+    pid: 8844
+    pbo_sha256: "14ea52719f2a621ca48ce52038b2e30472eb201973650d91a91ef6260ca49015"
+    ready_local: "2026-12-03 13:20:21"
+    result: "Marsh dawn chorus id16; river solo id17; lake chorus id18; dry land kind0; noon marsh READY. No script errors observed."
+    local_mission: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/ManualAudioQA03/HydroAudio.zone80"
+  next: "D12: owner listening acceptance of audio03 quiet cyclic river and closed-water chorus, manual time/teleport controls. Then wetland materials/vegetation. Keep prior packages; no promotion or new Binarize. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."

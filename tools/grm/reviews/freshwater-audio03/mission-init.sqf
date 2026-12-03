@@ -1,0 +1,119 @@
+[] spawn {
+    waitUntil {uiSleep 0.25; !isNull player && {!isNull findDisplay 46}};
+    if (toLower worldName != "zone80" || {worldSize != 81920}) exitWith {hint "Wrong map"; diag_log "Z80_AUDIO03_QA|WRONG_WORLD";};
+        player allowDamage false;
+    setDetailMapBlendPars [150,500];
+    setDate [2035,6,24,12,0];
+    0 setOvercast 0;
+    0 setFog 0;
+    forceWeatherChange;
+    setTimeMultiplier 0.1;
+    player switchCamera "INTERNAL";
+    setViewDistance 4500;
+    setObjectViewDistance 2500;
+    Z80_QA_sites = [
+        ["Audio: river (solo frog)", [40340,41540], [40355,41555]],
+        ["Audio: marsh (chorus)", [36200,4440], [36225,4455]],
+        ["Audio: dry land", [40000,40000], [40000,40000]],
+        ["Audio: lake (chorus)", [1340,32760], [1315,32755]],
+        ["Screenshot river", [40320,41520], [40312.4,41636.4]],
+        ["New fixed-ocean water", [49780,60], [49820,100]],
+        ["Shallow wetland", [36240,4360], [36240,4440]],
+        ["Remaining dry mapped water", [49740,120], [49800,120]],
+        ["Steep bank corrected - owner site", [36240,4360], [36240,4440]],
+        ["Steep bank corrected - wetland 2", [31080,7780], [31120,7780]],
+        ["Steep bank corrected - lake", [1100,32780], [1340,32780]]
+    ];
+    Z80_QA_fnc_jump = {
+        params ["_p", ["_look", []]];
+        private _x = (_p select 0) max 1 min (worldSize - 1);
+        private _y = (_p select 1) max 1 min (worldSize - 1);
+        private _xy = [_x,_y];
+        private _ground = getTerrainHeightASL _xy;
+        private _z = if (surfaceIsWater _xy) then {_ground max 0} else {_ground};
+        player setVelocity [0,0,0];
+        player setPosASL [_x,_y,_z + 0.1];
+        player setVelocity [0,0,0];
+        if (count _look >= 2) then {player setDir (_xy getDir _look);};
+        openMap false;
+        hintSilent format ["Terrain: %1 m ASL | water: %2",_ground,surfaceIsWater _xy];
+        diag_log format ["Z80_AUDIO03_QA|JUMP|height=%1|water=%2",_ground,surfaceIsWater _xy];
+    };
+    addMissionEventHandler ["MapSingleClick", {
+        params ["_units","_pos","_alt","_shift"];
+        [_pos] call Z80_QA_fnc_jump;
+        true
+    }];
+    {
+        _x params ["_label","_spawn","_target"];
+        private _m = createMarkerLocal [format ["Z80_HYDRO_%1",_forEachIndex],_target];
+        _m setMarkerTypeLocal "mil_dot";
+        _m setMarkerColorLocal "ColorBlue";
+        _m setMarkerTextLocal format ["%1. %2",_forEachIndex+1,_label];
+        player addAction [format ["QA: %1",_label],{
+            params ["_target","_caller","_id","_args"];
+            _args call Z80_QA_fnc_jump;
+        },[_spawn,_target],1.5,false,true];
+        diag_log format ["Z80_AUDIO03_QA|SITE|%1|height=%2|water=%3|surface=%4",_label,getTerrainHeightASL _target,surfaceIsWater _target,surfaceType _target];
+    } forEach Z80_QA_sites;
+    player addAction ["QA: ground information",{
+        private _p = getPosWorld player;
+        hint format ["Terrain ASL: %1 m\nWater: %2\nSurface: %3",getTerrainHeightASL _p,surfaceIsWater _p,surfaceType _p];
+    },nil,1.5,false,true];
+    {
+        _x params ["_label","_pars"];
+        player addAction [format ["Detail: %1",_label],{
+            params ["_target","_caller","_id","_args"];
+            _args params ["_label","_pars"];
+            setDetailMapBlendPars _pars;
+            hintSilent format ["Detail %1 | FPS %2",_label,round diag_fps];
+            diag_log format ["Z80_AUDIO03_QA|BLEND|%1|%2|FPS=%3",_label,_pars,diag_fps];
+        },[_label,_pars],1.3,false,true];
+    } forEach [["default",[-1,-1]],["150-500 m",[150,500]],["300-1000 m",[300,1000]],["600-1500 m",[600,1500]]];
+    {
+        _x params ["_label","_mode"];
+        player addAction [format ["Time: %1",_label],{
+            params ["_target","_caller","_id","_mode"];
+            private _sun = date call BIS_fnc_sunriseSunsetTime;
+            private _t = switch (_mode) do {
+                case 0: {(_sun select 0) - 0.2};
+                case 1: {12};
+                case 2: {(_sun select 1) + 0.2};
+                case 3: {0};
+                case 4: {((daytime + 1) mod 24)};
+                default {((daytime + 23) mod 24)};
+            };
+            _t = (_t + 24) mod 24;
+            private _minutes = (round (_t * 60)) mod 1440;
+            private _d = date;
+            _d set [3,floor (_minutes / 60)];
+            _d set [4,_minutes mod 60];
+            setDate _d;
+            hintSilent format ["Time %1 | sunrise %2 | sunset %3",date,_sun select 0,_sun select 1];
+            diag_log format ["Z80_AUDIO03_QA|TIME|%1|sun=%2",date,_sun];
+        },_mode,3,false,true];
+    } forEach [["Dawn",0],["Noon",1],["Dusk",2],["Night",3],["+1 hour",4],["-1 hour",5]];
+    // Brief engine smoke test of both habitat types, then return to daytime manual review.
+    diag_log format ["Z80_AUDIO03_QA|ENV|%1",getArray (configFile >> "CfgWorlds" >> "zone80" >> "EnvSounds" >> "soundSetEnvironment")];
+    private _sun = date call BIS_fnc_sunriseSunsetTime;
+    private _dawnMin = (round (((_sun select 0)-0.2)*60)+1440) mod 1440;
+    setDate [2035,6,24,floor (_dawnMin/60),_dawnMin mod 60];
+    diag_log format ["Z80_AUDIO03_QA|SMOKE|marsh_dawn|date=%1|sun=%2",date,_sun];
+    ((Z80_QA_sites select 1) select [1,2]) call Z80_QA_fnc_jump;
+    uiSleep 6;
+    diag_log "Z80_AUDIO03_QA|SMOKE|river_dawn";
+    ((Z80_QA_sites select 0) select [1,2]) call Z80_QA_fnc_jump;
+    uiSleep 10;
+    diag_log "Z80_AUDIO03_QA|SMOKE|lake_dawn";
+    ((Z80_QA_sites select 3) select [1,2]) call Z80_QA_fnc_jump;
+    uiSleep 5;
+    diag_log "Z80_AUDIO03_QA|SMOKE|dry_dawn";
+    ((Z80_QA_sites select 2) select [1,2]) call Z80_QA_fnc_jump;
+    uiSleep 4;
+    setDate [2035,6,24,12,0];
+    diag_log "Z80_AUDIO03_QA|SMOKE|marsh_noon";
+    ((Z80_QA_sites select 1) select [1,2]) call Z80_QA_fnc_jump;
+    uiSleep 3;
+    hint "M: click map to teleport. Scroll menu: Time Dawn/Noon/Dusk/Night and audio inspection sites.";
+    diag_log format ["Z80_AUDIO03_QA|READY|MAP_TELEPORT|date=%1|overcast=%2|fog=%3",date,overcast,fog];
+};
