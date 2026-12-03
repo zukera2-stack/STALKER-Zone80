@@ -696,7 +696,19 @@ current_package:
     runtime: "ManualAudioQA02; PID4180 left open; READY at 05:21:30 local; clear noon, marsh spawn"
     audio_smoke: "marsh dawn chorus id16; river dawn solo id17; dry dawn and marsh noon kind0; actual acoustic output and dusk/manual controls pending owner review"
     local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review01/Build01/@Zone80"
-  next: "D12: owner listening and visual acceptance of combined river-banks15 + freshwater audio02, inspect dusk/teleport/time menu; check audio gain, loops and unnecessary repeated kind0 diagnostic logging. Then wetland materials/vegetation. Keep 14/13 last-good, no promotion; D11 agent-side compute first."
+  freshwater_audio03_review:
+    status: "Owner requested chorus on closed waters and quiet seamless river loop; offline audio decode, habitat coverage and config readback PASS; runtime pending"
+    solo_sources: 10161
+    chorus_sources: 33069
+    chorus_lake_only: 25406
+    chorus_wetland_or_overlap: 7663
+    river_gain: 0.12
+    river_loop_seconds: 16.35619
+    river_sha256: "236a78221fce48323382b9aef1a5bc22d83e9d1b4ba888d840e095e5c84e5d8a"
+    index_sha256: "ced2c3355ebb32307dc8248c1ac9f64c11442366408074040afb43fef7a2eabf"
+    config_sha256: "06f05b6124a91499b672d781f9700a84b92ecf6e96a2c40ef56c30fdfaf4aebb"
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview03"
+  next: "D12: owner-authorized audio-only PBO refresh on exact combined bank15 binary WRP, reuse all non-audio entries; native river/lake/marsh/dry and dawn/dusk/noon review; no new Binarize. Then wetland materials/vegetation. Preserve prior bank15/audio02 and 14/13; no promotion. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
