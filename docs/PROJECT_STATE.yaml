@@ -684,7 +684,19 @@ current_package:
     config_sha256: "8b443cc00d0e900a0819976a2b29cdeb9c8794c18f2797969f2f3e2d8f175314"
     chorus_asset: "READY, Wikimedia Dimitǎr Boevski CC BY-SA 4.0, exact owner-approved original SHA256 055cd17b6e694d6ae575ff08d3f4751c7f683313ce164dca6e61166ee0a45b6a"
     local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview02"
-  next: "D12: owner-authorized combined river-banks15 WRP/PBO + freshwater audio02 (all three audio assets and credits staged); auditory/visual review at river, marsh, dry land, noon, dawn and dusk, check runtime SQF/asset compatibility and client performance. Keep last-good14/13, Q3, 150/500m blend. No promotion. D11 agent-side compute first."
+  river_banks15_audio_package:
+    status: "Native WRP/PBO readback PASS; manual mission QA02 ready; frog dispatch smoke PASS; auditory/visual acceptance pending"
+    pbo_sha256: "678cc1eef2941b1744681c9a7425c84274f5918b3ad7d11b646e7af7e989d49f"
+    pbo_bytes: 140339543
+    package_entries: 988
+    unchanged_entries: 980
+    binarize_elapsed_s: 194.047
+    exact_height_samples: 16777216
+    exact_material_cells: 1048576
+    runtime: "ManualAudioQA02; PID4180 left open; READY at 05:21:30 local; clear noon, marsh spawn"
+    audio_smoke: "marsh dawn chorus id16; river dawn solo id17; dry dawn and marsh noon kind0; actual acoustic output and dusk/manual controls pending owner review"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review01/Build01/@Zone80"
+  next: "D12: owner listening and visual acceptance of combined river-banks15 + freshwater audio02, inspect dusk/teleport/time menu; check audio gain, loops and unnecessary repeated kind0 diagnostic logging. Then wetland materials/vegetation. Keep 14/13 last-good, no promotion; D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
