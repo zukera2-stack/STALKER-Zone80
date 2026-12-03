@@ -1,0 +1,17 @@
+{
+  "status": "AUDIO_ONLY_REFRESH",
+  "changed": [
+    "config.bin",
+    "data\\sound\\CREDITS.txt",
+    "data\\sound\\fn_frogAmbience.sqf",
+    "data\\sound\\frog-zones.txt",
+    "data\\sound\\river.ogg"
+  ],
+  "unchanged": 983,
+  "entries": 988,
+  "wrp_sha256": "a7959d95333bc7b4eb3969fe52a4918c5498ee557c447cfaef9a383fc9ef60e8",
+  "prior_pbo_sha256": "678cc1eef2941b1744681c9a7425c84274f5918b3ad7d11b646e7af7e989d49f",
+  "binarize": false,
+  "satellite_exact": 326,
+  "rvmat_binary_reused": 324
+}

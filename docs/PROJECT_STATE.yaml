@@ -708,7 +708,15 @@ current_package:
     index_sha256: "ced2c3355ebb32307dc8248c1ac9f64c11442366408074040afb43fef7a2eabf"
     config_sha256: "06f05b6124a91499b672d781f9700a84b92ecf6e96a2c40ef56c30fdfaf4aebb"
     local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview03"
-  next: "D12: owner-authorized audio-only PBO refresh on exact combined bank15 binary WRP, reuse all non-audio entries; native river/lake/marsh/dry and dawn/dusk/noon review; no new Binarize. Then wetland materials/vegetation. Preserve prior bank15/audio02 and 14/13; no promotion. D11 agent-side compute first."
+  freshwater_audio03_package:
+    status: "Audio-only repack PASS; native listening pending"
+    pbo_sha256: "14ea52719f2a621ca48ce52038b2e30472eb201973650d91a91ef6260ca49015"
+    pbo_bytes: 140515109
+    entries: 988
+    unchanged_entries: 983
+    wrp_sha256: "a7959d95333bc7b4eb3969fe52a4918c5498ee557c447cfaef9a383fc9ef60e8"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/Build01/@Zone80"
+  next: "D12: owner-authorized native audio03 listening review at river/lake/marsh/dry land, dawn/dusk/noon, verify seamless quiet river loop and closed-water chorus. Reuse manual QA02 mission with isolated new profile. Then wetland materials/vegetation. Prior bank15/audio02 and 14/13 preserved. No promotion or new Binarize. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
