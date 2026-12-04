@@ -753,7 +753,17 @@ current_package:
     geometry_report_sha256: "f80bd2879b7496700270b1ddcc1fae326505adfbe6bc6e3fd3dade946c7b10a2"
     native_report_sha256: "b566cb347624d1938e92b05e3691f0967fe189ba7a64fc585b4d5156337c4b98"
     last_good_v14_shore_pbo_sha256: "f07c3c2edc3f8ecd8bb4d76ca4678aa15b58fa41c762d14381dadee66d9aba5d"
-  next: "D12-DW-OPT15: separately authorized isolated packonly PBO and matched v14/v15 Arma A/B at identical camera/settings; inspect seam/wave/LOD transitions and resource gate, then larger wetland. Preserve last-good, other processes untouched; no production placement or promotion."
+  duckweed_qa16:
+    status: "Packonly and independent payload audit PASS; paired benchmark PREPARED_NOT_RUN; BLOCKED_RESOURCE"
+    report: "tools/grm/reviews/duckweed01/qa16/README.md"
+    v15_pbo_sha256: "7b77da319f76a63d56cd656736ed1e560774c6f79892464fa21c0c18d7794f5d"
+    v15_pbo_bytes: 4445865
+    compare14_pbo_sha256: "3ba5f4d942264f7846547f413105e3853a2486eb13c632ead7f1c462ee207742"
+    compare14_exact_p3d: 23
+    free_ram_at_launch_gate_gib: 12.73
+    free_ram_last_check_gib: 10.217
+    minimum_ram_gib: 13
+  next: "D12-DW-QA16: run prepared isolated A/B only when available RAM >=13 GiB and exclusive render workload confirmed. 16 samples, inspect screenshots, seam/wave/LOD transitions and cleanup, then larger wetland. Preserve last-good and other processes; no production placement or promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
