@@ -76,8 +76,15 @@ def qc(source,ts,loss,shift):
     good=(dry<=EPS and missing<=source.area*loss+EPS and edge<=EPS and overlap<=EPS and distance<=shift+3*GRID)
     return dict(pass_qc=bool(good),triangles=len(ts),dry_m2=dry,missing_m2=missing,seam_delta_m2=edge,overlap_m2=overlap,boundary_hausdorff_m=distance)
 
-def select_lods(source):
+def select_lods(source, originals=None):
     exact=triangles(source.simplify(0,preserve_topology=True)); check=qc(source,exact,0,0)
+    if not check['pass_qc']:
+        exact=triangles(source); check=qc(source,exact,0,0)
+    if originals is not None and (not check['pass_qc'] or len(exact)>sum(len(g.exterior.coords)-3 for g in originals)):
+        # Preserve source faces when dissolution/float32 rounding breaks the exact gate.
+        exact=[t for g in originals for t in triangles(g)]
+        check=qc(source,exact,0,0)
+        check['original_face_fallback']=True
     if not check['pass_qc']: raise ValueError(f'exact QC failed: {check}')
     best=exact; lods=[(1.,exact,check)]
     inner=box(-4+COLLAR,-4+COLLAR,4-COLLAR,4-COLLAR)
@@ -175,7 +182,7 @@ def run(old,out):
         src=old/'raw'/f'{name}.p3d';pins[src]=sha(src)
         pp,mat,ntri=read_model(src)
         if len(pp)!=nf:raise ValueError('layout mismatch')
-        source=region(pp);lods=select_lods(source)
+        source=region(pp);lods=select_lods(source,pp)
         if len(lods[0][1])>ntri:raise ValueError('near geometry regression; keep v14')
         target=out/'raw'/src.name
         payload=[lod_bytes(ts,mat,res) for res,ts,q in lods]
