@@ -1,0 +1,18 @@
+{
+  "status": "DENSE_VISUAL_DIAGNOSTIC_PREPARED",
+  "count": 49,
+  "footprint_m2": 924.16,
+  "opaque_area_m2": 487.28,
+  "old_opaque_area_m2": 214.11,
+  "bank_distance_m": 40.0,
+  "initial_height_asl": 0.2,
+  "diagnostic_heights": [
+    0.035,
+    0.2,
+    0.5
+  ],
+  "dry_control": true,
+  "map_unchanged": true,
+  "asset_pbo_unchanged": true,
+  "engine": "NOT RUN"
+}
