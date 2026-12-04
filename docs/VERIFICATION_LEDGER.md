@@ -461,3 +461,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 04.12.2026 — D12-DW-QA16 isolated package and A/B preparation
 
 - [Measured report](../tools/grm/reviews/duckweed01/qa16/README.md): v15 packonly PASS, 4,445,865 bytes, independent PBO 26-entry/23-model exact payload and footer PASS. Comparator alias 23/23 exact v14 P3Ds. Baseline v14 and common assets unchanged. A/B mission prepared, launch refused at 12.73 GiB vs 13 GiB gate; follow-up 10.217 GiB. No Arma launch, no FPS/visual/LOD runtime evidence, no map rebuild or production promotion. Stage001 PARTIAL.
+
+## 04.12.2026 — QA16 paired actual runtime
+
+- 23/23 objects per variant, 394 water samples, 0 dry, 16/16 FPS samples, 8 screenshots, DONE failed=false, normal exit 0, comparison PBOs unchanged. Mean FPS v14 56.741 vs v15 56.401 (equal sample weighting), no measured improvement. Visual acceptance and actual LOD selection not established. Larger wetland pending; retain v14 last-good. Stage001 PARTIAL.
