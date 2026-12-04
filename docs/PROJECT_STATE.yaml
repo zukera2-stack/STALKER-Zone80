@@ -730,7 +730,14 @@ current_package:
     max_triangles: 64
     alpha_roundtrip_iou_min: 0.9998447
     local_candidate: "Zone80DuckweedReview01 (WorldAssembly01)"
-  next: "D12: owner-authorized isolated duckweed01 asset PBO/native render and one-swamp QA mission placement only, using exact bank15/audio03 map and conservative 32-instance pilot. Check water sorting/appearance, no collision and performance; keep world PBO/WRP unchanged. Audio03 acoustic acceptance not explicitly recorded; keep all prior packages. No production placement/promotion. D11 agent-side compute first."
+  duckweed01_native_qa:
+    status: "Separate eight-entry PBO readback PASS; QA02 32/32 objects created and center GEOM rays clear; visual and boat acceptance pending"
+    pbo_sha256: "60c9f8bc2a87088fbfee73fa29b402aa90f86ba4098e6b32b56e8bf4472458e3"
+    bytes: 2114317
+    models: "MLOD preview only"
+    runtime: "QA02 PID6596; map/audio03 unchanged; left open for owner"
+    local_candidate: "Zone80DuckweedNativeQA01 (WorldAssembly01)"
+  next: "D12: owner visual review of duckweed01 at swamp, verify alpha/water appearance, tune density/height if needed, swim/boat and performance QA; native ODOL model compile before production. No full-world placement/promotion. Preserve exact map/audio03 and prior packages. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
