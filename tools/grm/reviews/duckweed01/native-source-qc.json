@@ -1,0 +1,44 @@
+[
+  {
+    "name": "small",
+    "dimensions_m": [
+      2,
+      2
+    ],
+    "alpha_iou": 0.9998447270725407,
+    "alpha_coverage": 0.40531253814697266,
+    "paa_sha256": "a145edc998b399e6af4bbec26d4e4247058d3a4762234130a385a6dd62ebe085",
+    "paa_bytes": 716437,
+    "model_sha256": "122b6015cc5c4c374d6386e07d80c34130d1af0d16c75be3ce73a6ce2bf9a168",
+    "visual_faces": 1,
+    "collision_lods": 0
+  },
+  {
+    "name": "medium",
+    "dimensions_m": [
+      4,
+      4
+    ],
+    "alpha_iou": 0.9999478327579593,
+    "alpha_coverage": 0.621525764465332,
+    "paa_sha256": "d08be3ea92158208ef353437f11f2c6851ffc88dfc7f523a92282677247dd9af",
+    "paa_bytes": 686956,
+    "model_sha256": "db7b12f733ad6f17339ecf390f32f582b692cb9e647ef6ba593908906de09225",
+    "visual_faces": 1,
+    "collision_lods": 0
+  },
+  {
+    "name": "sparse",
+    "dimensions_m": [
+      8,
+      8
+    ],
+    "alpha_iou": 0.999965994105645,
+    "alpha_coverage": 0.2523927688598633,
+    "paa_sha256": "c1f490ee6e3cd37009a76c4c8247a93a8d060392cbe9e0d3898e3f26aacbac70",
+    "paa_bytes": 707704,
+    "model_sha256": "bd6a058bafc951a0b022e4db42e6cb373977707349b632e0dcf5fa3c1c1089f7",
+    "visual_faces": 1,
+    "collision_lods": 0
+  }
+]

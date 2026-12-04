@@ -723,7 +723,14 @@ current_package:
     ready_local: "2026-12-03 13:20:21"
     result: "Marsh dawn chorus id16; river solo id17; lake chorus id18; dry land kind0; noon marsh READY. No script errors observed."
     local_mission: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/ManualAudioQA03/HydroAudio.zone80"
-  next: "D12: owner listening acceptance of audio03 quiet cyclic river and closed-water chorus, manual time/teleport controls. Then wetland materials/vegetation. Keep prior packages; no promotion or new Binarize. D11 agent-side compute first."
+  duckweed01_review:
+    status: "Owner selected A; three original visual-only MLOD/PAA source assets, native PAA alpha and config/material conversion PASS; conservative pilot plan ready, no real placement/PBO or in-game render"
+    variants_m: [2, 4, 8]
+    pilot_count: 32
+    max_triangles: 64
+    alpha_roundtrip_iou_min: 0.9998447
+    local_candidate: "Zone80DuckweedReview01 (WorldAssembly01)"
+  next: "D12: owner-authorized isolated duckweed01 asset PBO/native render and one-swamp QA mission placement only, using exact bank15/audio03 map and conservative 32-instance pilot. Check water sorting/appearance, no collision and performance; keep world PBO/WRP unchanged. Audio03 acoustic acceptance not explicitly recorded; keep all prior packages. No production placement/promotion. D11 agent-side compute first."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
