@@ -457,3 +457,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 04.12.2026 — D12-DW-OPT15 real shore geometry and native multi-LOD
 
 - [Measured report](../tools/grm/reviews/duckweed01/shore-opt15/README.md): real 23/23, 69/69 geometry and native readback PASS. Triangles 14398 -> 8077/6415/5891. Max numerical dry spill 3.2917131e-7 m2 per chunk, seam delta 5.0319045e-8 m2. Existing v14 PBO unchanged. Matched FPS, visual transitions, PBO and production acceptance NOT RUN. Stage001 PARTIAL.
+
+## 04.12.2026 — D12-DW-QA16 isolated package and A/B preparation
+
+- [Measured report](../tools/grm/reviews/duckweed01/qa16/README.md): v15 packonly PASS, 4,445,865 bytes, independent PBO 26-entry/23-model exact payload and footer PASS. Comparator alias 23/23 exact v14 P3Ds. Baseline v14 and common assets unchanged. A/B mission prepared, launch refused at 12.73 GiB vs 13 GiB gate; follow-up 10.217 GiB. No Arma launch, no FPS/visual/LOD runtime evidence, no map rebuild or production promotion. Stage001 PARTIAL.
