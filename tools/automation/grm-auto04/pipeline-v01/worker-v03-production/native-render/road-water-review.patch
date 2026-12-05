@@ -1,0 +1,101 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -11,0 +12,4 @@
++using GameRealisticMap.ManMade.Roads;
++using GameRealisticMap.ManMade.Railways;
++using GameRealisticMap.Nature.Lakes;
++using GameRealisticMap.Nature.Watercourses;
+@@ -31,0 +36 @@
++ bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-road-water";
+@@ -34 +39 @@
+- if(reviewV04||renderV04)args=args.Skip(1).ToArray();
++ if(reviewV04||renderV04||reviewRoadWater)args=args.Skip(1).ToArray();
+@@ -37 +42 @@
+- Check(Hash(config)==((reviewV04||renderV04)?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e"),"config hash");
++ Check(Hash(config)==((reviewV04||renderV04||reviewRoadWater)?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e"),"config hash");
+@@ -72,0 +78,9 @@
++if(reviewRoadWater){
++  Check(assets.BaseWorldName=="CAWorld"&&assets.Dependencies.Count==0,"target base");
++  var h0=File.ReadAllBytes(args[3]);var sat0=File.ReadAllBytes(args[4]);
++  Check(Hash(h0)=="e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8"&&Hash(sat0)=="ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1","accepted GM inputs");
++  Check(!Directory.Exists(args[5]),"fresh output");
++  await RoadWaterReview.Run(assets,src,area,args[5],Hash(config),Hash(raw),Hash(h0),Hash(sat0));
++  Check(Hash(File.ReadAllBytes(args[0]))==Hash(config)&&Hash(File.ReadAllBytes(args[1]))==Hash(cache)&&Hash(File.ReadAllBytes(args[2]))==Hash(raw)&&Hash(File.ReadAllBytes(args[3]))==Hash(h0)&&Hash(File.ReadAllBytes(args[4]))==Hash(sat0),"inputs unchanged");
++  return 0;
++ }
+@@ -212,0 +227,75 @@
++
++static class RoadWaterReview {
++ public static async Task Run(Arma3Assets assets, IOsmDataSource src, ITerrainArea area,string output,string profileHash,string sourceHash,string heightHash,string satHash) {
++  void Need(bool b,string msg){if(!b)throw new InvalidDataException(msg);}
++  string Digest(byte[] b)=>Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
++  var all=src.All.ToArray();var byId=all.ToDictionary(x=>(x.Type,x.Id!.Value));
++  var roadClasses=new HashSet<string>{"residential","living_street","unclassified","tertiary","secondary","primary"};
++  var roadKeys=new HashSet<string>{"highway","access","surface","lanes","oneway","maxspeed","source","source:date"};
++  var waterKeys=new HashSet<string>{"natural","water","waterway","type","area","source","source:date","intermittent"};
++  string? RootType(OsmGeo g){
++   var t=g.Tags;if(t==null)return null;
++   if(g is Way&&roadClasses.Contains(t.GetValue("highway")??"")&&(t.GetValue("access") is "yes" or "public")&&t.All(x=>roadKeys.Contains(x.Key)))return "public_road";
++   if(!t.All(x=>waterKeys.Contains(x.Key)))return null;
++   if(g is Way&&(t.GetValue("waterway") is "river" or "stream")&&!t.ContainsKey("water")&&!t.ContainsKey("natural")&&!t.ContainsKey("area"))return "watercourse";
++   if(t.GetValue("natural")=="water"&&(t.GetValue("water") is "lake" or "pond" or "river" or "stream")&&!t.ContainsKey("waterway"))return "water_polygon";
++   return null;
++  }
++  bool WayOk(Way w,bool closed){
++   if(w.Nodes==null||w.Nodes.Length<(closed?4:2)||(closed&&w.Nodes[0]!=w.Nodes[^1]))return false;
++   foreach(var id in w.Nodes){
++    if(!byId.TryGetValue((OsmGeoType.Node,id),out var n)||n is not Node node||node.Tags?.Count>0||!node.Latitude.HasValue||!node.Longitude.HasValue||!double.IsFinite(node.Latitude.Value)||!double.IsFinite(node.Longitude.Value)||Math.Abs(node.Latitude.Value)>90||Math.Abs(node.Longitude.Value)>180)return false;
++   }
++   return true;
++  }
++  bool Closure(OsmGeo g,string k){
++   if(g is Way w)return WayOk(w,k=="water_polygon")&&(k=="water_polygon"||w.Nodes[0]!=w.Nodes[^1]);
++   if(k!="water_polygon"||g is not Relation r||r.Tags?.GetValue("type")!="multipolygon"||r.Members==null||r.Members.Length==0)return false;
++   return r.Members.All(m=>m.Type==OsmGeoType.Way&&(m.Role is "outer" or "inner")&&byId.TryGetValue((m.Type,m.Id),out var o)&&o is Way mw&&WayOk(mw,false)&&(mw.Tags==null||mw.Tags.Count==0||RootType(mw)=="water_polygon"));
++  }
++  // Aggregate-only admission. No reconstruction of restricted or unreviewed features.
++  // Never emit source IDs, coordinates, names or derived geometry.
++  var candidates=all.Where(g=>g is Way||g is Relation).Where(g=>RootType(g)!=null).ToArray();
++  var roots=candidates.Where(g=>Closure(g,RootType(g)!)).ToArray();
++  var rootSet=roots.Select(g=>(g.Type,g.Id!.Value)).ToHashSet();
++  var ways=roots.OfType<Way>().Concat(roots.OfType<Relation>().SelectMany(r=>r.Members.Select(m=>(Way)byId[(m.Type,m.Id)]))).DistinctBy(w=>w.Id).OrderBy(w=>w.Id).ToArray();
++  var nodes=ways.SelectMany(w=>w.Nodes).Distinct().OrderBy(id=>id).Select(id=>(Node)byId[(OsmGeoType.Node,id)]).ToArray();
++  XElement Elem(OsmGeo g){
++   var e=new XElement(g.Type.ToString().ToLowerInvariant(),new XAttribute("id",g.Id!.Value),new XAttribute("version",1));
++   if(g is Node n)e.Add(new XAttribute("lat",n.Latitude!.Value.ToString("R",CultureInfo.InvariantCulture)),new XAttribute("lon",n.Longitude!.Value.ToString("R",CultureInfo.InvariantCulture)));
++   if(g is Way w)foreach(var id in w.Nodes)e.Add(new XElement("nd",new XAttribute("ref",id)));
++   if(g is Relation r)foreach(var m in r.Members)e.Add(new XElement("member",new XAttribute("type","way"),new XAttribute("ref",m.Id),new XAttribute("role",m.Role)));
++   if(rootSet.Contains((g.Type,g.Id.Value))&&g.Tags!=null)foreach(var t in g.Tags.Where(t=>t.Key is "highway" or "access" or "natural" or "water" or "waterway" or "type" or "area"))e.Add(new XElement("tag",new XAttribute("k",t.Key),new XAttribute("v",t.Value)));
++   return e;
++  }
++  var xml=new XElement("osm",new XAttribute("version","0.6"),nodes.Select(Elem),ways.Select(Elem),roots.OfType<Relation>().OrderBy(r=>r.Id).Select(Elem)).ToString(SaveOptions.DisableFormatting);
++  var filtered=OsmDataSource.CreateFromInlineXml(xml);
++  Need(filtered.Nodes.Count()==nodes.Length&&filtered.Ways.Count()==ways.Length&&filtered.Relations.Count()==roots.OfType<Relation>().Count(),"filtered topology");
++  Need(filtered.All.All(o=>o.Tags==null||o.Tags.All(t=>t.Key is "highway" or "access" or "natural" or "water" or "waterway" or "type" or "area")),"tag scope");
++  var guard=new GeometryCatalog(new BuildersCatalog(assets,new DenySources()));
++  var ctx=new BuildContext(guard,new NoProgress(),area,filtered,new MapProcessingOptions(10),new MemoryHugeImageStorage());
++  try{
++   var roads=(await ctx.GetDataAsync<RoadsData>()).Roads;
++   var rail=(await ctx.GetDataAsync<RailwaysData>()).Railways;
++   var lake=(await ctx.GetDataAsync<LakesData>()).Polygons;
++   var water=await ctx.GetDataAsync<WatercoursesData>();
++   Need(rail.Count==0,"no rail input");
++   bool PathOk(TerrainPath p)=>p.Points.Count>=2&&float.IsFinite(p.Length)&&p.Length>0&&p.Points.All(q=>float.IsFinite(q.X)&&float.IsFinite(q.Y)&&q.X>=-.1f&&q.Y>=-.1f&&q.X<=10240.1f&&q.Y<=10240.1f);
++   Need(roads.All(r=>PathOk(r.Path))&&water.Paths.All(w=>PathOk(w.Path)),"native geometry bounds");
++   Need(lake.Concat(water.Polygons).All(p=>double.IsFinite(p.Area)&&p.Area>0),"native polygon areas");
++   var result=new {status="ROAD_WATER_ADMISSION_NATIVE_GEOMETRY_REVIEW",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
++   Directory.CreateDirectory(output);
++   using(var f=new FileStream(Path.Combine(output,"result.json"),FileMode.CreateNew))f.Write(JsonSerializer.SerializeToUtf8Bytes(result));
++   Console.WriteLine(JsonSerializer.Serialize(result));
++  } finally {ctx.DisposeHugeImages();}
++ }
++}
++sealed class GeometryCatalog(IBuidersCatalog inner):IBuidersCatalog{
++ static readonly HashSet<string> Allowed=new(){"RoadsData","RailwaysData","LakesData","WatercoursesData"};
++ public ConcurrentDictionary<string,int> Calls{get;}=new();
++ public IDataBuilder<T> Get<T>() where T:class{if(typeof(T).Assembly!=typeof(BuildContext).Assembly||!Allowed.Contains(typeof(T).Name))throw new InvalidOperationException("unapproved geometry builder "+typeof(T).Name);Calls.AddOrUpdate(typeof(T).Name,1,(_,v)=>v+1);return inner.Get<T>();}
++ public void Register<T>(IDataBuilder<T> b) where T:class=>throw new NotSupportedException();
++ public IEnumerable<TResult> VisitAll<TResult>(IDataBuilderVisitor<TResult> visitor)=>throw new NotSupportedException();
++ public IEnumerable<T> GetOfType<T>(IContext ctx,Func<Type,bool>? filter=null) where T:class=>throw new NotSupportedException();
++ public IEnumerable<object> GetAll(IContext ctx)=>throw new NotSupportedException();
++}

@@ -1,0 +1,106 @@
+{
+  "approved_for_generation": false,
+  "attempt": "attempt-fcc2fb37a02343698801cf9f62bf3b1e",
+  "comparison_transition": {
+    "from_rgb": [
+      107,
+      142,
+      35
+    ],
+    "pixels": 1,
+    "to_rgb": [
+      102,
+      74,
+      0
+    ]
+  },
+  "differing_v03_pixels": 1,
+  "duplicate_attempt": "REJECTED_BEFORE_OUTPUT",
+  "execution": {
+    "exit_code": 0,
+    "identity": "ff2381ba833af0c1288cdb227c7ee1ce6bbc35ab25eb44fb2aee11c43548e6f4",
+    "job_absent": true,
+    "job_limit_bytes": 4294967296,
+    "min_host_free_bytes": 21849755648,
+    "peak_job_commit_bytes": 219820032,
+    "pid": 11740,
+    "wall_seconds": 6.837
+  },
+  "execution_sha256": "a493b15182ffd528fb54dee5f4b6efa01d4a56fa3b642a4aa8692feb23e2a008",
+  "files": {
+    "idmap.png": "ed097fd39aaf3b8f3d51b8da4376599774baf43384820e11dae8324e7b3cf26b",
+    "idmap.rgba": "d89c6cd1ddb9b5056442b0aa4c3ea23808e8526a7ae2e94e746fa7f6fa6bd07f",
+    "result.json": "e9c8605b688bbd8f4505dbac117060663226e3c7f6b4621265257d9ef4a13bdc"
+  },
+  "full_geography": false,
+  "identity": "ff2381ba833af0c1288cdb227c7ee1ce6bbc35ab25eb44fb2aee11c43548e6f4",
+  "identity_inputs": {
+    "entry": "dd6f4f88acb20bc8cb1904e0f5f135dde552b01089bea9f1268a4144505bfa16",
+    "gate": "5b2828e9992b99c7c2413cb06b0288848dcbe18089603a86fd5dcd0bf3b80c6e",
+    "height": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+    "legacy": {
+      "grm-height/current.json": "188b93a1c2d8f29d93f8109c11bee055b8333cdac9879288e69905d98d8c8e37",
+      "grm-satellite/current.json": "b4744a82ba7d049e55f5adb0b7f2b86da8aa4b5aebae0d62d0eb525c4110b49d",
+      "modern_run.py": "2d01dba856e41b8a02678e6d6ae09809b493a0f464a5198c7695baaa99fb231a",
+      "native-render-current.json": "73765bcacb8fbc7cb73164427ebc70eb99756dcf6be6f75a0495dedfa5c8bef8",
+      "production_resume.py": "ca7a02b919d9919683407c677d31d6b2b98df91d2e3d77947d370b1d53faad0b",
+      "sector-queue.json": "0415235aa7057694f02407048885a66f6a7083a40e767a8a4564f2bd03165a6e",
+      "source-cache.json": "01c67424c1bff60a9d6b852a070d5f7d85061f78ba5df25d14dc092fdc43d30d",
+      "stage1-status.json": "761ffb870d3c7a41ab88dbf631c4c4b1d4817721bf015bc9e935e93f85e39606",
+      "stage1_geodata.py": "0dbc24989881db0b33275d55e593f66bc187092de32de61c8162d8c6d7da725c",
+      "stage2-current.json": "daa5314ed5e11d2d5d5c6e76ffc17d0fc5bc5ee2d5dd2e01b3253d1d05c3fe9f"
+    },
+    "migration_identity": "31d266f0cdd073a9946294760ec7a9bfd553c2dee03319399594d97b7beff124",
+    "mission_manifest": "d4c2d99e4bc11815aa5fb6e45ec16177fc7dded7eb53781019722c39e4c97bd7",
+    "mode": "S04_03_V04_NATURAL_CANDIDATE",
+    "modelinfo": "1177ec6d4618f198bd40f79880d3434ecbd7e0b8414881e23159c3e2a4cd9e94",
+    "native": "49ff852a7ff2b2513f9c8996b9f660d265e45973fdd139939802bfca0893a3c0",
+    "patch_manifest": "35465df3aec522bd5184c35a42b31c8e0796cc86816c9ab5b1873d8b72471a4a",
+    "profile": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+    "qc_source": "9b7d59019ad5ea8801d3bcb5b8c1da02dc253bc83cf8bc012d33a56cbcb72a79",
+    "runtime": "ebfa4c92a47a00526a05d57ba70642476ac06708b25356fa7d6e679ca30b5557",
+    "satellite": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1",
+    "schema": 1,
+    "sector": "S04_03",
+    "source": "9a2dadfff721dc236d48ded1a88a569aeec1e69ae8775f29a6def3ccd0221db3",
+    "staged_manifest": "54fcc8f6daafdd3136137ab5237b769e3d4e4c2f12316e8092248d0c2c43a370"
+  },
+  "journal_sha256": "a6f860cea0ffd28db7c1f5d897857b5a73bae53989cb59f3112261e209969fa3",
+  "legacy_unchanged": true,
+  "native_source_sha256": "5b531db6da6342782c33dbf3c5c92ef2156c78bdfdd2c0ec057ce4b396e7d76a",
+  "owner_scope": "30.11 user next stage after explicit bounded natural generation proposal; S04_03 candidate only",
+  "placement": false,
+  "pointer_sha256": "3b8b43630ccb1085104c3f8a0551150d6558953a8e4cdd6147386ba84a7852d6",
+  "production_release": false,
+  "qc": {
+    "colors": {
+      "102,74,0": 181876,
+      "107,142,35": 866525,
+      "128,92,0": 21,
+      "244,164,96": 14,
+      "86,150,0": 140
+    },
+    "height_sha256": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+    "ice_pixels": 0,
+    "idmap_sha256": "d89c6cd1ddb9b5056442b0aa4c3ea23808e8526a7ae2e94e746fa7f6fa6bd07f",
+    "native_builders": 24,
+    "opaque": true,
+    "pixels": 1048576,
+    "png_parity": "PASS",
+    "satellite_sha256": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1"
+  },
+  "receipt_sha256": "ffc928d986947e11129c665e5e2cf99771a3da98e181befa69757dc539cf08d3",
+  "remaining": [
+    "roads and hydrography admission",
+    "visual clutter",
+    "entitlement",
+    "residual Binarize diagnostics",
+    "real placement",
+    "TB combined QA"
+  ],
+  "runtime_dependency_dlls": 32,
+  "schema_version": 1,
+  "sector": "S04_03",
+  "status": "PASS_V04_NATIVE_NATURAL_CANDIDATE",
+  "v03_mask_equal": false
+}

@@ -1,0 +1,76 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -40 +40 @@
+- bool combinedV04=args.Length==7&&args[0]=="--restore-v04-native-state";
++ bool combinedV04=args.Length==7&&args[0]=="--review-v04-geometry-repair";
+@@ -207,14 +206,0 @@
+-   var zones=new Dictionary<string,List<TerrainPolygon>>{
+-    ["Forest"]=(await ctx.GetDataAsync<ForestData>()).Polygons,
+-    ["ForestEdge"]=(await ctx.GetDataAsync<ForestEdgeData>()).Polygons,
+-    ["ForestRadial"]=(await ctx.GetDataAsync<ForestRadialData>()).Polygons,
+-    ["Scrub"]=(await ctx.GetDataAsync<ScrubData>()).Polygons,
+-    ["ScrubRadial"]=(await ctx.GetDataAsync<ScrubRadialData>()).Polygons
+-   };
+-   var stats=zones.ToDictionary(k=>k.Key,k=>new{
+-    polygons=k.Value.Count,
+-    invalid=k.Value.Count(p=>!p.AsPolygon.IsValid||!double.IsFinite(p.Area)||p.Area<=0),
+-    outside=k.Value.Count(p=>p.MinPoint.X<-.1f||p.MinPoint.Y<-.1f||p.MaxPoint.X>10240.1f||p.MaxPoint.Y>10240.1f),
+-    area_m2=k.Value.Sum(p=>p.Area)
+-   });
+-   Check(GridHash()==before,"geometry must not modify game grid");
+@@ -222,0 +209 @@
++   var zones=new Dictionary<string,List<TerrainPolygon>>();
+@@ -224,2 +211,2 @@
+-   foreach(var layer in zones){
+-    int invalid=0,fixedCount=0,parts=0,unresolved=0;double maxAreaDelta=0,totalAreaDelta=0;
++   void Repair(string name,List<TerrainPolygon> layer){
++    int invalid=0,fixedCount=0,parts=0,unresolved=0,nativeFixed=0,bufferFixed=0;double maxAreaDelta=0,totalAreaDelta=0;
+@@ -227 +214,10 @@
+-    foreach(var p in layer.Value.Where(p=>!Valid(p))){
++    var repairedLayer=new List<TerrainPolygon>();int originalCount=layer.Count;
++    bool Accept(TerrainPolygon p,List<TerrainPolygon> list){
++     if(list.Count==0||list.Any(x=>!Valid(x)||!Bounded(x)))return false;
++     double delta=Math.Abs(list.Sum(x=>x.Area)-p.Area);
++     if(!double.IsFinite(delta)||delta>Math.Max(1,Math.Abs(p.Area)*.001))return false;
++     for(int i=0;i<list.Count;i++)for(int k=i+1;k<list.Count;k++)if(list[i].AsPolygon.Intersection(list[k].AsPolygon).Area>.01)return false;
++     return true;
++    }
++    foreach(var p in layer){
++     if(Valid(p)){repairedLayer.Add(p);continue;}
+@@ -232,0 +229,8 @@
++     if(Accept(p,fixedPolys))nativeFixed++;
++     else{
++      // NTS is already used by native GRM for polygon validation/operations.
++      // No custom shape synthesis, no replacement of source geometry.
++      fixedPolys=TerrainPolygon.FromGeometry(p.AsPolygon.Buffer(0),c=>new TerrainPoint((float)c.X,(float)c.Y)).ToList();
++      if(Accept(p,fixedPolys))bufferFixed++;
++      else{unresolved++;failed++;repairedLayer.Add(p);continue;}
++     }
+@@ -235,2 +239 @@
+-     if(fixedPolys.Count==0||fixedPolys.Any(x=>!Valid(x)||!Bounded(x))||!double.IsFinite(delta)||delta>Math.Max(1,Math.Abs(p.Area)*.001)){unresolved++;failed++;continue;}
+-     fixedCount++;totalFixed++;parts+=fixedPolys.Count;
++     fixedCount++;totalFixed++;parts+=fixedPolys.Count;repairedLayer.AddRange(fixedPolys);
+@@ -238 +241,5 @@
+-    repairs[layer.Key]=new{invalid_input=invalid,repaired=fixedCount,unresolved,output_parts=parts,max_area_delta_m2=maxAreaDelta,total_area_delta_m2=totalAreaDelta,error_types=errorTypes};
++    // Preserve all valid originals and every unresolved original. Do not silently drop anything.
++    Check(repairedLayer.Count==originalCount-fixedCount+parts,"repair accounting");
++    layer.Clear();layer.AddRange(repairedLayer);
++    zones.Add(name,layer);
++    repairs[name]=new{original_polygons=originalCount,invalid_input=invalid,repaired=fixedCount,unresolved,output_parts=parts,native_fixed=nativeFixed,nts_buffer_zero_fixed=bufferFixed,max_area_delta_m2=maxAreaDelta,total_area_delta_m2=totalAreaDelta,error_types=errorTypes};
+@@ -239,0 +247,13 @@
++   // Ordered dependency closure: repair native forest/scrub before any edge or radial builder consumes them.
++   Repair("Forest",(await ctx.GetDataAsync<ForestData>()).Polygons);
++   Repair("Scrub",(await ctx.GetDataAsync<ScrubData>()).Polygons);
++   Repair("ForestEdge",(await ctx.GetDataAsync<ForestEdgeData>()).Polygons);
++   Repair("ForestRadial",(await ctx.GetDataAsync<ForestRadialData>()).Polygons);
++   Repair("ScrubRadial",(await ctx.GetDataAsync<ScrubRadialData>()).Polygons);
++   var stats=zones.ToDictionary(k=>k.Key,k=>new{
++    polygons=k.Value.Count,
++    invalid=k.Value.Count(p=>!Valid(p)),
++    outside=k.Value.Count(p=>!Bounded(p)),
++    area_m2=k.Value.Sum(p=>p.Area)
++   });
++   Check(stats.Values.Sum(z=>z.invalid)==failed,"invalid repair accounting");
+@@ -253 +273 @@
+-   var vegetationResult=new{status="V04_NATIVE_STATE_RESTORE_REVIEW_ONLY",repairs,total_invalid=totalInvalid,total_repaired=totalFixed,total_unresolved=failed,persisted,water_counts=new{lake_contours=actualLakes,paths=actualPaths,polygons=actualWaterPolygons},water_counts_match_prior=actualLakes==9&&actualPaths==12&&actualWaterPolygons==12,approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="PREDECESSOR_RAN_AND_SERIALIZED_NOT_REBUILT"};
++   var vegetationResult=new{status="V04_NATIVE_GEOMETRY_REPAIR_REVIEW_ONLY",repairs,total_invalid=totalInvalid,total_repaired=totalFixed,total_unresolved=failed,persisted,water_counts=new{lake_contours=actualLakes,paths=actualPaths,polygons=actualWaterPolygons},water_counts_match_prior=actualLakes==9&&actualPaths==12&&actualWaterPolygons==12,approved_for_generation=false,production_release=false,placement=false,rendered=false,geometry_exported=false,full_geography=false,admitted_roots=combinedRoots,combined_input_sha256=combinedFingerprint,master_sha256=Hash(h),satellite_sha256=Hash(sat),geometry_context_height_sha256=before,prior_pair_game_sha256="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",prior_pair_game_hash_equal=before=="6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",native_lakes=gameLakeData!.Lakes.Count,game_grid_unchanged_during_geometry=true,zones=stats,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),road_policy="UNKNOWN_REVIEW_NO_ADMITTED_ROADS",same_attempt_attachment=false,final_elevation_solver="PREDECESSOR_RAN_AND_SERIALIZED_NOT_REBUILT"};

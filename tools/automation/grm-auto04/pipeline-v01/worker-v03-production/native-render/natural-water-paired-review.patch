@@ -1,0 +1,144 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -11,0 +12,4 @@
++using GameRealisticMap.ManMade.Roads;
++using GameRealisticMap.ManMade.Railways;
++using GameRealisticMap.Nature.Lakes;
++using GameRealisticMap.Nature.Watercourses;
+@@ -31,0 +36 @@
++ bool combinedV04=args.Length==7&&args[0]=="--render-v04-natural-water";
+@@ -34 +39 @@
+- if(reviewV04||renderV04)args=args.Skip(1).ToArray();
++ if(reviewV04||renderV04||combinedV04)args=args.Skip(1).ToArray();
+@@ -37 +42 @@
+- Check(Hash(config)==((reviewV04||renderV04)?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e"),"config hash");
++ Check(Hash(config)==((reviewV04||renderV04||combinedV04)?"227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179":"418a6b1db5493c8b9f89f288024a769522f568483a5e614383d934506e7a941e"),"config hash");
+@@ -131 +136 @@
+- if(reviewV04||renderV04){
++ if(reviewV04||renderV04||combinedV04){
+@@ -143,0 +149,11 @@
++ string? combinedFingerprint=null;string? waterFingerprint=null;int combinedRoots=0;
++ if(combinedV04){
++  var wx=AdmittedWater.Filter(src);
++  waterFingerprint=Hash(System.Text.Encoding.UTF8.GetBytes(wx));
++  Check(waterFingerprint=="002233a75ce35695c19298639bcc89591344d3446a2445d98f6cacf326d93b01","prior water filter fingerprint");
++  var merged=AdmittedWater.Merge(xml,wx);
++  combinedFingerprint=Hash(System.Text.Encoding.UTF8.GetBytes(merged));
++  filtered=OsmDataSource.CreateFromInlineXml(merged);
++  combinedRoots=filtered.All.Count(o=>o.Tags?.Count>0);
++  Check(combinedRoots==364,"exact admitted root union");
++ }
+@@ -150,0 +167,9 @@
++  ElevationWithLakesData? gameLakeData=null;
++  if(combinedV04){
++   var lakes=await ctx.GetDataAsync<LakesData>();
++   var water=await ctx.GetDataAsync<WatercoursesData>();
++   Check(lakes.Polygons.Count==9&&water.Paths.Count==12&&water.Polygons.Count==12,"native water geometry counts");
++   Check((await ctx.GetDataAsync<RoadsData>()).Roads.Count==0&&(await ctx.GetDataAsync<RailwaysData>()).Railways.Count==0,"no admitted roads or rails");
++   gameLakeData=await ctx.GetDataAsync<ElevationWithLakesData>();
++   Check(ReferenceEquals(gameLakeData.Elevation,grid)&&gameLakeData.Lakes.Count==2,"native paired game grid and detected lakes");
++  }
+@@ -162 +187 @@
+-  Check(counts.Count>1&&GridHash()==Hash(h),"nontrivial native mask and unchanged GM grid");
++  Check(counts.Count>1&&(combinedV04||GridHash()==Hash(h)),"nontrivial native mask");
+@@ -170 +195,24 @@
+-  Check(GridHash()==Hash(h)&&Hash(File.ReadAllBytes(args[2]))==Hash(raw)&&Hash(File.ReadAllBytes(args[3]))==Hash(h)&&Hash(File.ReadAllBytes(args[4]))==Hash(sat),"input mutation");
++  Check((combinedV04||GridHash()==Hash(h))&&Hash(File.ReadAllBytes(args[2]))==Hash(raw)&&Hash(File.ReadAllBytes(args[3]))==Hash(h)&&Hash(File.ReadAllBytes(args[4]))==Hash(sat),"input mutation");
++  if(combinedV04){
++   Check(gameLakeData!=null&&ReferenceEquals(gameLakeData,await ctx.GetDataAsync<ElevationWithLakesData>()),"same native lake context");
++   var waterColor=lib.GetMaterialByUsage(TerrainMaterialUsage.RiverGround).Id;
++   var lakeColor=lib.GetMaterialByUsage(TerrainMaterialUsage.LakeGround).Id;
++   Check(waterColor.Equals(lakeColor),"shared water material in pinned profile");
++   var waterPixels=counts.GetValueOrDefault($"{waterColor.R},{waterColor.G},{waterColor.B}");
++   Check(waterPixels>0,"actual water material");
++   using var memory=new MemoryStream();using(var writer=new BinaryWriter(memory,System.Text.Encoding.UTF8,true)){for(int y=0;y<512;y++)for(int x=0;x<512;x++)writer.Write(grid[x,y]);}
++   var adapted=memory.ToArray();int changed=0,raised=0,lowered=0,edge=0;double maxRaise=0,maxLower=0;
++   for(int y=0;y<512;y++)for(int x=0;x<512;x++){
++    int i=(y*512+x)*4;float before=BitConverter.ToSingle(h,i),after=grid[x,y];Check(float.IsFinite(after),"finite adapted height");
++    double delta=(double)after-before;
++    if(delta!=0){changed++;if(x==0||x==511||y==0||y==511)edge++;if(delta>0){raised++;maxRaise=Math.Max(maxRaise,delta);}else{lowered++;maxLower=Math.Max(maxLower,-delta);}}
++   }
++   Check(changed>0&&edge==0&&Hash(adapted)==GridHash()&&Hash(adapted)!=Hash(h),"paired derivative and edge guard");
++   Check(gameLakeData!.Lakes.All(l=>l.TerrainPolygon.AsPolygon.IsValid&&l.TerrainPolygon.Area>0),"native lake validity");
++   Directory.CreateDirectory(args[5]);
++   using(var f=new FileStream(Path.Combine(args[5],"game-height.f32"),FileMode.CreateNew))f.Write(adapted);
++   using(var f=new FileStream(Path.Combine(args[5],"idmap.rgba"),FileMode.CreateNew))f.Write(rgba);
++   using(var img=Image.LoadPixelData<Rgba32>(rgba,1024,1024))img.SaveAsPng(Path.Combine(args[5],"idmap.png"));
++   var paired=new {status="V04_NATURAL_WATER_PAIRED_CANDIDATE",approved_for_generation=false,width=1024,height=1024,pixel_m=10,natural_roots=roots.Length,water_roots=41,combined_roots=combinedRoots,combined_input_sha256=combinedFingerprint,water_input_sha256=waterFingerprint,builder_calls=guard.Calls.OrderBy(x=>x.Key).ToDictionary(x=>x.Key,x=>x.Value),colors=counts,water_pixels=waterPixels,native_lakes=gameLakeData.Lakes.Count,unrepresented_lake_contours=7,native_water_paths=12,master_sha256=Hash(h),game_sha256=Hash(adapted),idmap_sha256=Hash(rgba),satmap_sha256=Hash(renderedSat),changed_cells=changed,raised_cells=raised,lowered_cells=lowered,boundary_changed_cells=edge,max_raise_m=maxRaise,max_lower_m=maxLower,full_geography=false,placement=false,production_release=false};
++   File.WriteAllText(Path.Combine(args[5],"result.json"),JsonSerializer.Serialize(paired));Console.WriteLine(JsonSerializer.Serialize(paired));return 0;
++  }
+@@ -212,0 +261,74 @@
++
++static class AdmittedWater {
++ public static string Filter(IOsmDataSource src){
++  void Need(bool b,string msg){if(!b)throw new InvalidDataException(msg);}
++  var all=src.All.ToArray();var byId=all.ToDictionary(x=>(x.Type,x.Id!.Value));
++  var roadClasses=new HashSet<string>{"residential","living_street","unclassified","tertiary","secondary","primary"};
++  var roadKeys=new HashSet<string>{"highway","access","surface","lanes","oneway","maxspeed","source","source:date"};
++  var waterKeys=new HashSet<string>{"natural","water","waterway","type","area","source","source:date","intermittent"};
++  string? RootType(OsmGeo g){
++   var t=g.Tags;if(t==null)return null;
++   if(g is Way&&roadClasses.Contains(t.GetValue("highway")??"")&&(t.GetValue("access") is "yes" or "public")&&t.All(x=>roadKeys.Contains(x.Key)))return "public_road";
++   if(!t.All(x=>waterKeys.Contains(x.Key)))return null;
++   if(g is Way&&(t.GetValue("waterway") is "river" or "stream")&&!t.ContainsKey("water")&&!t.ContainsKey("natural")&&!t.ContainsKey("area"))return "watercourse";
++   if(t.GetValue("natural")=="water"&&(t.GetValue("water") is "lake" or "pond" or "river" or "stream")&&!t.ContainsKey("waterway"))return "water_polygon";
++   return null;
++  }
++  bool WayOk(Way w,bool closed){
++   if(w.Nodes==null||w.Nodes.Length<(closed?4:2)||(closed&&w.Nodes[0]!=w.Nodes[^1]))return false;
++   foreach(var id in w.Nodes){
++    if(!byId.TryGetValue((OsmGeoType.Node,id),out var n)||n is not Node node||node.Tags?.Count>0||!node.Latitude.HasValue||!node.Longitude.HasValue||!double.IsFinite(node.Latitude.Value)||!double.IsFinite(node.Longitude.Value)||Math.Abs(node.Latitude.Value)>90||Math.Abs(node.Longitude.Value)>180)return false;
++   }
++   return true;
++  }
++  bool Closure(OsmGeo g,string k){
++   if(g is Way w)return WayOk(w,k=="water_polygon")&&(k=="water_polygon"||w.Nodes[0]!=w.Nodes[^1]);
++   if(k!="water_polygon"||g is not Relation r||r.Tags?.GetValue("type")!="multipolygon"||r.Members==null||r.Members.Length==0)return false;
++   return r.Members.All(m=>m.Type==OsmGeoType.Way&&(m.Role is "outer" or "inner")&&byId.TryGetValue((m.Type,m.Id),out var o)&&o is Way mw&&WayOk(mw,false)&&(mw.Tags==null||mw.Tags.Count==0||RootType(mw)=="water_polygon"));
++  }
++  // Aggregate-only admission. No reconstruction of restricted or unreviewed features.
++  // Never emit source IDs, coordinates, names or derived geometry.
++  var candidates=all.Where(g=>g is Way||g is Relation).Where(g=>RootType(g)!=null).ToArray();
++  var roots=candidates.Where(g=>Closure(g,RootType(g)!)).ToArray();
++  var rootSet=roots.Select(g=>(g.Type,g.Id!.Value)).ToHashSet();
++  var ways=roots.OfType<Way>().Concat(roots.OfType<Relation>().SelectMany(r=>r.Members.Select(m=>(Way)byId[(m.Type,m.Id)]))).DistinctBy(w=>w.Id).OrderBy(w=>w.Id).ToArray();
++  var nodes=ways.SelectMany(w=>w.Nodes).Distinct().OrderBy(id=>id).Select(id=>(Node)byId[(OsmGeoType.Node,id)]).ToArray();
++  XElement Elem(OsmGeo g){
++   var e=new XElement(g.Type.ToString().ToLowerInvariant(),new XAttribute("id",g.Id!.Value),new XAttribute("version",1));
++   if(g is Node n)e.Add(new XAttribute("lat",n.Latitude!.Value.ToString("R",CultureInfo.InvariantCulture)),new XAttribute("lon",n.Longitude!.Value.ToString("R",CultureInfo.InvariantCulture)));
++   if(g is Way w)foreach(var id in w.Nodes)e.Add(new XElement("nd",new XAttribute("ref",id)));
++   if(g is Relation r)foreach(var m in r.Members)e.Add(new XElement("member",new XAttribute("type","way"),new XAttribute("ref",m.Id),new XAttribute("role",m.Role)));
++   if(rootSet.Contains((g.Type,g.Id.Value))&&g.Tags!=null)foreach(var t in g.Tags.Where(t=>t.Key is "highway" or "access" or "natural" or "water" or "waterway" or "type" or "area"))e.Add(new XElement("tag",new XAttribute("k",t.Key),new XAttribute("v",t.Value)));
++   return e;
++  }
++  var xml=new XElement("osm",new XAttribute("version","0.6"),nodes.Select(Elem),ways.Select(Elem),roots.OfType<Relation>().OrderBy(r=>r.Id).Select(Elem)).ToString(SaveOptions.DisableFormatting);
++  var filtered=OsmDataSource.CreateFromInlineXml(xml);
++  Need(filtered.Nodes.Count()==nodes.Length&&filtered.Ways.Count()==ways.Length&&filtered.Relations.Count()==roots.OfType<Relation>().Count(),"filtered topology");
++  Need(filtered.All.All(o=>o.Tags==null||o.Tags.All(t=>t.Key is "highway" or "access" or "natural" or "water" or "waterway" or "type" or "area")),"tag scope");
++
++  Need(roots.Length==41&&roots.All(r=>RootType(r)!="public_road"),"same water-only scope");
++  return xml;
++ }
++ public static string Merge(string first,string second){
++  var entities=XElement.Parse(first).Elements().Concat(XElement.Parse(second).Elements());
++  var result=new List<XElement>();
++  foreach(var group in entities.GroupBy(e=>(e.Name.LocalName,Id:(long)e.Attribute("id")!)).OrderBy(g=>g.Key.LocalName=="node"?0:g.Key.LocalName=="way"?1:2).ThenBy(g=>g.Key.Id)){
++   var merged=new XElement(group.First());
++   var tags=new Dictionary<string,string>(StringComparer.Ordinal);
++   foreach(var e in group){
++    var a=new XElement(merged);a.Elements("tag").Remove();
++    var b=new XElement(e);b.Elements("tag").Remove();
++    if(!XNode.DeepEquals(a,b))throw new InvalidDataException("source topology disagreement");
++    foreach(var t in e.Elements("tag")){
++     string k=(string)t.Attribute("k")!,v=(string)t.Attribute("v")!;
++     if(tags.TryGetValue(k,out var old)&&old!=v)throw new InvalidDataException("source tag conflict");
++     tags[k]=v;
++    }
++   }
++   merged.Elements("tag").Remove();
++   foreach(var t in tags.OrderBy(t=>t.Key,StringComparer.Ordinal))merged.Add(new XElement("tag",new XAttribute("k",t.Key),new XAttribute("v",t.Value)));
++   result.Add(merged);
++  }
++  return new XElement("osm",new XAttribute("version","0.6"),result).ToString(SaveOptions.DisableFormatting);
++ }
++}

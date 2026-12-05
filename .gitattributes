@@ -6,3 +6,24 @@
 *.py text eol=lf
 *.ps1 text eol=crlf
 *.gms text eol=crlf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/Program.cs text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/road-water-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/water-qc-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/game-height-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/lake-eligibility-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/natural-water-paired-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-geometry-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/vegetation-diagnostic-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-state-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-restore-review.patch text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/native-render/native-geometry-repair-review.patch text eol=lf
+
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/Program.cs text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/NativeAssets.csproj text eol=lf
+tools/automation/grm-auto04/pipeline-v01/worker-v03-production/tb-native-handoff/NuGet.Config text eol=lf

@@ -288,3 +288,55 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual own-world mission runtime
 
 [Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.
+
+## 30.11.2026 — real S04_03 v04 input migration
+
+[Actual Worker input migration](automation/S04_03_WORKER_V04_MIGRATION.md): existing entrypoint and native parser, separate identity, 4 originals/9 rasters, 323 admitted natural roots, 10 legacy pins unchanged, wrong-profile and overwrite rejected. [Review manifest](../configs/grm/zone80-v04-owned-ice.worker-migration.review.json). Native generation/placement NOT RUN.
+
+## 30.11.2026 — S04_03 native v04 natural mask
+
+[Actual bounded natural candidate](automation/S04_03_V04_NATURAL_RENDER.md): 24 native builders, 1,048,576 opaque reviewed pixels, 5 colors, no ice, exact GM source/PNG parity, one changed pixel versus historical v03. Existing Job Object 4 GiB cap, exit0, no descendants, candidate pointer only, duplicate rejected, 10 legacy pins unchanged. [Manifest](../configs/grm/zone80-v04-owned-ice.natural-render.review.json). No full production release or placement.
+
+## 30.11.2026 — S04_03 road/water admission
+
+[Actual aggregate native review](automation/S04_03_V04_ROAD_WATER_REVIEW.md): four native builders, 9 lake polygons/12 water paths/12 water polygons; strict road admission zero, not road absence. No geometry export, height or mask mutation, placement or release. [Manifest](../configs/grm/zone80-v04-owned-ice.road-water-admission.review.json). PARTIAL; road source/admission and water coverage remain.
+
+## 30.11.2026 — admitted water geometry QC
+
+[Actual water QC](automation/S04_03_V04_WATER_QC.md): 21/21 valid/bounded polygons, zero overlaps above 0.01 m², 12 simple paths, no 25m inset loss on admitted lake roots. Coverage and seams not verified. Native combined mask blocked by in-place elevation mutation in pinned GRM builder; static source evidence, no combined run. [Manifest](../configs/grm/zone80-v04-owned-ice.water-qc.review.json). Road source blocker unchanged; previous data retained.
+
+## 30.11 — native game height candidate
+
+[Actual separate game-copy review](automation/S04_03_V04_GAME_HEIGHT.md): D09 amended by owner; 262144 finite heights, 226 lowered, immutable GM master, independent delta-QC PASS. Two native lakes from nine contours; PARTIAL, no combined mask. Initial exact area equality wrapper rejected; retained output independently reviewed, no rerender. [Manifest](../configs/grm/zone80-v04-owned-ice.game-height.review.json).
+
+## 30.11 — native lake eligibility and paired natural-water candidate
+
+[Actual pair](automation/S04_03_V04_NATURAL_WATER_PAIR.md): 2/2 eligible lakes, 7 fail native inset; repeat game height hash differs. Combined 364 roots, 24 builders, 1024² opaque six colors, 26136 water pixels, same-run game height (226 lowered, boundary unchanged), independent delta/PNG parity PASS. [Eligibility](../configs/grm/zone80-v04-owned-ice.lake-eligibility.review.json), [pair](../configs/grm/zone80-v04-owned-ice.natural-water-paired.review.json). Road, small waters, seams/visual and Worker production deployment unresolved.
+
+## 30.11 — pair checkpoint recovery
+
+[Actual recovery](automation/S04_03_V04_PAIR_CHECKPOINT.md) after controlled process exit79, verified skip, metadata negative tests PASS. Exact profile vegetation group/source review, no real placement. [Manifest](../configs/grm/zone80-v04-owned-ice.pair-checkpoint.review.json).
+
+## 30.11 — native vegetation geometry diagnostic
+
+[Actual geometry review](automation/S04_03_V04_VEGETATION_GEOMETRY.md): 467 polygons, 3 invalid, zero outside, 21 builders. Strict water-count gate rejected; diagnostic grid differs from prior pair. No attachment, real placement or mask output. [Manifest](../configs/grm/zone80-v04-owned-ice.vegetation-geometry.review.json). PARTIAL; native lake context persistence and geometry validity next.
+
+## 30.11 — native state restore and ordered geometry repair
+
+[Actual local review](automation/S04_03_V04_NATIVE_STATE_REPAIR.md): native reader constructor mismatch reproduced; strict lake compatibility read with native byte-identical write-back, no regeneration. Native final grid 3844 changed cells, 24 on boundary. Ordered repair 3/3, 473 valid bounded in-memory polygons, area delta zero. Same-final-grid mask/seams and placement NOT RUN; prior pair/GM unchanged. [Manifest](../configs/grm/zone80-v04-owned-ice.native-state-repair.review.json).
+
+## 30.11 — first-sector assembled handoff
+
+[Actual assembled native handoff](automation/S04_03_V04_SECTOR_HANDOFF.md): 11 files plus manifest, lossless ASC/BMP conversion, repeat SKIP. Exact pair/master/legacy preserved. Two base RVMAT and Mapframe registration pending; TB import/placement/game NOT RUN.
+
+## 30.11 — native TB input package
+
+[Actual native input export](automation/S04_03_V04_TB_INPUTS.md): 19 files, all 11 base RVMAT and exact texture bindings, native ASC max 0.005021m delta, BMP/BPW. TB process exited before ready; import/Mapframe NOT RUN; P:/zone80 absent, no write. Existing pair preserved.
+
+## 30.11 — native material installation and editor readiness
+
+[Actual scoped install](automation/S04_03_V04_TB_MATERIAL_INSTALL.md): 14/14, 7753620 bytes, 20 referenced stock textures and two common files unchanged. Stable blank editor ready and independently alive, foreground false. Import/save/Mapframe/visual NOT RUN.
+
+## 30.11 — owner-authorized TB foreground request
+
+Verified existing owned blank TB process, executable, birth, HWND, session, responsive state and no STOP. Owner explicitly authorized foreground activation. Ordinary SetForegroundWindow returned FALSE; foreground PID was not TB. No semantic mutation or import attempted. Local focus-intent.json retained. Do not retry unchanged or bypass OS denial. Existing prepared files and material installation remain accepted at file level.

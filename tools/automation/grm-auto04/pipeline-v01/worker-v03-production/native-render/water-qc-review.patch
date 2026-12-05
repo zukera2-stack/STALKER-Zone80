@@ -1,0 +1,48 @@
+--- a/Program.cs
++++ b/Program.cs
+@@ -36 +36 @@
+- bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-road-water";
++ bool reviewRoadWater=args.Length==7&&args[0]=="--review-v04-water-qc";
+@@ -286 +286,41 @@
+-   var result=new {status="ROAD_WATER_ADMISSION_NATIVE_GEOMETRY_REVIEW",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};
++   // Independent output QC; no changes to native geometry or source admission.
++   Need(roads.Count==0&&roots.Count(g=>RootType(g)=="public_road")==0,"road blocker unchanged");
++   var polys=lake.Concat(water.Polygons).ToArray();
++   bool RingOk(List<TerrainPoint> ring)=>ring.Count>=4&&TerrainPoint.Equals(ring[0],ring[^1])&&ring.All(q=>float.IsFinite(q.X)&&float.IsFinite(q.Y));
++   bool Bounded(TerrainPolygon p)=>p.MinPoint.X>=-.1f&&p.MinPoint.Y>=-.1f&&p.MaxPoint.X<=10240.1f&&p.MaxPoint.Y<=10240.1f;
++   var invalid=polys.Count(p=>!RingOk(p.Shell)||p.Holes.Any(h=>!RingOk(h))||!p.AsPolygon.IsValid);
++   var outside=polys.Count(p=>!Bounded(p));
++   int overlapPairs=0;double overlapArea=0;
++   if(invalid==0){
++    for(int i=0;i<polys.Length;i++)for(int k=i+1;k<polys.Length;k++){
++     double a=polys[i].AsPolygon.Intersection(polys[k].AsPolygon).Area;
++     if(a>0.01){overlapPairs++;overlapArea+=a;}
++    }
++   }
++   // Source comparison uses the very same native OSM interpretation/projection and clipping.
++   // Counts only: never serialize locations, source identifiers, shapes or edge direction.
++   var clip=area.TerrainBounds;var inset=clip.Offset(-25).Single();
++   var sourceLakeRoots=filtered.All.Where(g=>g.Tags!=null&&(g.Tags.GetValue("water") is "lake" or "pond")).ToArray();
++   var sourceCore=new List<TerrainPolygon>();var sourceInset=new List<TerrainPolygon>();int lakeRootsInCore=0,lakeRootsOutsideCore=0,lakeRootsEdgeAffected=0;
++   foreach(var root in sourceLakeRoots){
++    var p=filtered.Interpret(root).SelectMany(g=>TerrainPolygon.FromGeometry(g,area.LatLngToTerrainPoint)).ToList();
++    var core=p.SelectMany(x=>x.ClippedBy(clip)).ToList();
++    var inside=p.SelectMany(x=>x.ClippedBy(inset)).ToList();
++    if(core.Count>0)lakeRootsInCore++;else lakeRootsOutsideCore++;
++    if(core.Sum(x=>x.Area)-inside.Sum(x=>x.Area)>0.01)lakeRootsEdgeAffected++;
++    sourceCore.AddRange(core);sourceInset.AddRange(inside);
++   }
++   var coreUnion=TerrainPolygon.MergeAll(sourceCore);
++   var insetUnion=TerrainPolygon.MergeAll(sourceInset);
++   double missingArea=insetUnion.SelectMany(p=>p.SubstractAll(lake)).Sum(p=>p.Area);
++   double extraArea=lake.SelectMany(p=>p.SubstractAll(insetUnion)).Sum(p=>p.Area);
++   int pathsNonSimple=water.Paths.Count(w=>!w.Path.AsLineString.IsSimple);
++   var pathRoots=filtered.Ways.Where(g=>g.Tags!=null&&(g.Tags.GetValue("waterway") is "river" or "stream")).ToArray();
++   int pathRootsInCore=0,pathRootsAfterLakeCut=0;
++   foreach(var root in pathRoots){
++    var paths=filtered.Interpret(root).OfType<GeoAPI.Geometries.ILineString>().Where(l=>!l.IsClosed).SelectMany(g=>TerrainPath.FromGeometry(g,area.LatLngToTerrainPoint)).SelectMany(p=>p.ClippedKeepOrientation(clip)).ToList();
++    if(paths.Count>0)pathRootsInCore++;
++    if(paths.SelectMany(p=>p.SubstractAllKeepOrientation(lake)).Any())pathRootsAfterLakeCut++;
++   }
++   var quality=new{polygon_total=polys.Length,invalid_polygons=invalid,out_of_bounds_polygons=outside,overlap_pairs=overlapPairs,overlap_area_m2=overlapArea,overlap_check_completed=invalid==0,lake_source_roots=sourceLakeRoots.Length,lake_roots_in_core=lakeRootsInCore,lake_roots_outside_core=lakeRootsOutsideCore,lake_roots_edge_affected=lakeRootsEdgeAffected,core_union_area_m2=coreUnion.Sum(p=>p.Area),inset_union_area_m2=insetUnion.Sum(p=>p.Area),native_lake_area_m2=lake.Sum(p=>p.Area),inset_missing_area_m2=missingArea,inset_extra_area_m2=extraArea,watercourse_source_roots=pathRoots.Length,watercourse_roots_in_core=pathRootsInCore,watercourse_roots_after_lake_cut=pathRootsAfterLakeCut,non_simple_paths=pathsNonSimple,adjacent_sector_seams="NOT_RUN",source_completeness="NOT_VERIFIED",combined_mask="NOT_RUN",road_admission="BLOCKED_UNCHANGED"};
++   var result=new {quality,status="WATER_GEOMETRY_QC_REVIEW_ONLY",approved_for_generation=false,source_hash=sourceHash,profile_hash=profileHash,height_hash=heightHash,satellite_hash=satHash,filtered_source_sha256=Digest(System.Text.Encoding.UTF8.GetBytes(xml)),candidate_roots=candidates.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),admitted_roots=roots.GroupBy(g=>RootType(g)).ToDictionary(g=>g.Key!,g=>g.Count()),filtered_nodes=nodes.Length,filtered_ways=ways.Length,filtered_relations=roots.OfType<Relation>().Count(),native_roads=roads.Count,native_rails=rail.Count,native_lake_polygons=lake.Count,native_water_paths=water.Paths.Count,native_water_polygons=water.Polygons.Count,builder_calls=guard.Calls,geometry_bounds_checked=true,polygon_area_checked=true,coordinates_exported=false,placement=false,rendered=false,heights_modified=false,full_geography=false};

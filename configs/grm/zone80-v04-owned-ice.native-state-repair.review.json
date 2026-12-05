@@ -1,0 +1,382 @@
+{
+  "admitted_roots": 364,
+  "approved_for_generation": false,
+  "attempt": "attempt-4fc9e866aca7406fa193400a5aee4893",
+  "boundary_status": "BLOCKED_24_CHANGED_EDGE_CELLS_SEAMS_NOT_RUN",
+  "builder_calls": {
+    "BuildingsData": 1,
+    "CategoryAreaData": 1,
+    "CutlinesData": 1,
+    "FarmlandsData": 1,
+    "ForestData": 1,
+    "ForestEdgeData": 1,
+    "ForestRadialData": 1,
+    "LakesData": 1,
+    "MeadowsData": 1,
+    "OceanData": 1,
+    "OrchardData": 1,
+    "RailwaysData": 1,
+    "RoadsData": 1,
+    "RocksData": 1,
+    "ScrubData": 1,
+    "ScrubRadialData": 1,
+    "VineyardData": 1,
+    "WatercoursesData": 1
+  },
+  "combined_input_sha256": "727ff970e30b03a92fffae2cc6990cdbdba004da27aaad75221f468585de1884",
+  "combined_mask_status": "NOT_RUN_ON_FINAL_GRID",
+  "exit_code": 0,
+  "failed_native_dll_sha256": "19f4ba2cf0680d5edeac677784f163d3e46876be56fbaccef4ae07ba8c057cf8",
+  "failed_native_source_sha256": "672d1e1f97972afe7dcdd7f066127e8fa5d36d162cf20cc015829eb919b8d80a",
+  "files": {
+    "Elevation.ddc": "f3ddb411fbd64cac4a05a7a69fbea3dcf3041d7e2581a1a724f4ef02d96fb0ce",
+    "LakesElevation.json": "13b573bbadb17b8ed87dd843815d721fa00ab6da99a8e70ecaf6f6be1d64dde3",
+    "result.json": "12ba6612b1426757c870135170ecd945037cf42dc7b7724b2f35566ee61b65a0"
+  },
+  "final_elevation_solver": "PREDECESSOR_RAN_AND_SERIALIZED_NOT_REBUILT",
+  "full_geography": false,
+  "game_grid_unchanged_during_geometry": true,
+  "geometry_acceptance": "PASS_BOUNDED_REPAIRED_IN_MEMORY_ONLY",
+  "geometry_context_height_sha256": "5446b932cff72073e695d230ce5dd971c94706ddd8892fa4342bc24eb853de40",
+  "geometry_exported": false,
+  "geometry_state_persisted": false,
+  "job_absent": true,
+  "job_limit_bytes": 4294967296,
+  "legacy_unchanged": true,
+  "master_sha256": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+  "native_dll_sha256": "711001f21248138db419e18d9d996d4ff60b28713d215fe866fbc9a4afbb64d8",
+  "native_lakes": 2,
+  "native_reader_defect": "TerrainPolygon JsonConstructor holes List<List<TerrainPoint>> versus property IReadOnlyList<List<TerrainPoint>>; pinned upstream binary unchanged",
+  "native_result_sha256": "12ba6612b1426757c870135170ecd945037cf42dc7b7724b2f35566ee61b65a0",
+  "native_source_sha256": "2aae7811f963c1256d151441d93fd376b14f4dd448924fbd735ec5d888bff55b",
+  "pair_identity": "5c32d1aa78dc6c26db06980e8e57facd99d943dd1dd3102b76f1c7d77a5a3e7a",
+  "pair_pointer_sha256": "174db7dd907f445a80e989c8c9f77519f26d9dcee557633b5686b72ea56c28f1",
+  "pair_unchanged": true,
+  "patches": {
+    "native-geometry-repair-review.patch": "8e957586d830fbdf0b7a9df4e944c79685abed233df4b6be70c24dcf28f4e2ba",
+    "native-restore-review.patch": "4579b78d349a7cadf4fa0583cd2909a75a5484e75763f0dd0cf3f99d6e29860e",
+    "native-state-review.patch": "217454955be0cbdb15442a595e404f15db5106ff1554b456d37bbfd71e9fd036"
+  },
+  "persisted": {
+    "boundary_changed_cells": 24,
+    "elevation_sha256": "f3ddb411fbd64cac4a05a7a69fbea3dcf3041d7e2581a1a724f4ef02d96fb0ce",
+    "final_changed_cells": 3844,
+    "lake_compatibility_adapter": true,
+    "lake_state_sha256": "13b573bbadb17b8ed87dd843815d721fa00ab6da99a8e70ecaf6f6be1d64dde3",
+    "local_native_state_only": true,
+    "max_absolute_delta_m": 6.4943389892578125,
+    "native_elevation_read": true,
+    "native_writeback_exact": true,
+    "no_elevation_rebuild": true,
+    "restored_height_sha256": "5446b932cff72073e695d230ce5dd971c94706ddd8892fa4342bc24eb853de40",
+    "restored_same_grid_reference": true
+  },
+  "placement": false,
+  "polygon_total": 473,
+  "prior_pair_game_hash_equal": false,
+  "prior_pair_game_sha256": "6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",
+  "production_release": false,
+  "production_worker_integration": "NOT_DEPLOYED",
+  "receipt_sha256": "4df89f25e7d48e3718a352c8bc742b86c2adb7608176bc7a663856320ec70cef",
+  "rendered": false,
+  "repair_policy": "Native FromPolygon attempted first; fallback existing NTS Buffer(0), native FromGeometry conversion, finite positive valid bounded parts, no positive pair intersection above 0.01 m2, provisional max(1 m2, 0.1% source area) delta tolerance; preserve unresolved originals; repair dependency order",
+  "repair_runtime_pins_sha256": "894390e655c94114e32994038ec58e91c734a30652639991431b00f9f4892e80",
+  "repairs": {
+    "Forest": {
+      "error_types": {
+        "RingSelfIntersection": 1
+      },
+      "invalid_input": 1,
+      "max_area_delta_m2": 0,
+      "native_fixed": 0,
+      "nts_buffer_zero_fixed": 1,
+      "original_polygons": 97,
+      "output_parts": 1,
+      "repaired": 1,
+      "total_area_delta_m2": 0,
+      "unresolved": 0
+    },
+    "ForestEdge": {
+      "error_types": {
+        "RingSelfIntersection": 1
+      },
+      "invalid_input": 1,
+      "max_area_delta_m2": 0,
+      "native_fixed": 0,
+      "nts_buffer_zero_fixed": 1,
+      "original_polygons": 291,
+      "output_parts": 2,
+      "repaired": 1,
+      "total_area_delta_m2": 0,
+      "unresolved": 0
+    },
+    "ForestRadial": {
+      "error_types": {
+        "RingSelfIntersection": 1
+      },
+      "invalid_input": 1,
+      "max_area_delta_m2": 0,
+      "native_fixed": 0,
+      "nts_buffer_zero_fixed": 1,
+      "original_polygons": 59,
+      "output_parts": 3,
+      "repaired": 1,
+      "total_area_delta_m2": 0,
+      "unresolved": 0
+    },
+    "Scrub": {
+      "error_types": {},
+      "invalid_input": 0,
+      "max_area_delta_m2": 0,
+      "native_fixed": 0,
+      "nts_buffer_zero_fixed": 0,
+      "original_polygons": 11,
+      "output_parts": 0,
+      "repaired": 0,
+      "total_area_delta_m2": 0,
+      "unresolved": 0
+    },
+    "ScrubRadial": {
+      "error_types": {},
+      "invalid_input": 0,
+      "max_area_delta_m2": 0,
+      "native_fixed": 0,
+      "nts_buffer_zero_fixed": 0,
+      "original_polygons": 12,
+      "output_parts": 0,
+      "repaired": 0,
+      "total_area_delta_m2": 0,
+      "unresolved": 0
+    }
+  },
+  "restore_predecessor_sha256": "00bb8f6ec8cb8427d2136480073146a2d86c676dbc2c555270dbfee04a1267d3",
+  "restore_receipt": {
+    "admitted_roots": 364,
+    "approved_for_generation": false,
+    "attempt": "attempt-fe4caaf784a04b1baf535d9127e86248",
+    "builder_calls": {
+      "BuildingsData": 1,
+      "CategoryAreaData": 1,
+      "CutlinesData": 1,
+      "FarmlandsData": 1,
+      "ForestData": 1,
+      "ForestEdgeData": 1,
+      "ForestRadialData": 1,
+      "LakesData": 1,
+      "MeadowsData": 1,
+      "OceanData": 1,
+      "OrchardData": 1,
+      "RailwaysData": 1,
+      "RoadsData": 1,
+      "RocksData": 1,
+      "ScrubData": 1,
+      "ScrubRadialData": 1,
+      "VineyardData": 1,
+      "WatercoursesData": 1
+    },
+    "combined_input_sha256": "727ff970e30b03a92fffae2cc6990cdbdba004da27aaad75221f468585de1884",
+    "exit_code": 0,
+    "failed_native_read": {
+      "attempt": "attempt-ee0d1490f3194566a0fb8967abc381cb",
+      "exit_code_observed": 2,
+      "files": {
+        "Elevation.ddc": "f3ddb411fbd64cac4a05a7a69fbea3dcf3041d7e2581a1a724f4ef02d96fb0ce",
+        "LakesElevation.json": "13b573bbadb17b8ed87dd843815d721fa00ab6da99a8e70ecaf6f6be1d64dde3"
+      },
+      "intent_retained": true,
+      "job_absent": true,
+      "reason": "TerrainPolygon constructor parameter incomplete binding",
+      "stderr_sha256": "eb134ef7a44a96add0758a05174f60a2e0f84369f01cda7f942d742b4604cdfb"
+    },
+    "files": {
+      "Elevation.ddc": "f3ddb411fbd64cac4a05a7a69fbea3dcf3041d7e2581a1a724f4ef02d96fb0ce",
+      "LakesElevation.json": "13b573bbadb17b8ed87dd843815d721fa00ab6da99a8e70ecaf6f6be1d64dde3",
+      "result.json": "3662f5f2e93389dd99e5283c78cee842884229e776ea6e4bd990ec8b6ba5e7cc"
+    },
+    "final_elevation_solver": "PREDECESSOR_RAN_AND_SERIALIZED_NOT_REBUILT",
+    "full_geography": false,
+    "game_grid_unchanged_during_geometry": true,
+    "geometry_context_height_sha256": "5446b932cff72073e695d230ce5dd971c94706ddd8892fa4342bc24eb853de40",
+    "geometry_exported": false,
+    "geometry_predecessor_sha256": "3daf4123ccc49c47acbc608dcf9cbfd75e60fb11409916ee1e0b5e42986c3ed3",
+    "job_absent": true,
+    "job_limit_bytes": 4294967296,
+    "legacy_unchanged": true,
+    "master_sha256": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+    "native_dll_sha256": "f8e02f2e72f303db3c2f9758ec8d6c4d75d59d990207d5e0c1fd76077d3ef05c",
+    "native_lakes": 2,
+    "native_result_sha256": "3662f5f2e93389dd99e5283c78cee842884229e776ea6e4bd990ec8b6ba5e7cc",
+    "native_source_sha256": "6e395aa736872a77cbf7659e8f42d5caea9903fa1e37bd5460f5c77cc97ee063",
+    "pair_identity": "5c32d1aa78dc6c26db06980e8e57facd99d943dd1dd3102b76f1c7d77a5a3e7a",
+    "pair_pointer_sha256": "174db7dd907f445a80e989c8c9f77519f26d9dcee557633b5686b72ea56c28f1",
+    "pair_unchanged": true,
+    "persisted": {
+      "boundary_changed_cells": 24,
+      "elevation_sha256": "f3ddb411fbd64cac4a05a7a69fbea3dcf3041d7e2581a1a724f4ef02d96fb0ce",
+      "final_changed_cells": 3844,
+      "lake_compatibility_adapter": true,
+      "lake_state_sha256": "13b573bbadb17b8ed87dd843815d721fa00ab6da99a8e70ecaf6f6be1d64dde3",
+      "local_native_state_only": true,
+      "max_absolute_delta_m": 6.4943389892578125,
+      "native_elevation_read": true,
+      "native_writeback_exact": true,
+      "no_elevation_rebuild": true,
+      "restored_height_sha256": "5446b932cff72073e695d230ce5dd971c94706ddd8892fa4342bc24eb853de40",
+      "restored_same_grid_reference": true
+    },
+    "placement": false,
+    "prior_pair_game_hash_equal": false,
+    "prior_pair_game_sha256": "6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",
+    "production_release": false,
+    "rendered": false,
+    "repairs": {
+      "Forest": {
+        "error_types": {
+          "RingSelfIntersection": 1
+        },
+        "invalid_input": 1,
+        "max_area_delta_m2": 0,
+        "output_parts": 0,
+        "repaired": 0,
+        "total_area_delta_m2": 0,
+        "unresolved": 1
+      },
+      "ForestEdge": {
+        "error_types": {},
+        "invalid_input": 0,
+        "max_area_delta_m2": 0,
+        "output_parts": 0,
+        "repaired": 0,
+        "total_area_delta_m2": 0,
+        "unresolved": 0
+      },
+      "ForestRadial": {
+        "error_types": {
+          "RingSelfIntersection": 2
+        },
+        "invalid_input": 2,
+        "max_area_delta_m2": 0.10048356838524342,
+        "output_parts": 0,
+        "repaired": 0,
+        "total_area_delta_m2": 0.11349919624626637,
+        "unresolved": 2
+      },
+      "Scrub": {
+        "error_types": {},
+        "invalid_input": 0,
+        "max_area_delta_m2": 0,
+        "output_parts": 0,
+        "repaired": 0,
+        "total_area_delta_m2": 0,
+        "unresolved": 0
+      },
+      "ScrubRadial": {
+        "error_types": {},
+        "invalid_input": 0,
+        "max_area_delta_m2": 0,
+        "output_parts": 0,
+        "repaired": 0,
+        "total_area_delta_m2": 0,
+        "unresolved": 0
+      }
+    },
+    "road_policy": "UNKNOWN_REVIEW_NO_ADMITTED_ROADS",
+    "runtime_dependency_dlls": 32,
+    "same_attempt_attachment": false,
+    "satellite_sha256": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1",
+    "status": "V04_NATIVE_STATE_RESTORE_REVIEW_ONLY",
+    "total_invalid": 3,
+    "total_repaired": 0,
+    "total_unresolved": 3,
+    "wall_seconds": 3.598,
+    "water_counts": {
+      "lake_contours": 9,
+      "paths": 12,
+      "polygons": 12
+    },
+    "water_counts_match_prior": true,
+    "zones": {
+      "Forest": {
+        "area_m2": 17899951.748138815,
+        "invalid": 1,
+        "outside": 0,
+        "polygons": 96
+      },
+      "ForestEdge": {
+        "area_m2": 375229.36423969263,
+        "invalid": 0,
+        "outside": 0,
+        "polygons": 294
+      },
+      "ForestRadial": {
+        "area_m2": 3832180.598314881,
+        "invalid": 2,
+        "outside": 0,
+        "polygons": 57
+      },
+      "Scrub": {
+        "area_m2": 1220110.4625041038,
+        "invalid": 0,
+        "outside": 0,
+        "polygons": 10
+      },
+      "ScrubRadial": {
+        "area_m2": 167779.42100727186,
+        "invalid": 0,
+        "outside": 0,
+        "polygons": 11
+      }
+    }
+  },
+  "restore_receipt_sha256": "00bb8f6ec8cb8427d2136480073146a2d86c676dbc2c555270dbfee04a1267d3",
+  "restore_runtime_pins_sha256": "868268b822fcb3c85ffb5ec6df2c37be4134996a053c0b02bda9a25664c04654",
+  "road_policy": "UNKNOWN_REVIEW_NO_ADMITTED_ROADS",
+  "runtime_dependency_dlls": 32,
+  "same_attempt_attachment": false,
+  "satellite_sha256": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1",
+  "schema_version": 1,
+  "state_restore_acceptance": "PASS_BYTE_IDENTICAL_LOCAL_STATE",
+  "status": "V04_NATIVE_GEOMETRY_REPAIR_REVIEW_ONLY",
+  "total_invalid": 3,
+  "total_repaired": 3,
+  "total_unresolved": 0,
+  "wall_seconds": 3.845,
+  "water_counts": {
+    "lake_contours": 9,
+    "paths": 12,
+    "polygons": 12
+  },
+  "water_counts_match_prior": true,
+  "zones": {
+    "Forest": {
+      "area_m2": 17899951.3691277,
+      "invalid": 0,
+      "outside": 0,
+      "polygons": 97
+    },
+    "ForestEdge": {
+      "area_m2": 377808.96638584504,
+      "invalid": 0,
+      "outside": 0,
+      "polygons": 292
+    },
+    "ForestRadial": {
+      "area_m2": 3832154.471675418,
+      "invalid": 0,
+      "outside": 0,
+      "polygons": 61
+    },
+    "Scrub": {
+      "area_m2": 1220106.5850103647,
+      "invalid": 0,
+      "outside": 0,
+      "polygons": 11
+    },
+    "ScrubRadial": {
+      "area_m2": 167779.34579361603,
+      "invalid": 0,
+      "outside": 0,
+      "polygons": 12
+    }
+  }
+}

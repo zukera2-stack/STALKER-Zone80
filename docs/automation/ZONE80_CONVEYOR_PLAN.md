@@ -30,3 +30,51 @@
 ## 30.11.2026 — close synthetic terrain diagnostic and move to Worker
 
 [Actual own-world mission PASS](../map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config and 33/33 points on 11 materials, own ice exact. No further diagnostic polygon expansion. Owner directed integration of accumulated PR57 foundation and focus first S04_03. Next migrate existing Worker/CC03 to pinned owned-ice v04 with separate checkpoint identity, preserve v03 last-good and fail-closed production gates. This is not authorization for real placement, other sectors, production generation or stage promotion. Visual clutter, entitlement, slope physics, residual Binarize diagnostics remain separate acceptance items.
+
+## 30.11.2026 — real first-sector input migration
+
+[Worker migration review](S04_03_WORKER_V04_MIGRATION.md) PASS: existing Worker and native renderer accept exact v04 input on S04_03, separate identity, no rendering or new map. Next bounded first-sector native layer generation with explicit authorization and separate checkpoints. Existing CC03 and last-good preserved.
+
+## 30.11.2026 — actual S04_03 natural mask candidate
+
+[Native v04 render](S04_03_V04_NATURAL_RENDER.md) PASS, existing Worker/Job Object, distinct checkpoint. Natural-only layer generated; no object placement, full geography or production promotion. Next road/hydrography admission and native geometry review on same sector, then remaining authorized layers.
+
+## 30.11.2026 — road and hydrography admission review
+
+[Aggregate native review](S04_03_V04_ROAD_WATER_REVIEW.md) PARTIAL. Bounded water geometry checked, strict explicit-public road admission zero. Existing natural mask preserved; next independent civilian road-source admission and water edge/coverage review before combined native candidate.
+
+## 30.11.2026 — water QC and GM-only integration gate
+
+[Water quality review](S04_03_V04_WATER_QC.md) PASS bounded admitted geometry; no combined mask. Native lake renderer depends on height-mutating builder. Resolve verified GM-origin native lake input or separate terrain-adaptation policy before combined generation; road admission still blocked. Preserve natural layer and original heights.
+
+## 30.11 — owner-approved separate game height copy
+
+[D09](../PROJECT_DECISIONS.md) now distinguishes geographic master and native GRM game derivative. [Actual first candidate](S04_03_V04_GAME_HEIGHT.md): immutable original, 226 changed cells, 2 detected lakes from 9 contours. Resolve lake coverage before combined mask; roads remain blocked. No mass production or placement.
+
+## 30.11 — paired natural/water candidate
+
+[Native pair](S04_03_V04_NATURAL_WATER_PAIR.md) PASS within admitted scope. 2/2 eligible lakes, 7 small contours unresolved; no road admission. Same-run game height/mask checkpoint, independent delta/PNG checks, master immutable. Integrate pair recovery into existing Worker and continue independent vegetation contract review; no real placement or release.
+
+## 30.11 — paired Worker checkpoint
+
+[Pair adoption/recovery](S04_03_V04_PAIR_CHECKPOINT.md) measured, no rerender. Next native geometry-only vegetation closure, D08 policy review and game-grid linkage; no real placement.
+
+## 30.11 — vegetation geometry diagnostic
+
+[Native review](S04_03_V04_VEGETATION_GEOMETRY.md) PARTIAL: five layers measured, 3 invalid polygons; game context not equal to paired grid. Next native lake/elevation serializer and supported polygon validity repair, no placement or release.
+
+## 30.11 — native state and polygon repair
+
+[Actual native state restore](S04_03_V04_NATIVE_STATE_REPAIR.md) PASS local byte-identical package through compatibility adapter; ordered geometry repair PASS in memory. Final native grid differs from intermediate, 24 edge cells changed; integrate same-final-grid mask/state checkpoint and boundary contract, no placement or release.
+
+## 30.11 — owner delivery priority
+
+Stop independent diagnostic variants. [First sector handoff](S04_03_V04_SECTOR_HANDOFF.md) assembled through existing Worker. Next actual TB material bindings and Mapframe import/save/visual; do not replace pair with separate final grid. Road/placement/build gates remain.
+
+## 30.11 — native TB inputs ready
+
+[Native TB materials and elevation](S04_03_V04_TB_INPUTS.md): 19 files, stock GRM LayersCfgGenerator, unified sector offset. No new diagnostic map. Next scoped P installation and real TB import/save/visual.
+
+## 30.11 — native material installation
+
+[Scoped installation](S04_03_V04_TB_MATERIAL_INSTALL.md) PASS, editor ready but not foreground. Next activate own blank editor and native import/save/Mapframe/visual, no further P writes inferred.

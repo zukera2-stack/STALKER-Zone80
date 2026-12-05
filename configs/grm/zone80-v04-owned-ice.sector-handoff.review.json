@@ -1,0 +1,159 @@
+{
+  "approved_for_generation": false,
+  "entry_sha256": "aebead20fbe59f70e9b0c9beac40592513e66726f054a8e24dd9f1d6b8227d99",
+  "files": {
+    "Zone80_v04.grma3a": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+    "game-height.asc": "b796e2d0aa3b63d041b2da6fc6276251b5cbce05fb2be39d19e092e469bf4aae",
+    "game-height.f32": "6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",
+    "game-height.prj": "01029ffcf46478751712b19489c4bcc2146fc51449c2ededc9199e638c329cda",
+    "gm-master.f32": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+    "idmap.png": "da1d86ef9124083db464215e5817cdd47b66926dce2398ae99e9531a6c55ccda",
+    "idmap.rgba": "69ee42f1d2f3528cdeeb9ad40638f3e8927f45d8dde2d7ae78af30a69e1e59f2",
+    "mask.bmp": "a219af37cdc5e047ccfebc3292c09476d15af94b81de9a945ff49590fa56436d",
+    "satellite.bmp": "52519f366601b40a7e5b49df5bcd30df9270bace0d73a08196202426a18765fd",
+    "satellite_grm.png": "d7541ac08343cce167fea6b1d47c24375de4fd591c7f23f33656ad79604a2e31",
+    "satellite_grm.rgba": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1"
+  },
+  "final_solver": "DEFERRED; preserve existing same-attempt pair; separate final-grid state not attached",
+  "game_height_sha256": "6928049d2584f64e8cf9f603111b02eba92277a689192b0dac1367d85d5deeea",
+  "grid": {
+    "cell_m": 20,
+    "height": 512,
+    "image": 1024,
+    "pixel_m": 10,
+    "registration": "GRM nodes; native ASC original node-center header, north-first BMP; TB registration not accepted",
+    "size_m": 10240
+  },
+  "identity": "440d6087b644f6abe0a5c606c6b349e864b254b3b41b48acb1d6be91a0d64262",
+  "layers_cfg": "BLOCKED_MISSING_BASE_RVMAT",
+  "local_manifest_sha256": "c587f3529c29d9a5101731752d32d1f7c3b85ff2523d6f262d83fbc19b5df1d5",
+  "mask_sha256": "69ee42f1d2f3528cdeeb9ad40638f3e8927f45d8dde2d7ae78af30a69e1e59f2",
+  "materials": {
+    "102,74,0": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": true
+      },
+      "co": "a3\\map_enoch\\data\\gdt_enforestdec_co.paa",
+      "normal": "a3\\map_enoch\\data\\gdt_enforestdec_nopx.paa",
+      "pixels": 181847,
+      "rvmat": "a3\\map_enoch\\data\\gdt_enforestdec.rvmat",
+      "usages": [
+        "ForestGround"
+      ]
+    },
+    "107,142,35": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": true
+      },
+      "co": "a3\\map_enoch\\data\\gdt_engrass2_co.paa",
+      "normal": "a3\\map_enoch\\data\\gdt_engrass2_nopx.paa",
+      "pixels": 840418,
+      "rvmat": "a3\\map_enoch\\data\\gdt_engrass2.rvmat",
+      "usages": [
+        "Default",
+        "Meadow"
+      ]
+    },
+    "128,92,0": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": true
+      },
+      "co": "a3\\map_enoch\\data\\gdt_enfield_co.paa",
+      "normal": "a3\\map_enoch\\data\\gdt_enfield_nopx.paa",
+      "pixels": 21,
+      "rvmat": "a3\\map_enoch\\data\\gdt_enfield.rvmat",
+      "usages": [
+        "FarmLand"
+      ]
+    },
+    "173,216,230": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": false
+      },
+      "co": "a3\\map_data\\gdt_mud_co.paa",
+      "normal": "a3\\map_data\\gdt_mud_nopx.paa",
+      "pixels": 26136,
+      "rvmat": "a3\\map_data\\gdt_mud.rvmat",
+      "usages": [
+        "RiverGround",
+        "LakeGround"
+      ]
+    },
+    "244,164,96": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": false
+      },
+      "co": "a3\\map_data\\gdt_beach_co.paa",
+      "normal": "a3\\map_data\\gdt_beach_nopx.paa",
+      "pixels": 14,
+      "rvmat": "a3\\map_data\\gdt_beach.rvmat",
+      "usages": [
+        "Coastline",
+        "Sand"
+      ]
+    },
+    "86,150,0": {
+      "available": {
+        "color": true,
+        "normal": true,
+        "rvmat": true
+      },
+      "co": "a3\\map_enoch\\data\\gdt_engrass1_co.paa",
+      "normal": "a3\\map_enoch\\data\\gdt_engrass1_nopx.paa",
+      "pixels": 140,
+      "rvmat": "a3\\map_enoch\\data\\gdt_engrass1.rvmat",
+      "usages": [
+        "DefaultUrban",
+        "Grass"
+      ]
+    }
+  },
+  "measured_repeat": "SKIP_VERIFIED_HANDOFF",
+  "missing_base_rvmat_colors": [
+    "244,164,96",
+    "173,216,230"
+  ],
+  "module_sha256": "5b866c5d04da291f7812e59eaf785ca2357d6df168b838cb71748aadf15ea7c9",
+  "native_tb_import": "NOT_RUN",
+  "native_tb_mapframe": "NOT_RUN",
+  "pair_identity": "5c32d1aa78dc6c26db06980e8e57facd99d943dd1dd3102b76f1c7d77a5a3e7a",
+  "placement": false,
+  "production_release": false,
+  "profile_sha256": "227bc137747c6bd233e2e70b37d11f2c01e4a9ba93364bce7978fee3b5b0a179",
+  "remaining": [
+    "TB mapframe registration",
+    "native layer material binding",
+    "road source",
+    "small waters",
+    "vegetation/building placement",
+    "game acceptance"
+  ],
+  "satellite_sha256": "ff926e676f0302a5b255b4323c4c47c15084eb68556d5d66108068e27924afa1",
+  "schema_version": 1,
+  "sector": "S04_03",
+  "source_master_sha256": "e3e237f8a02ad5c8b805f3882dcbec03224ded333ed016daddd634a6dc3053b8",
+  "status": "ASSEMBLED_S04_03_NATIVE_HANDOFF",
+  "tb_template_reference": {
+    "core_hashes": {
+      "S04_03.Cache/block_0000.cache": "902bb540baabd63c71aa5c61853400ddd2078a4f32923edf2ffd60e474cb5f9f",
+      "S04_03.Cache/block_0001.cache": "0d653d6c07471a60837587b686567ecd863e3d08f04dca2a9e7bb15ddb546b61",
+      "S04_03.Layers/default.tv4l": "5a3dc0abdd712415f01a30218df910388e4d642b407776182e110a6a5a0d76c4",
+      "S04_03.Shapes/default area.tv4s": "44dca5063b72320aa8cb64a47da1816d11e930490c51b42633c980418580fa5e",
+      "S04_03.tv4p": "e1d388e545e2ae679d9a988d725565480884acab6c09251fe6336faeb674fc8c",
+      "S04_03_000.v4d": "587af72467b21ea639050037b537074ed8daeda2b33d85767081123a5a99d78b",
+      "S04_03_001.v4d": "929bf16c48b534126223856c47ea318e0f77f3109762f98d0f8d8748c60382d2"
+    },
+    "note": "existing height+RGB24 import; no copied/modified native project"
+  },
+  "working_folder": "S04_03/S04_03_v04_handoff"
+}
