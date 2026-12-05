@@ -1,0 +1,28 @@
+[
+  {
+    "name": "river",
+    "author": "Fg2",
+    "source": "https://commons.wikimedia.org/wiki/File:Flowing-water-100019.ogg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Flowing-water-100019.ogg",
+    "license": "Public domain (PD-self)",
+    "original_sha1": "9257b9c6596ac22e2ad792191b57fc6e629c9455",
+    "sha256": "6cab6c85a0b9159aa9e98f30bef16e5f8976a3154d8cec4e00925aac21289f0b",
+    "bytes": 346900,
+    "channels": 2,
+    "sample_rate": 44100,
+    "duration_s": 18.856190476190477
+  },
+  {
+    "name": "frogs",
+    "author": "Ammoniumnitrat",
+    "source": "https://commons.wikimedia.org/wiki/File:Frosch.ogv",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Frosch.ogv",
+    "license": "Public domain (PD-self)",
+    "original_sha1": "82f2e88b2a3747eabab7061e6d396b395c74cd4c",
+    "sha256": "69842a89924ac6422d4107f9f856b6e13bfca55b84e61582fe125df1af373041",
+    "bytes": 78608,
+    "channels": 1,
+    "sample_rate": 44100,
+    "duration_s": 9.279818594104308
+  }
+]

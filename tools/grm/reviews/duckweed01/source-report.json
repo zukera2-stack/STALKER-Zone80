@@ -1,0 +1,38 @@
+[
+  {
+    "name": "small",
+    "size_m": 2,
+    "alpha_ge64_fraction": 0.40535831451416016,
+    "texture_sha256": "ca62a2890d6cf5773c2cb97c4e0432bad76a2ec123bcbb99170404fa8902b338",
+    "model_sha256": "122b6015cc5c4c374d6386e07d80c34130d1af0d16c75be3ce73a6ce2bf9a168",
+    "resolution_lods": 1,
+    "points": 4,
+    "quads": 1,
+    "triangles": 2,
+    "collision_lods": 0
+  },
+  {
+    "name": "medium",
+    "size_m": 4,
+    "alpha_ge64_fraction": 0.621556282043457,
+    "texture_sha256": "8a70bae2e41efcb63a6db0176a529e6f95a39a5285eb578e299b8ae1e237a39b",
+    "model_sha256": "db7b12f733ad6f17339ecf390f32f582b692cb9e647ef6ba593908906de09225",
+    "resolution_lods": 1,
+    "points": 4,
+    "quads": 1,
+    "triangles": 2,
+    "collision_lods": 0
+  },
+  {
+    "name": "sparse",
+    "size_m": 8,
+    "alpha_ge64_fraction": 0.2523975372314453,
+    "texture_sha256": "1ba368798e5f20e112438c1672f0d5576417fd158f11b52a7ac90ea321f0eca9",
+    "model_sha256": "bd6a058bafc951a0b022e4db42e6cb373977707349b632e0dcf5fa3c1c1089f7",
+    "resolution_lods": 1,
+    "points": 4,
+    "quads": 1,
+    "triangles": 2,
+    "collision_lods": 0
+  }
+]

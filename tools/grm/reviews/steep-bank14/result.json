@@ -1,0 +1,115 @@
+{
+  "status": "TARGETED_ARTIFICIAL_BANK_REVIEW",
+  "source_sha256": "48e92b3dd9c1503743883208e1429b15f03a9e004efb7fcc9cffdc140fb08f0e",
+  "changed_nodes": 102042,
+  "negative_nodes": 296206,
+  "max_lower_m": 62.04209518432617,
+  "all_wet_vertices_exact": true,
+  "all_5m_10m_samples_exact": true,
+  "wetland_samples_preserved": true,
+  "wetland_nodes_preserved": false,
+  "shoreline_sample_changes": 0,
+  "baseline": {
+    "wetland_only": {
+      "max_induced_drop_m": 45.469520568847656,
+      "nodes": {
+        "10": 908,
+        "20": 553,
+        "30": 309,
+        "35": 164
+      }
+    },
+    "open_water_or_overlap": {
+      "max_induced_drop_m": 64.2900619506836,
+      "nodes": {
+        "10": 16139,
+        "20": 3635,
+        "30": 1307,
+        "35": 653
+      }
+    },
+    "outside_proxy": {
+      "max_induced_drop_m": 17.560806274414062,
+      "nodes": {
+        "10": 148,
+        "20": 0,
+        "30": 0,
+        "35": 0
+      }
+    }
+  },
+  "candidate": {
+    "wetland_only": {
+      "max_induced_drop_m": 9.967083930969238,
+      "nodes": {
+        "10": 0,
+        "20": 0,
+        "30": 0,
+        "35": 0
+      }
+    },
+    "open_water_or_overlap": {
+      "max_induced_drop_m": 9.999582290649414,
+      "nodes": {
+        "10": 0,
+        "20": 0,
+        "30": 0,
+        "35": 0
+      }
+    },
+    "outside_proxy": {
+      "max_induced_drop_m": 17.560806274414062,
+      "nodes": {
+        "10": 147,
+        "20": 0,
+        "30": 0,
+        "35": 0
+      }
+    }
+  },
+  "owner_transect": [
+    {
+      "y": 4300,
+      "old": 46.17256164550781,
+      "new": 23.5759220123291
+    },
+    {
+      "y": 4320,
+      "old": 46.02693176269531,
+      "new": 21.4302921295166
+    },
+    {
+      "y": 4340,
+      "old": 46.113037109375,
+      "new": 19.344186782836914
+    },
+    {
+      "y": 4360,
+      "old": 45.30226135253906,
+      "new": 16.533411026000977
+    },
+    {
+      "y": 4380,
+      "old": 43.67462158203125,
+      "new": 12.905771255493164
+    },
+    {
+      "y": 4400,
+      "old": 39.01100158691406,
+      "new": 6.986733913421631
+    },
+    {
+      "y": 4420,
+      "old": 2.1922850608825684,
+      "new": 2.1922850608825684
+    },
+    {
+      "y": 4440,
+      "old": -0.20514711737632751,
+      "new": -0.20514711737632751
+    }
+  ],
+  "elapsed": 6.171999999998661,
+  "method": "Only lower dry vertices seeded by >=10m drop and >=5m excess over original, propagate original absolute slope plus 2m per 20m edge, constrained by wet vertices, dry sample lower bounds, and world edge floor 0.25m. No guarantee continuous exact contour or every slope reduced.",
+  "candidate_sha256": "428270115071e37590804a4026326d6ec99043c9e4ec53b478a6de426f4da859"
+}

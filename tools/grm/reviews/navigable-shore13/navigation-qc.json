@@ -1,0 +1,109 @@
+{
+  "status": "DEPTH_AND_SHORE_QA",
+  "new_outside_5m_proxy": 0,
+  "changed_5m_interpolation_samples": 248495,
+  "depth": [
+    {
+      "river": {
+        "count": 427118,
+        "max_m": 0.8000030517578125,
+        "median_m": 0.8000015020370483,
+        "at_least": {
+          "1": 0,
+          "1.5": 0,
+          "2": 0,
+          "2.5": 0,
+          "3": 0
+        }
+      },
+      "lake": {
+        "count": 669820,
+        "max_m": 2.5,
+        "median_m": 0.800000011920929,
+        "at_least": {
+          "1": 280935,
+          "1.5": 215155,
+          "2": 157854,
+          "2.5": 64,
+          "3": 0
+        }
+      }
+    },
+    {
+      "river": {
+        "count": 427118,
+        "max_m": 3.0,
+        "median_m": 1.5499999523162842,
+        "at_least": {
+          "1": 335749,
+          "1.5": 240859,
+          "2": 168616,
+          "2.5": 94043,
+          "3": 42294
+        }
+      },
+      "lake": {
+        "count": 669820,
+        "max_m": 5.0,
+        "median_m": 1.2644137144088745,
+        "at_least": {
+          "1": 393252,
+          "1.5": 277458,
+          "2": 186446,
+          "2.5": 102968,
+          "3": 86320
+        }
+      }
+    }
+  ],
+  "route": [
+    [
+      40315,
+      41635
+    ],
+    [
+      40395,
+      41635
+    ],
+    [
+      40475,
+      41635
+    ],
+    [
+      40555,
+      41635
+    ],
+    [
+      40605,
+      41665
+    ],
+    [
+      40645,
+      41705
+    ],
+    [
+      40695,
+      41735
+    ],
+    [
+      40745,
+      41765
+    ],
+    [
+      40775,
+      41775
+    ],
+    [
+      40855,
+      41775
+    ],
+    [
+      40905,
+      41775
+    ]
+  ],
+  "route_m": 633.1198759419666,
+  "route_min_depth_threshold_m": 1.5,
+  "route_clearance_sample_m": 10,
+  "notes": "Both diagonals plus bilinear; route uses raster samples, not runtime. 5m outside guard uses 10m source pixel footprint, not exact vector boundary."
+}

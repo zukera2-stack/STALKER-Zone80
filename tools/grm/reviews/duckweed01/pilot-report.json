@@ -1,0 +1,16 @@
+{
+  "status": "REVIEW_PLAN_ONLY",
+  "count": 32,
+  "model_counts": {
+    "small": 14,
+    "medium": 16,
+    "sparse": 2
+  },
+  "max_triangles": 64,
+  "full_footprint_native_height_bounds": [
+    -1.4,
+    -0.08
+  ],
+  "world_unchanged": true,
+  "placement_executed": false
+}

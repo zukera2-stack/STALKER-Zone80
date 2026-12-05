@@ -1,0 +1,17 @@
+{
+  "changed": [
+    "config.bin",
+    "zone80.wrp"
+  ],
+  "added": [
+    "data\\sound\\CREDITS.txt",
+    "data\\sound\\fn_frogAmbience.sqf",
+    "data\\sound\\frog-zones.txt",
+    "data\\sound\\frog_chorus.ogg",
+    "data\\sound\\frog_solo.ogg",
+    "data\\sound\\river.ogg"
+  ],
+  "unchanged": 980,
+  "satellite_exact": 326,
+  "rvmat_binary_reused": 324
+}

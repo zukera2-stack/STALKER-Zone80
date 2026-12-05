@@ -1,0 +1,14 @@
+{
+  "status": "AUDIO03_SOURCE_AND_CONFIG_PASS",
+  "solo": 10161,
+  "chorus": 33069,
+  "chorus_lake_only": 25406,
+  "chorus_wetland_or_overlap": 7663,
+  "all_80m_eligible_blocks_covered": true,
+  "config_sha256": "06f05b6124a91499b672d781f9700a84b92ecf6e96a2c40ef56c30fdfaf4aebb",
+  "script_sha256": "7f76daaee2b57009d4f8bc3e8a402e11f8f2f29385d23ad3e94a4e54699c6e2b",
+  "index_sha256": "ced2c3355ebb32307dc8248c1ac9f64c11442366408074040afb43fef7a2eabf",
+  "river_sha256": "236a78221fce48323382b9aef1a5bc22d83e9d1b4ba888d840e095e5c84e5d8a",
+  "river_gain": 0.12,
+  "actual_audio_runtime": "NOT RUN"
+}

@@ -89,10 +89,10 @@ owner_decision_2026_11_24:
   auto_merge_authorized: false
 # Authoritative active package; historical sections below retain their original scope/date.
 current_package:
-  date: "2026-11-30"
-  id: "S04_03 production + remaining dependent gates"
-  branch: "main"
-  draft_pr: null
+  date: "2026-12-01"
+  id: "D12 native sea water experiment / isolated game derivative"
+  branch: "feat/native-sea-water-review"
+  draft_pr: 59
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"
   functional_breakdown: "docs/automation/ZONE80_MAP_PRODUCTION_ROADMAP.md"
@@ -279,7 +279,499 @@ current_package:
     status: "Changed-copy center visualization PASS only"
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7244794655"
   arma: "NOT RUN"
-  next: "D01/D02/D03: v04 owned-ice native mission runtime PASS 39/39 +33/33, no repeat or diagnostic polygon expansion. Owner approved integrate PR57 as review-only foundation; migrate existing Worker/CC03 to exact v04 with separate identity, fail-closed gate, last-good preservation and first S04_03 native layer pipeline. Visual clutter, slope physics, entitlement and 73 Binarize residuals remain; no production generation/real placement/other sectors or stage promotion without required gates."
+  suspended_next: "D01/D02/D03: v04 owned-ice native mission runtime PASS 39/39 +33/33, no repeat or diagnostic polygon expansion. Owner approved integrate PR57 as review-only foundation; migrate existing Worker/CC03 to exact v04 with separate identity, fail-closed gate, last-good preservation and first S04_03 native layer pipeline. Visual clutter, slope physics, entitlement and 73 Binarize residuals remain; no production generation/real placement/other sectors or stage promotion without required gates."
+  native_sea_experiment:
+    status: "PARTIAL; native GRM C# core integrated and tested, isolated area-only candidate, not release"
+    owner_authorization: "2026-12-01: copy accepted world, document transition, start native sea experiment"
+    local_directory: 'D:\Zone80\Production\WorldGIS_20261130\WorldAssembly01\Zone80NativeWater03'
+    baseline_copy: "PASS 989 source files plus accepted PBO and height grid hash parity"
+    candidate_sha256: "58bbdc203aa9d19fb388b390ef8737b478d486465b4b625f1bd2c7d85faf1bae"
+    grid_nodes: 16777216
+    global_shift_m: -102
+    pilot_extra_shift_m: -9.30236
+    pilot_falloff_m: 1000
+    dry_guard_min_m: 0.25
+    negative_nodes_outside_admitted_mask: 0
+    negative_world_edge_nodes: 4
+    edges_with_slope_delta_gt_10_percentage_points: 66
+    pilot_depth_m: 0.4499964
+    engine_runtime: "NOT RUN; no WRP or PBO compiled from candidate"
+    original_unchanged: true
+  native_sea_core:
+    upstream_pin: "2aef2040836daa11a8a368bb0c7f9ecd8f405d65"
+    patch: "tools/grm/patches/zone80-native-sea-profile04.patch"
+    patch_sha256: "eab85f7f6c61f22c3010c389657490fd147c1443618170ebb1f25464dcb9f3f3"
+    core_dll_sha256: "7f170050140697d78511e7758afea22c8aedf49d249286c53a488fe49ec71214"
+    tests: "24/24 PASS, including two new no-original-vertex orientation cases and deep-bank smoothing"
+    review: "Zone80NativeWater03/NativeCoreReview05/result.json"
+    grid_nodes: 16777216
+    native_lake_polygons: 189
+    native_river_polygons: 371
+    linear_waterways: "PASS 541 previously admitted source ways, 507 native paths; separate area/corridor geometry, no invalid polygons in native sea profile"
+    negative_nodes: 13581
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    min_edge_height_m: 0.25
+    pilot_depth_m: 0.44999695
+    max_slope_delta_percentage_points: 7.000001
+    edges_over_10pp: 0
+    dry_raised_nodes: 66843
+    wet_raised_nodes: 69
+    max_wet_raise_m: 1.1283356
+    bank_drying_nodes: 0
+    candidate_sha256: "de414679283713e684bef74c2dfa4436d1e2d1e1c0f74453b1835388dbfad96f"
+    runtime: "Review05 is native core on previously solved grid; no new renderer, WRP/PBO or runtime. Existing Build01/RuntimeVisual04 still last-good water prototype."
+    limitations: "Counts of river polygons varied across native runs (366–378); reproducibility not established. 20m terrain cannot represent narrow 4/10m water corridors conservatively. Only one wetland pilot has local shift; automatic multi-waterbody levels and broader OSM admission not implemented. Worker/profile/cache and Arma3 layer integration pending."
+    baseline_unchanged: true
+  native_sea_runtime:
+    status: "PASS native inland sea water and oxygen in isolated area-only candidate; not release"
+    build: "Zone80NativeWater03/Build01"
+    source_wrp_sha256: "dfa4c8491adb9c2754fea5f310b8c39b2ab60c3d9c77bedc25ff12b47ef92281"
+    pbo_sha256: "ed54411c14576fbb5792db48286d203012bec5a779e72112670f01fa02340dc3"
+    pbo_bytes: 134512917
+    pbo_entries: 982
+    binarize: "exit 0, 256.24s, 73 inherited No entry warnings; 16777216 heights and 1048576 material cells exact, zero objects"
+    runtime: "Zone80NativeWater03/Runtime01/result.json; PID3764 exit0, 74.21s, seven observations, no matched errors"
+    sea_level_m: 0
+    max_tide: 0
+    max_wave: 0
+    shallow_depth_m: 0.449997
+    prone_oxygen_4s: 0.954125
+    prone_oxygen_9s: 0.891487
+    deep_water_depth_m: 2.34303
+    deep_oxygen_3s: 0.815025
+    dry_recovery_oxygen: 1
+    original_unchanged: true
+    visual: "NOT RUN; no walking or mud audio assessment"
+  native_sea_visual_movement:
+    status: "PASS bounded offline native water visual/movement probe; not production integration"
+    local_result: "Zone80NativeWater03/RuntimeVisual04/result.json"
+    runtime: "PID14316 exit0, elapsed76.27s, no matched errors; PBO unchanged"
+    base_walk_distance_m: 11.0064
+    mud_walk_distance_m: 5.80382
+    test_duration_s: 8
+    distance_reduction_pct: 47.27
+    mean_mud_animation_coefficient: 0.517893
+    step_sound_valid_ids: 8
+    splash_requests: 8
+    restore: "animation coefficient 1, mudDepth 0"
+    visual: "4 verified WGC frames; standing, prone and movement scenes inspected; native water and grass visible, water looks too blue/clear for final swamp; no custom sinking"
+    controller: "mission-local review, selected admitted wetland only; corrected 3D polygon and native water wading eligibility; offline local AI probe, not full player/AI multiplayer integration"
+    audio: "sound calls returned valid IDs; audible quality not assessed"
+    prior_attempts: "Visual02 invalid capture regex, own game closed normally; Visual03 2D polygon error and invalid title-token invocation, exit0; both superseded by corrected Visual04"
+  native_sea_full_elevation_review:
+    status: "PASS scoped full elevation pipeline patch03; patch04 bank correction separately verified on solved grid"
+    local_result: "Zone80NativeWater03/NativePipelineReview02/result.json"
+    input: "pinned original GM height grid, 4096x4096; previously admitted civil water roots; one selected wetland"
+    native_builders: "LakesBuilder, WatercoursesBuilder, ElevationWithLakesBuilder, ElevationBuilder"
+    elapsed_s: 270.4422585
+    river_paths: 507
+    lake_polygons: 189
+    river_polygons: 366
+    stage1_water_contours: 107
+    negative_nodes: 13567
+    invalid_polygons: 0
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    pilot_depth_m: 0.44999695
+    candidate_sha256: "7f83d9b415f2cb4b8c0301d1daa0dcab518fa67bf0349fad7cd3e9d3d9d5e78c"
+    final_processor_edges_over_10pp: 33
+    complete_pipeline_adjacent_edges_over_10pp_vs_original_grid: 38387
+    original_grid_unchanged: true
+    failure_recovered: "first diagnostic build lacked MathNet.Numerics 4.15.0; fixed explicit reference and load preflight, rerun exit0"
+    limitations: "Patch03 only for full elevation run; patch04 tested separately. Raw-vs-final slope audit includes ordinary GRM excavation, not equivalent to final offset-only audit. No full revised renderer, WRP/PBO or runtime."
+  native_sea_multi_review:
+    status: "PARTIAL; automatic multi-region full elevation pipeline completed on patch05; patch06 raster optimization tested separately"
+    profile: "tools/grm/profiles/native-sea-multi-review05.json"
+    upstream_pin: "2aef2040836daa11a8a368bb0c7f9ecd8f405d65"
+    full_patch: "tools/grm/patches/zone80-native-sea-profile05.patch"
+    full_patch_sha256: "e2754a89d31ad5c4a7321dbed381455787d4401a8a7c9a597f04cc4919a9b82b"
+    optimized_patch: "tools/grm/patches/zone80-native-sea-profile06.patch"
+    optimized_patch_sha256: "ade951a55397a12001707303888a0eaa76b709a2c1c2dc96b4955e5dc37b6a88"
+    optimized_core_sha256: "2bcb302f6ca0e0ab10db8735b3b5e5700e7ada940f4e75902af34a7899d59157"
+    tests: "27/27 targeted regression PASS; including automatic independent basins, conflict, repeat order, and raster certificate"
+    geometry_repeat: "PASS identical ordered serialized geometry on two repeats; SHA256 5ef1761aaa52a3e1109604b702b60bcc0e110b330d16ae0b85481ea09548cc3b"
+    full_review: "Zone80NativeWater03/NativeMultiReview01/result.json"
+    full_elapsed_s: 702.6155253
+    grid_nodes: 16777216
+    lake_polygons: 188
+    wetland_polygons: 161
+    river_paths: 507
+    river_polygons: 352
+    tagged_river_polygons: 22
+    generated_basin_contours: 317
+    submerged_nodes: 59150
+    node_area_estimate_km2: 23.66
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    invalid_polygons: 1
+    conflicting_datum_seeds: 9056
+    rejected_basin_shift_nodes: 502
+    wet_generated_basin_contours: 221
+    wet_tagged_river_polygons: 9
+    final_offset_edges_over_10pp: 0
+    raw_to_final_adjacent_edges_over_10pp: 40011
+    bank_drying_nodes: 3
+    candidate_sha256: "c48aab53377ecbc87156dc42976af3afac05011f6d5c61d89fc81a7058e920d4"
+    optimization_review: "NativeMultiRasterReview01; direct native processor on native stage1 grid, without stage2 river constraints, not equivalent to full result"
+    optimization_field_seconds: 9.8372089
+    optimization_total_seconds: 28.7906743
+    optimization_negative_nodes: 60098
+    optimization_invalid_polygons: 1
+    optimization_outside_negative_nodes: 0
+    optimization_edge_negative_nodes: 0
+    optimization_final_offset_edges_over_10pp: 0
+    optimization_candidate_sha256: "418ccfdf0882b3e3a9ba498b5af8a100f8bd0351233bc170c4385eba40763bb0"
+    worker: "profile and cache activation requirements documented in tools/grm/profiles/README-native-sea.md; actual Worker migration and audit persistence pending"
+    last_good: "original P WRP, original PBO and Build01 native-water PBO all hash-verified unchanged"
+    runtime: "No new renderer, WRP/PBO or Arma launch; no diagnostic processes left"
+  native_sea_wetland_topology_review:
+    status: "PASS bounded native wetland repair; full chain PARTIAL"
+    patch: "tools/grm/patches/zone80-native-sea-profile07.patch"
+    patch_sha256: "52b85183de09d861baf08a7cb071d11f286d2ae79153835740b72a2abf4ec91a"
+    core_sha256: "466f9df2594f53dbfa0a57e7951c9747041b30aab5cb4c5b4caf5b9d14d089c5"
+    diagnostic: "NativeInvalidDiagnostic02/result.json; one 6038876.77 m2 wetland RingSelfIntersection"
+    tests: "28/28 selected tests PASS including 3/3 dedicated topology tests; net11.0 local candidate project retarget only"
+    repaired_polygons: 1
+    repair_area_delta_m2: 0
+    interior_grid_added_lost: [0, 0]
+    clearance_grid_added_lost: [0, 0]
+    native_review: "NativeWetlandNative07Review01/result.json; direct native processor on stage1 grid, not full stage2 chain"
+    result_sha256: "7d16c7631d817d54c43e7736bdcd1f788e1c8eea82802cb716d5f5a2f8ff0727"
+    candidate_sha256: "218af60213bfca15d0fc5cf7dee4b6048436eff2b2a83d17996600404a668267"
+    grid_nodes: 16777216
+    negative_nodes: 60492
+    invalid_polygons: 0
+    outside_negative_nodes: 0
+    edge_negative_nodes: 0
+    final_offset_edges_over_10pp: 0
+    wet_generated_basin_contours: 224
+    wet_tagged_river_polygons: 11
+    conflicting_datum_seeds: 2036
+    rejected_basin_shift_nodes: 502
+    raw_to_final_adjacent_edges_over_10pp: 3301
+    original_grid_unchanged: true
+    limitations: "Native builder and independent repair harness produce identical height SHA; no full river solve, Worker migration or new runtime. Build01 PBO hash unchanged."
+  native_sea_coverage_review:
+    status: "PASS audit and classification; numerical solver unchanged, full chain PARTIAL"
+    patch: "tools/grm/patches/zone80-native-sea-profile08.patch"
+    patch_sha256: "12347930b71b9c6dac4ac5fa2f54ed3683d8f2a6aafe79f12ebb67a463b2f128"
+    core_sha256: "2e3f37cb39a6f659ecd6ccabf6551a7b116396e558be822968fe2812f7d5d713"
+    tests: "31/31 selected tests PASS including 3 coverage regressions"
+    review: "NativeDatumAudit08Review01/result.json; stage1 + direct final processor, no stage2 solve"
+    result_sha256: "766952b265efabbda20a96dba6d4b24473240f9ed62205f9028cd69a008998f2"
+    candidate_sha256: "218af60213bfca15d0fc5cf7dee4b6048436eff2b2a83d17996600404a668267"
+    identical_to_patch07: true
+    envelope_conflicting_seeds: 2036
+    overlapping_inconsistent_seeds: 0
+    river_target_error_wet_before_guard: 523
+    river_target_error_dry_before_guard: 125
+    rejected_high_shift_nodes: 502
+    rejected_basin_regions: 9
+    rejected_low_shift_nodes: 0
+    region_no_certificate: { native_basin: 83, mapped_river_area: 11 }
+    region_dry_with_targets: { native_basin: 1, mapped_river_area: 0 }
+    own_polygon_wet_counts: { lake: 37, wetland: 54, river_polygon: 9, tagged_river: 9 }
+    own_polygon_no_certificate_or_interior: { lake: 149, wetland: 74, river_polygon: 343, tagged_river: 13 }
+    own_polygon_certified_dry: { lake: 2, wetland: 33, river_polygon: 0, tagged_river: 0 }
+    limitations: "Own-polygon certificate differs from union mask target coverage; no loosening of 20m terrain safety, 30m shift cap or gradient. 3301 raw-to-final steep edges remain. No new runtime or Worker migration."
+  native_full_chain09_diagnostic:
+    status: "PARTIAL: stage1 grid checked; native stage2 SolveAndApplyOnGrid exceeded bounded 180s run; no final grid or repeat"
+    stage1_sha256: "c6dfd22bfd8cc6c9d1c7b03a36014fca7791780ddd73c42723b443a16a77e113"
+    stage1_changed_nodes: 35487
+    stage1_edges_over_10pp: 1732
+    satellite_q3_owner_visual_accepted: true
+    wetland_render_contract: "docs/map/D12_WETLAND_SURFACE_CONTRACT.md"
+  native_patch09_full_chain:
+    status: "PASS performance and exact full-grid repeat; PARTIAL terrain deformation and feature coverage; not production Worker"
+    patch_sha256: "9ba5af3d07005cb5cc8c12888e15c28d764c4f4aea4ea5035ee74841cf7dec62"
+    core_sha256: "e68008c73c8fac1321562e494989160c64466ca083759cb9f00f20112b205567"
+    candidate_sha256: "c237c902a2665e843fc62e8d179f80a58cf51d3f2c353e696fba342f3870bc59"
+    tests_pass: 37
+    elapsed_seconds: [44.92, 44.80]
+    constraint_nodes: 269257
+    solve_seconds: 0.6492584
+    submerged_nodes: 59481
+    raw_stage1_stage2_final_edges_over_10pp: [1732, 36621, 0]
+    raw_to_final_edges_over_10pp: 40029
+    conflicting_datum_seeds: 9061
+    rejected_shift_nodes: 502
+    exact_repeat: true
+  native_patch09_q3_game_review:
+    status: "PASS isolated source/Binarize/PBO readback; PARTIAL hydrology quality/coverage; runtime NOT RUN"
+    owner_authorization: "2026-12-02 experimental hydrology integration"
+    pbo_sha256: "964aeae4105bd5700c3694e4927334e7d07e60696a2543e48e4b46cb317baf6e"
+    pbo_bytes: 135996303
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80HydrologyQ3Review01/Build01/@Zone80"
+    changed_entries: 287
+    unchanged_entries: 695
+    satellite_textures_exact: 326
+    submerged_nodes: 59481
+    mask_tiles_changed: 144
+    rvmat_tiles_changed: 142
+    marsh_fallback_pixels: 4488
+    runtime: "NOT RUN; four inspection sites prepared"
+  native_admission10_corrective_review:
+    status: "PASS source admission and three certified topology repairs; PASS owner point; FAIL river coverage/continuity; NO-GO new game package"
+    owner_visual_patch09: "FAIL dry river"
+    candidate_sha256: "6ecb8cf5e50a2c5accd6739a72fb4c97e87a975e286dfe83a8ea80bbd6e20900"
+    fixture_tests_pass: 8
+    lake_topology_repairs: 3
+    lake_polygons: 1925
+    wetland_polygons: 168
+    river_polygons: 396
+    submerged_nodes: 148369
+    owner_point_height_m: -0.80000305
+    tagged_river_wet_centers: 302575
+    tagged_river_mapped_centers: 437262
+    owner_component_wet_centers: 228277
+    owner_component_mapped_centers: 423609
+    outside_wet_sample_centers: 0
+    source_review: "tools/grm/reviews/admission10"
+  native_patch10_fixed_ocean:
+    status: "PASS 41 selected native tests and review build; full real world NOT RUN; coverage unaccepted"
+    owner_decision: "Embed fixed zero ocean level in existing solver; minimal changes, not standalone replacement"
+    patch_sha256: "a51bcd2fd31a3019c776c0e946ea409711084f8e7de74a50edbe3d1c745c1127"
+    core_sha256: "760db0a7252169b5ee208b2f4ef5605b049cc4f5a78e8c36f8dda1ee247ccf89"
+    source_review: "tools/grm/reviews/fixed-ocean10"
+    tests_pass: 41
+    max_sea_level: 0
+    fixed_ocean_level: true
+    existing_geometry_certificate_preserved: true
+  native_patch10_fixed_ocean_game_review:
+    status: "PASS isolated full calculation and native PBO readback; PARTIAL coverage and terrain cuts; manual runtime pending"
+    candidate_sha256: "6c02a49e43a5f28f59fca1910e9a278e7df2028dfbf866f4261248ba01bf094e"
+    submerged_nodes: 157211
+    fixed_ocean_forced_nodes: 8842
+    beyond_cap_nodes: 1511
+    max_additional_lowering_m: 59.91725
+    tagged_river_wet_centers: 311417
+    tagged_river_total_centers: 437262
+    owner_component_wet_centers: 298480
+    owner_component_total_centers: 423609
+    pbo_sha256: "e6a75203f9c27e8475dc4ecbd0e3bd7d4b39e288b01e2e529d27c6df0b095bbe"
+    pbo_bytes: 136938864
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FixedOceanQ3Review01/Build01/@Zone80"
+    runtime: "Client launched PID28948; manual QA pending"
+  native_patch11_mask_shore_game_review:
+    status: "PASS selected tests and isolated full calculation/PBO readback; PARTIAL coverage and cuts; manual runtime pending"
+    patch_sha256: "3e793dd6c0026d28d5b6d05a4defbef2d1081b92ea3ebc59df27dd5d2e7d4111"
+    core_sha256: "759e37e3d8a92742a9f2a05733c267814a7e6f0ab4e7df3452f6d17489b5adbb"
+    candidate_sha256: "03dd738fcef0ebc38c2b4aa9ebf2a0579fbda0ff76a037cc7a463809a275aa34"
+    submerged_nodes: 296206
+    tagged_river_wet_centers: 427118
+    tagged_river_total_centers: 437262
+    owner_component_wet_centers: 409733
+    owner_component_total_centers: 423609
+    wet_lake_polygons: 1705
+    wet_wetland_polygons: 86
+    max_additional_lowering_m: 61.54449
+    pbo_sha256: "a5daccba10ee6c544474b8628874987edf778d945edf8dfb68125380028b067f"
+    pbo_bytes: 137400897
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80MaskShoreQ3Review01/Build01/@Zone80"
+    runtime: "Launched PID31276; manual QA pending"
+  native_rounded_shore12_game_review:
+    status: "PASS local corner correction and WRP-only PBO; visual review pending"
+    candidate_sha256: "74000fa2f78b9f00c0d00fba612316ce8d5817aef7bf3731aa2944792aaebc57"
+    changed_vertices: 38218
+    max_raise_m: 0.45000005
+    turns_over45_before: 135255
+    turns_over45_after: 129450
+    native_water_10m_exact: true
+    wetland_unchanged: true
+    pbo_sha256: "e7e40d60bb6b55efe73a6d677af5405d2e63e61e5709cefc2e0e7811437fe38f"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RoundedQ3Review02/Build01/@Zone80"
+    runtime: "Launched PID21176; manual QA pending"
+  native_navigable_shore13_review:
+    status: "PASS full local shoreline/depth calculation and isolated PBO; straight boat QA PASS, curved route FAIL; visual pending"
+    candidate_sha256: "48e92b3dd9c1503743883208e1429b15f03a9e004efb7fcc9cffdc140fb08f0e"
+    turns_over45_before: 129450
+    turns_over45_after: 94841
+    river_max_depth_m: 3
+    lake_max_depth_m: 5
+    river_median_depth_m: 1.55
+    native_water_10m_exact: true
+    wetland_unchanged: true
+    pbo_sha256: "cd5e12ce617d68c9219a3f1a80301861229608751285fd8ac640a454ed6b7b2e"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80NavigableQ3Review01/Build01/@Zone80"
+    straight_boat_actual_m: 489.102
+    straight_boat_damage: 0
+    curved_boat_actual_m: 147.777
+    curved_boat_damage: 1
+  daytime_shore13_owner_review:
+    detail_map_blend_m: [150, 500]
+    detail_status: "Owner visually accepts; manual FPS snapshots 55.56-56.54, not controlled benchmark; mission-only setting"
+    wetland_defect: "Owner screenshot: steep artificial basin at shallow wetland X36240 Y4440; original elevated wetland, no lake or river samples in 1100x900m audit crop"
+    wetland_slope_example: "X36240 Y4400=39.01m ASL, Y4420=2.19m ASL; 36.82m drop per 20m"
+    runtime: "Day mission READY, 12:00 clear, manual jumps and blend actions confirmed in RPT"
+  steep_bank_audit13:
+    status: "Full-grid read-only audit; reported wetland not unique"
+    criteria: "20m axis edges, absolute drop >=20m and >=5m increase over raw GM, within 100m Manhattan hydro proximity proxy"
+    wetland_only_clusters: 26
+    wetland_only_nodes: 553
+    wetland_only_max_drop_m: 45.47
+    open_water_or_overlap_clusters: 325
+    open_water_or_overlap_nodes: 3635
+    open_water_or_overlap_max_drop_m: 64.29
+    outside_proximity_clusters: 0
+    caveat: "Connected vertex clusters, not distinct waterbodies; threshold fragments and proximity association are not exact source attribution"
+  steep_bank14_review:
+    status: "PASS targeted full-grid dry-bank correction, exact repeat, independent native mask and route geometry; PBO/runtime not run"
+    candidate_sha256: "428270115071e37590804a4026326d6ec99043c9e4ec53b478a6de426f4da859"
+    changed_vertices: 102042
+    max_lower_m: 62.042095
+    wetland_induced_max_drop_m: 9.967084
+    open_water_induced_max_drop_m: 9.999582
+    hydro_near_induced_ge10m_vertices: 0
+    full_grid_induced_ge20m_vertices: 0
+    wet_vertices_exact: true
+    native_water_10m_exact: true
+    both_boat_route_min_depths_preserved: true
+    edge_floor_m: 0.25
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80NativeWater03/NativeSteepBank14Review03"
+  steep_bank14_build_attempt:
+    status: "Editable WRP exact height replacement PASS; native Binarize timeout, no new PBO or runtime"
+    editable_wrp_sha256: "d75c4db7af4c276a0401b43e487ce964af5249db99a3f10baf498de0dde71a15"
+    height_offset_bytes: 24
+    binarize_timeout_s: 330
+    runtime: "NOT RUN; daytime teleport mission prepared; all own build workers exited"
+    last_good_pbo: "shore13 unchanged"
+  steep_bank14_native_package:
+    status: "Native Binarize retry PASS; PBO exact readback PASS; daytime mission READY; visual acceptance pending"
+    binary_wrp_sha256: "47ae856d25cccdaa5d9ff720cb680c7957e2576784715769d6a50e9aa6976f9a"
+    binarize_elapsed_s: 374.16
+    inherited_no_entry_warnings: 73
+    pbo_sha256: "dfcd8e893004d04ae252d6d668f86d3c0f3708989879d4f4993f3b3b2327634e"
+    pbo_bytes: 137442092
+    package_entries: 982
+    unchanged_entries: 981
+    exact_height_samples: 16777216
+    exact_material_cells: 1048576
+    detail_blend_m: [150, 500]
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80SteepBankQ3Review01/Build01/@Zone80"
+    runtime: "ManualDayQA01 READY, 12:00 clear, owner wetland spawn X36240 Y4360 height16.5334m; PID5372 intentionally left open"
+  river_banks15_review:
+    status: "Owner-directed restoration of shore13 river relief; offline full-grid and independent native water/route geometry PASS; new PBO/runtime not run"
+    candidate_sha256: "8b041bbd5e45d079026777b3e12804b1f04c1ab454bd0c332f6a8e1bee427c83"
+    protected_river_vertices: 222692
+    restored_river_vertices: 4249
+    changed_vs_14_vertices: 7642
+    changed_vs_13_vertices: 94619
+    river_corridor_exact: true
+    new_edge_guard_before_after: [29, 0]
+    nonriver_lake_wetland_induced_ge20m_vertices: 0
+    nonriver_lake_wetland_induced_ge10m_vertices: 12
+    wetland_only_induced_ge10m_vertices: 0
+    native_water_10m_exact: true
+    both_route_min_depths_exact: true
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80NativeWater03/NativeRiverBanks15Review01"
+  freshwater_audio01_review:
+    status: "Owner-requested freshwater ambient config candidate CfgConvert/readback PASS; reference gain model PASS in agent sandbox; native audio QA NOT RUN"
+    removed_world_sets: [Sea_SoundSet, Coast_SoundSet]
+    retained_stock_sets: 15
+    added_world_sets: [Z80_Freshwater_River_Set, Z80_Freshwater_Frogs_Set]
+    frog_twilight_model: "daytime normalized windows 0.15-0.32 and 0.75-0.95; approximate clock windows 03:36-07:41 and 18:00-22:48, actual engine/season mapping to verify"
+    audio_licenses: "Two Wikimedia PD-self recordings; original SHA1 verified; extracted Vorbis only from frog video; manifest with attribution and digests"
+    config_bin_sha256: "b53b1569e8a9113ab0c0647424b39ccf7d4ec6b3e44ecbd2f8195d93ab96be4f"
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview01"
+  freshwater_audio02_review:
+    status: "Owner approved differentiated frog habitats and exact chorus recording. Zone index source validation and config readback PASS; owner-supplied original chorus verified and staged; SQF/runtime NOT RUN"
+    solo_sources: 35184
+    marsh_chorus_sources: 8264
+    marsh_sources_on_native_water: 1448
+    zone_tiles: 5557
+    index_sha256: "2b86971d8e2ea8ba0e570dd3174d1998493416ec0019a2089ebc2910b3110e71"
+    config_sha256: "8b443cc00d0e900a0819976a2b29cdeb9c8794c18f2797969f2f3e2d8f175314"
+    chorus_asset: "READY, Wikimedia Dimitǎr Boevski CC BY-SA 4.0, exact owner-approved original SHA256 055cd17b6e694d6ae575ff08d3f4751c7f683313ce164dca6e61166ee0a45b6a"
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview02"
+  river_banks15_audio_package:
+    status: "Native WRP/PBO readback PASS; manual mission QA02 ready; frog dispatch smoke PASS; auditory/visual acceptance pending"
+    pbo_sha256: "678cc1eef2941b1744681c9a7425c84274f5918b3ad7d11b646e7af7e989d49f"
+    pbo_bytes: 140339543
+    package_entries: 988
+    unchanged_entries: 980
+    binarize_elapsed_s: 194.047
+    exact_height_samples: 16777216
+    exact_material_cells: 1048576
+    runtime: "ManualAudioQA02; PID4180 left open; READY at 05:21:30 local; clear noon, marsh spawn"
+    audio_smoke: "marsh dawn chorus id16; river dawn solo id17; dry dawn and marsh noon kind0; actual acoustic output and dusk/manual controls pending owner review"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review01/Build01/@Zone80"
+  freshwater_audio03_review:
+    status: "Owner requested chorus on closed waters and quiet seamless river loop; offline audio decode, habitat coverage and config readback PASS; runtime pending"
+    solo_sources: 10161
+    chorus_sources: 33069
+    chorus_lake_only: 25406
+    chorus_wetland_or_overlap: 7663
+    river_gain: 0.12
+    river_loop_seconds: 16.35619
+    river_sha256: "236a78221fce48323382b9aef1a5bc22d83e9d1b4ba888d840e095e5c84e5d8a"
+    index_sha256: "ced2c3355ebb32307dc8248c1ac9f64c11442366408074040afb43fef7a2eabf"
+    config_sha256: "06f05b6124a91499b672d781f9700a84b92ecf6e96a2c40ef56c30fdfaf4aebb"
+    local_candidate: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80FreshwaterAudioReview03"
+  freshwater_audio03_package:
+    status: "Audio-only repack PASS; native listening pending"
+    pbo_sha256: "14ea52719f2a621ca48ce52038b2e30472eb201973650d91a91ef6260ca49015"
+    pbo_bytes: 140515109
+    entries: 988
+    unchanged_entries: 983
+    wrp_sha256: "a7959d95333bc7b4eb3969fe52a4918c5498ee557c447cfaef9a383fc9ef60e8"
+    local_build: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/Build01/@Zone80"
+  freshwater_audio03_runtime:
+    status: "Native QA03 smoke PASS, manual listening pending"
+    pid: 8844
+    pbo_sha256: "14ea52719f2a621ca48ce52038b2e30472eb201973650d91a91ef6260ca49015"
+    ready_local: "2026-12-03 13:20:21"
+    result: "Marsh dawn chorus id16; river solo id17; lake chorus id18; dry land kind0; noon marsh READY. No script errors observed."
+    local_mission: "D:/Zone80/Production/WorldGIS_20261130/WorldAssembly01/Zone80RiverBanksAudioQ3Review02/ManualAudioQA03/HydroAudio.zone80"
+  duckweed01_review:
+    status: "Owner selected A; three original visual-only MLOD/PAA source assets, native PAA alpha and config/material conversion PASS; conservative pilot plan ready, no real placement/PBO or in-game render"
+    variants_m: [2, 4, 8]
+    pilot_count: 32
+    max_triangles: 64
+    alpha_roundtrip_iou_min: 0.9998447
+    local_candidate: "Zone80DuckweedReview01 (WorldAssembly01)"
+  duckweed01_native_qa:
+    status: "Separate eight-entry PBO readback PASS; QA02 32/32 objects created and center GEOM rays clear; visual and boat acceptance pending"
+    pbo_sha256: "60c9f8bc2a87088fbfee73fa29b402aa90f86ba4098e6b32b56e8bf4472458e3"
+    bytes: 2114317
+    models: "MLOD preview only"
+    runtime: "QA02 PID6596; map/audio03 unchanged; left open for owner"
+    local_candidate: "Zone80DuckweedNativeQA01 (WorldAssembly01)"
+  duckweed_dense_review:
+    status: "Owner reports no visible change; captured QA02 frame visually confirms no obvious green patches. Dense diagnostic mission prepared, native launch blocked by low available RAM. Cause not isolated."
+    count: 49
+    nominal_opaque_coverage_in_pilot: 0.5273
+    initial_height_asl: 0.20
+    diagnostic_heights: [0.035, 0.20, 0.50]
+    local_candidate: "Zone80DuckweedDenseQA01 (WorldAssembly01)"
+  duckweed_opt15:
+    status: "23/23 real shore sections; 69/69 geometry and native roundtrip PASS; in-game A/B NOT RUN"
+    report: "tools/grm/reviews/duckweed01/shore-opt15/README.md"
+    optimizer_commit: "0d0eb30442b5ee87d992e3ea7afc6e22b42f6cf4"
+    triangles_v14: 14398
+    triangles_v15: [8077, 6415, 5891]
+    geometry_report_sha256: "f80bd2879b7496700270b1ddcc1fae326505adfbe6bc6e3fd3dade946c7b10a2"
+    native_report_sha256: "b566cb347624d1938e92b05e3691f0967fe189ba7a64fc585b4d5156337c4b98"
+    last_good_v14_shore_pbo_sha256: "f07c3c2edc3f8ecd8bb4d76ca4678aa15b58fa41c762d14381dadee66d9aba5d"
+  duckweed_qa16:
+    status: "Pack audit PASS; paired runtime 16/16 PASS; no measured FPS gain; visual and scale acceptance pending"
+    report: "tools/grm/reviews/duckweed01/qa16/README.md"
+    v15_pbo_sha256: "7b77da319f76a63d56cd656736ed1e560774c6f79892464fa21c0c18d7794f5d"
+    v15_pbo_bytes: 4445865
+    compare14_pbo_sha256: "3ba5f4d942264f7846547f413105e3853a2486eb13c632ead7f1c462ee207742"
+    compare14_exact_p3d: 23
+    free_ram_at_launch_gate_gib: 12.73
+    free_ram_last_check_gib: 10.217
+    minimum_ram_gib: 13
+    runtime_samples: 16
+    runtime_objects_per_variant: 23
+    runtime_water_samples: 394
+    runtime_dry_samples: 0
+    runtime_mean_fps_v14: 56.741
+    runtime_mean_fps_v15: 56.401
+    runtime_rpt_sha256: "884adb13e576963061fdd85b034426992078f95059a8d82a55aef71576b6123d"
+    runtime_cleanup: "PASS exit 0"
+  next: "D12-DW-QA17: bounded larger wetland A/B and actual LOD transition/visual checks. Keep v14 last-good and v15 candidate; no production placement or promotion."
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."

@@ -1,0 +1,20 @@
+{
+  "status": "PASS_INDEPENDENT_NATIVE_CENTER_AND_ROUTE_QA",
+  "water_sha256": "1b395ec488e8840f1ddbf9effbea922a3877822acb7d96463fae60c4857d2e19",
+  "native_center_mismatch": 0,
+  "edge_floor_m": 0.25,
+  "routes": {
+    "curved": {
+      "before_min_m": 1.8071428494793444,
+      "after_min_m": 1.8071428494793444,
+      "samples": 139
+    },
+    "straight": {
+      "before_min_m": 2.849999964237213,
+      "after_min_m": 2.849999964237213,
+      "samples": 101
+    }
+  },
+  "repeat_sha256": "428270115071e37590804a4026326d6ec99043c9e4ec53b478a6de426f4da859",
+  "physical_boat_test": "NOT RUN for review14; only geometric depth"
+}

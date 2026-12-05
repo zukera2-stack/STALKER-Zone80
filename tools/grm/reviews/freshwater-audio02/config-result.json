@@ -1,0 +1,8 @@
+{
+  "status": "CFGCONVERT_READBACK_PASS",
+  "config_sha256": "8b443cc00d0e900a0819976a2b29cdeb9c8794c18f2797969f2f3e2d8f175314",
+  "runtime": "NOT RUN",
+  "retained_stock_sets": 15,
+  "global_frog_loop_removed": true,
+  "local_frog_postinit": true
+}

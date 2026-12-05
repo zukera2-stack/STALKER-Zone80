@@ -1,0 +1,18 @@
+{
+  "route": [
+    [
+      40912.5,
+      41832.5
+    ],
+    [
+      41412.5,
+      41832.5
+    ]
+  ],
+  "length": 500.0,
+  "min_depth": 2.8499999046325684,
+  "clearance_5m_layers": 10,
+  "original_failure_local_depth": [
+    2.0
+  ]
+}

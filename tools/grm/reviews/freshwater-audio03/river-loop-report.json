@@ -1,0 +1,94 @@
+{
+  "status": "VORBIS_LOOP_DECODE_PASS",
+  "source_sha256": "6cab6c85a0b9159aa9e98f30bef16e5f8976a3154d8cec4e00925aac21289f0b",
+  "output_sha256": "236a78221fce48323382b9aef1a5bc22d83e9d1b4ba888d840e095e5c84e5d8a",
+  "duration_s": 16.356190476190477,
+  "source_duration_s": 18.856190476190477,
+  "channels": 2,
+  "sample_rate": 44100,
+  "crossfade_s": 2.5,
+  "peak": 0.7956241369247437,
+  "rms": 0.08287292838117274,
+  "seam_delta": 0.0007052794098854065,
+  "internal_step_p999": 0.274812787771225,
+  "original_seam_delta": 0.0005632416578009725,
+  "gain": 1.0,
+  "config_gain_old": 0.32,
+  "config_gain_new": 0.12,
+  "config_gain_delta_db": -8.519374645445623,
+  "cut_sample": 600669,
+  "trials": [
+    {
+      "cut": 0,
+      "seam_delta": 0.08479532599449158,
+      "internal_step_p99": 0.1662021279335022,
+      "edge_rms_ratio": 1.133096420029914,
+      "score": 0.08751910264105327
+    },
+    {
+      "cut": 172933,
+      "seam_delta": 0.00021047890186309814,
+      "internal_step_p99": 0.16600820422172546,
+      "edge_rms_ratio": 1.123917234334244,
+      "score": 0.002697550044701149
+    },
+    {
+      "cut": 600669,
+      "seam_delta": 0.0007052794098854065,
+      "internal_step_p99": 0.16624298691749573,
+      "edge_rms_ratio": 1.0650309165783565,
+      "score": 0.002062791357871109
+    },
+    {
+      "cut": 642198,
+      "seam_delta": 0.0019192397594451904,
+      "internal_step_p99": 0.16612884402275085,
+      "edge_rms_ratio": 1.1759277336815555,
+      "score": 0.00536236699602553
+    },
+    {
+      "cut": 704301,
+      "seam_delta": 0.0036641338374465704,
+      "internal_step_p99": 0.16610218584537506,
+      "edge_rms_ratio": 1.0454747916261429,
+      "score": 0.004452297018531327
+    },
+    {
+      "cut": 475701,
+      "seam_delta": 0.002356119453907013,
+      "internal_step_p99": 0.16580814123153687,
+      "edge_rms_ratio": 1.0333827390541122,
+      "score": 0.002967683612555644
+    },
+    {
+      "cut": 419186,
+      "seam_delta": 0.0040315985679626465,
+      "internal_step_p99": 0.16605930030345917,
+      "edge_rms_ratio": 1.1331778084625699,
+      "score": 0.0063080679520185826
+    },
+    {
+      "cut": 626196,
+      "seam_delta": 0.0013855397701263428,
+      "internal_step_p99": 0.16650159657001495,
+      "edge_rms_ratio": 1.154173336722442,
+      "score": 0.004156856070815732
+    },
+    {
+      "cut": 407375,
+      "seam_delta": 0.004503845237195492,
+      "internal_step_p99": 0.16634714603424072,
+      "edge_rms_ratio": 1.0413657731699204,
+      "score": 0.005145990457283815
+    },
+    {
+      "cut": 430616,
+      "seam_delta": 0.003178786486387253,
+      "internal_step_p99": 0.1659765988588333,
+      "edge_rms_ratio": 1.0650990710751953,
+      "score": 0.004274854073811056
+    }
+  ],
+  "edge_rms_ratio": 1.0650309165783565,
+  "audible_acceptance": "NOT RUN"
+}

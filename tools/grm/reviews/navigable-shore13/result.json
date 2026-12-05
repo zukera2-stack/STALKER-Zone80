@@ -1,0 +1,73 @@
+{
+  "status": "MASK_TARGET_NAVIGABLE_DEPTH_REVIEW",
+  "candidate_sha256": "48e92b3dd9c1503743883208e1429b15f03a9e004efb7fcc9cffdc140fb08f0e",
+  "negative_nodes": 296206,
+  "changed_nodes": 240709,
+  "max_raise": 1.2000001668930054,
+  "outside_new_water": "10m exact; 5m no new wet outside pixel footprint constrained; not exact vector boundary",
+  "native_10m_exact": true,
+  "wetland_nodes_preserved": true,
+  "wetland_samples_preserved": true,
+  "metrics_before": [
+    {
+      "diagonal": 0,
+      "crossings": 305998,
+      "turns_over45": 70966,
+      "turns_over90": 17210,
+      "angle_squared": 576738328.6366451
+    },
+    {
+      "diagonal": 1,
+      "crossings": 293622,
+      "turns_over45": 58484,
+      "turns_over90": 14172,
+      "angle_squared": 487160105.19589615
+    }
+  ],
+  "metrics_after": [
+    {
+      "diagonal": 0,
+      "crossings": 305998,
+      "turns_over45": 50874,
+      "turns_over90": 10846,
+      "angle_squared": 403124458.6917925
+    },
+    {
+      "diagonal": 1,
+      "crossings": 293622,
+      "turns_over45": 43967,
+      "turns_over90": 9437,
+      "angle_squared": 354679864.6363979
+    }
+  ],
+  "coverage": {
+    "river": {
+      "total": 437262,
+      "before": 427118,
+      "after": 427118,
+      "loss_pp": 0.0
+    },
+    "lake": {
+      "total": 754341,
+      "before": 669820,
+      "after": 669820,
+      "loss_pp": 0.0
+    },
+    "wetland": {
+      "total": 407301,
+      "before": 37249,
+      "after": 37249,
+      "loss_pp": 0.0
+    },
+    "permanent": {
+      "total": 1191603,
+      "before": 1096938,
+      "after": 1096938,
+      "loss_pp": 0.0
+    }
+  },
+  "elapsed": 86.29699999999866,
+  "source_sha256": "74000fa2f78b9f00c0d00fba612316ce8d5817aef7bf3731aa2944792aaebc57",
+  "depth_changed_nodes": 137785,
+  "max_lower": 4.299488067626953
+}

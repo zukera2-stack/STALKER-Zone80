@@ -1,0 +1,31 @@
+{
+  "status": "CONFIG_CONVERT_READBACK_PASS",
+  "retained_soundsets": [
+    "Meadows_Low_SoundSet",
+    "Meadows_High_SoundSet",
+    "Forest_Low_SoundSet",
+    "Forest_High_SoundSet",
+    "Forest_Rattles_SoundSet",
+    "Greek_Crickets_Day_SoundSet",
+    "Greek_Crickets_Night_SoundSet",
+    "Birds_Forest_Day_SoundSet",
+    "Birds_Meadows_Day_SoundSet",
+    "Wind_Low_SoundSet",
+    "Wind_High_SoundSet",
+    "Stratis_RainMeadows_Low_SoundSet",
+    "Stratis_RainMeadows_Medium_SoundSet",
+    "Stratis_RainMeadows_High_SoundSet",
+    "Stratis_RainHouses_SoundSet"
+  ],
+  "removed": [
+    "Sea_SoundSet",
+    "Coast_SoundSet"
+  ],
+  "added": [
+    "Z80_Freshwater_River_Set",
+    "Z80_Freshwater_Frogs_Set"
+  ],
+  "config_bin_sha256": "b53b1569e8a9113ab0c0647424b39ccf7d4ec6b3e44ecbd2f8195d93ab96be4f",
+  "geometry_changed": false,
+  "runtime": "NOT RUN"
+}
