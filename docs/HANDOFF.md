@@ -1,8 +1,9 @@
 # Agent handoff — один Issue → один результат → один аудит
 
-**Старт:** [AGENT_START](../AGENT_START.md) → [PROJECT_DECISIONS](PROJECT_DECISIONS.md) → [AGENTS](../AGENTS.md) → [PROJECT_STATE](PROJECT_STATE.yaml)/current_package → точный active_assignment_url → [GO_NOGO](GO_NOGO.md). Исполнитель и узкие допуски из точного поручения. D12 — Cursor-only; общий D10 не даёт разрешения на Desktop Commander для D12. Исторический S04_03/v04 — не задание. Начинать с актуального main, отдельная короткая ветка; Issue #35 — эпик; TASK_CURSOR_001 исторический.
+**Старт:** [AGENT_START](../AGENT_START.md) → [PROJECT_DECISIONS](PROJECT_DECISIONS.md) → [AGENTS](../AGENTS.md) → [PROJECT_STATE](PROJECT_STATE.yaml)/current_package → точный active_assignment_url в Issue #42 → [GO_NOGO](GO_NOGO.md). Исполнитель и узкие допуски из точного поручения. D12 — Cursor-only; общий D10 не даёт разрешения на Desktop Commander для D12. Исторический S04_03/v04 — не задание. Начинать с актуального main, отдельная короткая ветка; Issue #35 — эпик; TASK_CURSOR_001 исторический.
 
 Владелец разрешает действия и переход стадий; ChatGPT готовит код, анализ и проверяет доказательства; локальный исполнитель использует только разрешённый канал. Не предполагать доступ к локальным данным.
+
 ## Cold-start acceptance (без предыдущего чата)
 
 Новый агент получает только ссылку на репозиторий и AGENT_START. Не передавать ему ожидаемый ответ, старый чат или готовый план. Он самостоятельно читает цепочку, сверяет actual main/HEAD и точный current_package.active_assignment_url, проверяет более поздние явные указания владельца, извлекает current_package.next, допуск, критерии, последний подтверждённый checkpoint и точные пути/хеши входов. Выполняет только безопасный read-only preflight, проверяет существование builder/receipt, не запускает генерацию или native UI ради теста.
