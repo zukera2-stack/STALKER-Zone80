@@ -1,0 +1,31 @@
+{
+  "tests": [
+    "owner",
+    "no contact",
+    "unknown baseline",
+    "estimated baseline",
+    "unfitted drag",
+    "stale",
+    "oversized dt",
+    "zero mass",
+    "nan",
+    "bad normal",
+    "nonzero drag",
+    "one receipt",
+    "single baseline subtraction",
+    "zero tangent speed",
+    "old owner epoch",
+    "new epoch valid",
+    "random slope energy",
+    "tangent only",
+    "analytic discrete work",
+    "configured acceleration bound"
+  ],
+  "passed": 20,
+  "random_cases": 5000,
+  "max_ke_gain_j": 0.0,
+  "max_normal_impulse_ns": 1.5234036254696548e-11,
+  "max_work_error_j": 1.4724719221703708e-09,
+  "max_accel_m_s2": 1.0000000000000002,
+  "scope": "offline planning only; no native baseline/calibration or CarX application"
+}
