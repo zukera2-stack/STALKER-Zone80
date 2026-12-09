@@ -1,0 +1,252 @@
+[
+  {
+    "tolerance": 0.001,
+    "quad_segs": 4,
+    "stages": [
+      {
+        "stage": "circle",
+        "dirty": 16,
+        "unchanged": 40,
+        "seams": 96,
+        "mismatch": [],
+        "triangles": 31882,
+        "max_tile": 3952,
+        "rms_mm": 0.8682180421627588,
+        "max_mm": 147.54923583955096,
+        "water_hd_mm": 1.8845276388634262,
+        "water_delta_pct": 0.23269590277170635,
+        "seconds": 11.819,
+        "pass": false
+      },
+      {
+        "stage": "eight_half",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "N"
+          ]
+        ],
+        "triangles": 55290,
+        "max_tile": 4616,
+        "rms_mm": 0.8930742797730657,
+        "max_mm": 147.54923583955096,
+        "water_hd_mm": 3.982825630127447,
+        "water_delta_pct": 0.22910764139061443,
+        "seconds": 16.888,
+        "pass": false
+      },
+      {
+        "stage": "final",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "E"
+          ]
+        ],
+        "triangles": 78634,
+        "max_tile": 4616,
+        "rms_mm": 1.3327519610609755,
+        "max_mm": 149.9931156891889,
+        "water_hd_mm": 6.65279640452012,
+        "water_delta_pct": 0.22855331068251794,
+        "seconds": 20.532,
+        "pass": false
+      }
+    ]
+  },
+  {
+    "tolerance": 0.002,
+    "quad_segs": 3,
+    "stages": [
+      {
+        "stage": "circle",
+        "dirty": 16,
+        "unchanged": 40,
+        "seams": 96,
+        "mismatch": [],
+        "triangles": 23550,
+        "max_tile": 2940,
+        "rms_mm": 1.6031903698268564,
+        "max_mm": 147.5461434817996,
+        "water_hd_mm": 3.4109491046835116,
+        "water_delta_pct": 0.6239505588177942,
+        "seconds": 8.514,
+        "pass": false
+      },
+      {
+        "stage": "eight_half",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "N"
+          ]
+        ],
+        "triangles": 41726,
+        "max_tile": 3394,
+        "rms_mm": 1.7926545148382085,
+        "max_mm": 147.5461434817996,
+        "water_hd_mm": 12.794068938379123,
+        "water_delta_pct": 0.5800013518385284,
+        "seconds": 14.512,
+        "pass": false
+      },
+      {
+        "stage": "final",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "E"
+          ]
+        ],
+        "triangles": 59804,
+        "max_tile": 3394,
+        "rms_mm": 2.033857591409328,
+        "max_mm": 149.99311568918895,
+        "water_hd_mm": 378.7115399614856,
+        "water_delta_pct": 0.5621195878513136,
+        "seconds": 16.975,
+        "pass": false
+      }
+    ]
+  },
+  {
+    "tolerance": 0.003,
+    "quad_segs": 2,
+    "stages": [
+      {
+        "stage": "circle",
+        "dirty": 16,
+        "unchanged": 40,
+        "seams": 96,
+        "mismatch": [
+          [
+            4,
+            3,
+            "N"
+          ],
+          [
+            2,
+            2,
+            "E"
+          ]
+        ],
+        "triangles": 17840,
+        "max_tile": 2212,
+        "rms_mm": 2.6575955072391984,
+        "max_mm": 147.55494178209773,
+        "water_hd_mm": 7.438443351210797,
+        "water_delta_pct": 1.1648183581688192,
+        "seconds": 7.184,
+        "pass": false
+      },
+      {
+        "stage": "eight_half",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            2,
+            2,
+            "E"
+          ],
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "N"
+          ]
+        ],
+        "triangles": 31996,
+        "max_tile": 2720,
+        "rms_mm": 2.7188912530523006,
+        "max_mm": 147.55494178209773,
+        "water_hd_mm": 20.55494587684415,
+        "water_delta_pct": 1.0727580687564466,
+        "seconds": 11.774,
+        "pass": false
+      },
+      {
+        "stage": "final",
+        "dirty": 18,
+        "unchanged": 38,
+        "seams": 96,
+        "mismatch": [
+          [
+            2,
+            2,
+            "E"
+          ],
+          [
+            3,
+            3,
+            "E"
+          ],
+          [
+            3,
+            2,
+            "E"
+          ]
+        ],
+        "triangles": 46360,
+        "max_tile": 2720,
+        "rms_mm": 2.978259190831719,
+        "max_mm": 149.99488288680982,
+        "water_hd_mm": 378.7115399614856,
+        "water_delta_pct": 1.0269987664619555,
+        "seconds": 14.701,
+        "pass": false
+      }
+    ]
+  }
+]
