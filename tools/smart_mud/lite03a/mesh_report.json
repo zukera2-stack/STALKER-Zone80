@@ -1,0 +1,50 @@
+[
+  {
+    "name": "near",
+    "slices": 41,
+    "profile_points": 29,
+    "points": 1305,
+    "triangles": 2356,
+    "water_triangles": 160,
+    "lods": [
+      "Visual"
+    ],
+    "max_sample_z_error_m": 0.0070545167493681615,
+    "rms_sample_z_error_m": 0.0021349545313776508,
+    "samples": 1353,
+    "reduction_pct": 17.2752808988764,
+    "sha256": "ef637cd7b2ba99ea88e417628b567e0052052978fff279d561b9c8a1af8690ce"
+  },
+  {
+    "name": "medium",
+    "slices": 39,
+    "profile_points": 21,
+    "points": 903,
+    "triangles": 1604,
+    "water_triangles": 152,
+    "lods": [
+      "Visual"
+    ],
+    "max_sample_z_error_m": 0.012891315797950609,
+    "rms_sample_z_error_m": 0.004359082416205474,
+    "samples": 1353,
+    "reduction_pct": 43.67977528089888,
+    "sha256": "4a6f96d72b251d63c37cf62454af294807c7afba16adc9bf65c655f3154ec8c4"
+  },
+  {
+    "name": "far",
+    "slices": 24,
+    "profile_points": 21,
+    "points": 588,
+    "triangles": 1004,
+    "water_triangles": 92,
+    "lods": [
+      "Visual"
+    ],
+    "max_sample_z_error_m": 0.034969763844888174,
+    "rms_sample_z_error_m": 0.007128807365127709,
+    "samples": 1353,
+    "reduction_pct": 64.74719101123596,
+    "sha256": "5fcb838ebc40ec6cb37c4c03b80c2cf4127dac4fc69b1989d00bc5694472dc37"
+  }
+]
