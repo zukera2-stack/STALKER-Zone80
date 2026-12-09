@@ -1,0 +1,337 @@
+{
+  "candidates": [
+    {
+      "step": 4,
+      "error": "('float32 degenerate', 4, 0, 2, [(-8.19999623298645, 0.0, 0.003000000026077032, 0.0, 0.0, 1.0), (-8.0, 0.0, 0.003000000026077032, 0.0, 0.0, 1.0), (-8.0, 0.0, 0.003000000026077032, 0.0, 0.0, 1.0)])"
+    },
+    {
+      "step": 6,
+      "tiles": 16,
+      "triangles": 30632,
+      "max_tile_triangles": 3616,
+      "paired_internal_edges": 1572,
+      "bad_edges": 0,
+      "gap_m2": 0.0,
+      "overlap_m2": -7.105427357601002e-15,
+      "max_seam_z_m": 0,
+      "max_seam_xy_m": 0,
+      "max_normal_delta": 5.551130857269262e-17
+    },
+    {
+      "step": 8,
+      "tiles": 9,
+      "triangles": 30822,
+      "max_tile_triangles": 6241,
+      "paired_internal_edges": 1554,
+      "bad_edges": 0,
+      "gap_m2": 0.0,
+      "overlap_m2": -1.4210854715202004e-14,
+      "max_seam_z_m": 0,
+      "max_seam_xy_m": 0,
+      "max_normal_delta": 4.515703318697475e-28
+    }
+  ],
+  "selected_step": 6,
+  "models": [
+    {
+      "name": "tile_0_0",
+      "center": [
+        -9.0,
+        -9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 202,
+      "vertices": 179,
+      "size": 31030,
+      "sha256": "d78a9acc654b3f7293947e3fded8c6f966e538e88a3262f2bd0ee103f1e6c76c"
+    },
+    {
+      "name": "tile_0_1",
+      "center": [
+        -9.0,
+        -3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 3613,
+      "vertices": 1919,
+      "size": 517412,
+      "sha256": "e064429221558711189215c4a0a70d33efe775eb3db1ca1da99a27e81f980853"
+    },
+    {
+      "name": "tile_0_2",
+      "center": [
+        -9.0,
+        3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 3614,
+      "vertices": 1920,
+      "size": 517540,
+      "sha256": "2ad4d2b319a924aba892a8c9aec088187450ac6be01b3fb170159135a1814a60"
+    },
+    {
+      "name": "tile_0_3",
+      "center": [
+        -9.0,
+        9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 203,
+      "vertices": 180,
+      "size": 31182,
+      "sha256": "7329f5eb522ff4a1555cb89704b6b39648e376b258a0da5a18a498a5385f4e66"
+    },
+    {
+      "name": "tile_1_0",
+      "center": [
+        -3.0,
+        -9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 1181,
+      "vertices": 674,
+      "size": 171061,
+      "sha256": "a0d8535960ef855c7c37596150343ef39015397f166a08916e6f3a26919f2efa"
+    },
+    {
+      "name": "tile_1_1",
+      "center": [
+        -3.0,
+        -3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 2662,
+      "vertices": 1456,
+      "size": 383407,
+      "sha256": "54fdbf309999b4aa922b34205238433fd8e20a608fc53c43b7b823e990d45d0b"
+    },
+    {
+      "name": "tile_1_2",
+      "center": [
+        -3.0,
+        3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 2661,
+      "vertices": 1455,
+      "size": 383219,
+      "sha256": "a328f818eba1242be13938796a96a30f4785a4610233348e69a047750a2b3fdf"
+    },
+    {
+      "name": "tile_1_3",
+      "center": [
+        -3.0,
+        9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 1180,
+      "vertices": 673,
+      "size": 170909,
+      "sha256": "4e59f507375e54ad3827a7a3640c0a1db3b009142537e2a298a8de282948e1fc"
+    },
+    {
+      "name": "tile_2_0",
+      "center": [
+        3.0,
+        -9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 1179,
+      "vertices": 672,
+      "size": 170757,
+      "sha256": "be96653eeb542d6817092840040a6bea159a521af5d9baf0f9f605cd56311a84"
+    },
+    {
+      "name": "tile_2_1",
+      "center": [
+        3.0,
+        -3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 2661,
+      "vertices": 1455,
+      "size": 383279,
+      "sha256": "11eab060f7b0823b8fff9d6e82df7852c31f18545ab110d0a28dd95e56cc0e70"
+    },
+    {
+      "name": "tile_2_2",
+      "center": [
+        3.0,
+        3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 2662,
+      "vertices": 1456,
+      "size": 383383,
+      "sha256": "d60d39a934ca2a6192aff0f3ddfd29b06133e39cef450bb174bc367494213e66"
+    },
+    {
+      "name": "tile_2_3",
+      "center": [
+        3.0,
+        9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 1180,
+      "vertices": 673,
+      "size": 170909,
+      "sha256": "d4ceff606ddb29d3bb2bc470c8a981b68e3ba70534ac7479e918c4b8e8804abc"
+    },
+    {
+      "name": "tile_3_0",
+      "center": [
+        9.0,
+        -9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 201,
+      "vertices": 178,
+      "size": 30878,
+      "sha256": "70c1b5061122f573889e234e2873ff825a54cfa391357486726ec9de8e76440c"
+    },
+    {
+      "name": "tile_3_1",
+      "center": [
+        9.0,
+        -3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 3615,
+      "vertices": 1921,
+      "size": 517896,
+      "sha256": "dc3d381025ec8ca12484400e71befdd8ef7802aa170674a879935c934d20fa28"
+    },
+    {
+      "name": "tile_3_2",
+      "center": [
+        9.0,
+        3.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 3616,
+      "vertices": 1922,
+      "size": 518024,
+      "sha256": "82ebec3ceab34230b9346fb8694f7836b827a449438966658881df0be5a41a26"
+    },
+    {
+      "name": "tile_3_3",
+      "center": [
+        9.0,
+        9.0
+      ],
+      "origin": [
+        4000,
+        4005
+      ],
+      "faces": 202,
+      "vertices": 179,
+      "size": 31030,
+      "sha256": "37004067ac819e391760870e674a14daf77195a8adb98ba8244f0c8833e717c8"
+    },
+    {
+      "name": "cross90",
+      "center": [
+        0,
+        0
+      ],
+      "origin": [
+        3990,
+        3982
+      ],
+      "faces": 322,
+      "vertices": 164,
+      "size": 46552,
+      "sha256": "b094877e7c12176abb609ea955a9932d4f56008cd69bcadea22deabd0359a6e6"
+    },
+    {
+      "name": "oblique",
+      "center": [
+        0,
+        0
+      ],
+      "origin": [
+        3998,
+        3982
+      ],
+      "faces": 322,
+      "vertices": 164,
+      "size": 46552,
+      "sha256": "1d592e98086bd8c4cbdb3e1c7569f97fc9b30112290e3916f5a56a9f8b6a5652"
+    },
+    {
+      "name": "rev_single",
+      "center": [
+        0,
+        0
+      ],
+      "origin": [
+        3982,
+        3982
+      ],
+      "faces": 262,
+      "vertices": 134,
+      "size": 37942,
+      "sha256": "0eb612ec346ab6076c6c869d50b4c3eda5efe4e0324a5b02a7cc72b0a79c638e"
+    },
+    {
+      "name": "rev_cross",
+      "center": [
+        0,
+        0
+      ],
+      "origin": [
+        3982,
+        3982
+      ],
+      "faces": 322,
+      "vertices": 164,
+      "size": 46552,
+      "sha256": "e42590e55052ece9118d8fc6212a5d588fc7c0eb715ed43cb57753079906c0ac"
+    }
+  ]
+}

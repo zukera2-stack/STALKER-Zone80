@@ -1,0 +1,25 @@
+{
+  "points": 1641,
+  "triangles": 2848,
+  "top_triangles": 2560,
+  "water_faces": 160,
+  "lods": [
+    "Visual"
+  ],
+  "slices": 41,
+  "longitudinal_step_m": 0.2,
+  "water_z_m": 0.003,
+  "z_range_m": [
+    0,
+    0.32303531649393685
+  ],
+  "peak_berm_above_layer_range_m": [
+    0.15,
+    0.17303531649393686
+  ],
+  "floor_width_range_m": [
+    0.19191911441679643,
+    0.20824424515008377
+  ],
+  "sha256": "25368e65760c5620fea15d662477770fcdfd21e5a19aa3fc89799ee9621f43a4"
+}

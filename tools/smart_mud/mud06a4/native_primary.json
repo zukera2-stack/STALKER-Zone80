@@ -1,0 +1,129 @@
+{
+  "run": 48298423598,
+  "job": 148283893718,
+  "cases": [
+    {
+      "profile": "firm",
+      "slip": 0.3,
+      "dx": 0.04,
+      "dt": 0.002,
+      "phases": [
+        {
+          "name": "forward1",
+          "mean_fz": 1991.296824868721,
+          "mean_fx": 1031.2519781780334,
+          "mean_ty": -659.3720363167332,
+          "mean_z": 0.04914737964192998,
+          "mean_horiz_loss": 409.869189747284,
+          "track_mean_plastic": 0.04815492806079432,
+          "positive_horizontal_j": 0,
+          "total_work_j": -1160.7421678768098
+        },
+        {
+          "name": "reverse",
+          "mean_fz": 2082.417322636365,
+          "mean_fx": -1217.6372388040993,
+          "mean_ty": 732.8150595871367,
+          "mean_z": 0.06083053267031484,
+          "mean_horiz_loss": 412.6091496734739,
+          "track_mean_plastic": 0.061971217272616244,
+          "positive_horizontal_j": 0.08431120881791253,
+          "total_work_j": -1096.4593109771984
+        },
+        {
+          "name": "forward2",
+          "mean_fz": 2103.6005292746727,
+          "mean_fx": 1268.3056209286076,
+          "mean_ty": -736.7630051265191,
+          "mean_z": 0.07020823750096414,
+          "mean_horiz_loss": 388.36691544020556,
+          "track_mean_plastic": 0.0710706662006144,
+          "positive_horizontal_j": 0.1461162007734506,
+          "total_work_j": -1012.7446037150345
+        }
+      ]
+    },
+    {
+      "profile": "wet",
+      "slip": 0.3,
+      "dx": 0.04,
+      "dt": 0.002,
+      "phases": [
+        {
+          "name": "forward1",
+          "mean_fz": 1902.5591747468009,
+          "mean_fx": 469.26646980966274,
+          "mean_ty": -450.8674908951598,
+          "mean_z": 0.12397138286387133,
+          "mean_horiz_loss": 421.7934039106519,
+          "track_mean_plastic": 0.11818108219619738,
+          "positive_horizontal_j": 0,
+          "total_work_j": -1172.3970167005195
+        },
+        {
+          "name": "reverse",
+          "mean_fz": 2105.8276878401084,
+          "mean_fx": -724.9808433480669,
+          "mean_ty": 578.1964667630456,
+          "mean_z": 0.15234153015642277,
+          "mean_horiz_loss": 466.9979821415113,
+          "track_mean_plastic": 0.1540751285059728,
+          "positive_horizontal_j": 0.5095925541919073,
+          "total_work_j": -1131.6437876373986
+        },
+        {
+          "name": "forward2",
+          "mean_fz": 2133.657624001332,
+          "mean_fx": 800.4004434965295,
+          "mean_ty": -587.2645263437947,
+          "mean_z": 0.1752221602538276,
+          "mean_horiz_loss": 435.8923949984023,
+          "track_mean_plastic": 0.17595365716532815,
+          "positive_horizontal_j": 0.4708524052314298,
+          "total_work_j": -1017.3683632038088
+        }
+      ]
+    },
+    {
+      "profile": "wet",
+      "slip": 0.0,
+      "dx": 0.04,
+      "dt": 0.002,
+      "phases": [
+        {
+          "name": "forward1",
+          "mean_fz": 1910.3155169539762,
+          "mean_fx": -403.04081832488686,
+          "mean_ty": -29.348932182397085,
+          "mean_z": 0.12176879465438958,
+          "mean_horiz_loss": 277.04320961380864,
+          "track_mean_plastic": 0.1163842603370321,
+          "positive_horizontal_j": 0,
+          "total_work_j": -781.9343497933654
+        },
+        {
+          "name": "reverse",
+          "mean_fz": 2113.7408765305995,
+          "mean_fx": 341.54947566598395,
+          "mean_ty": 58.613947605792106,
+          "mean_z": 0.1497152322422635,
+          "mean_horiz_loss": 275.2664225265409,
+          "track_mean_plastic": 0.15162937868373905,
+          "positive_horizontal_j": 0.7015237186845464,
+          "total_work_j": -629.8728415337607
+        },
+        {
+          "name": "forward2",
+          "mean_fz": 2144.824291919344,
+          "mean_fx": -506.01335220770574,
+          "mean_ty": 50.67146472489367,
+          "mean_z": 0.1723457253879434,
+          "mean_horiz_loss": 242.80225365475104,
+          "track_mean_plastic": 0.17323913459929274,
+          "positive_horizontal_j": 1.2719222530860628,
+          "total_work_j": -519.4202440571936
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+    {
+        "revision":  1,
+        "upto":  264,
+        "dirty":  5,
+        "seam_pairs":  82,
+        "max_triangles":  4928,
+        "seconds":  1.9552732999945874,
+        "recovery":  null
+    },
+    {
+        "revision":  2,
+        "upto":  500,
+        "dirty":  5,
+        "seam_pairs":  82,
+        "max_triangles":  5414,
+        "seconds":  2.972075700003188,
+        "recovery":  null
+    },
+    {
+        "revision":  3,
+        "upto":  820,
+        "dirty":  5,
+        "seam_pairs":  82,
+        "max_triangles":  6154,
+        "seconds":  3.028662100005022,
+        "recovery":  null
+    },
+    {
+        "revision":  4,
+        "upto":  1204,
+        "dirty":  5,
+        "seam_pairs":  82,
+        "max_triangles":  6522,
+        "seconds":  4.181734199999482,
+        "recovery":  null
+    },
+    {
+        "revision":  5,
+        "upto":  1684,
+        "dirty":  5,
+        "seam_pairs":  82,
+        "max_triangles":  6176,
+        "seconds":  3.816781900000933,
+        "recovery":  null
+    },
+    {
+        "revision":  6,
+        "upto":  2136,
+        "dirty":  9,
+        "seam_pairs":  82,
+        "max_triangles":  6312,
+        "seconds":  7.320931999995082,
+        "recovery":  null
+    },
+    {
+        "revision":  7,
+        "upto":  2964,
+        "dirty":  11,
+        "seam_pairs":  82,
+        "max_triangles":  7754,
+        "seconds":  8.7514239000011,
+        "recovery":  null
+    },
+    {
+        "revision":  8,
+        "upto":  6336,
+        "dirty":  32,
+        "seam_pairs":  82,
+        "max_triangles":  7754,
+        "seconds":  38.07273040000291,
+        "recovery":  "canonical full touched-domain rebuild"
+    }
+]

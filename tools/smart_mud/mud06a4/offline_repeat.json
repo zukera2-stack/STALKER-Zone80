@@ -1,0 +1,332 @@
+[
+  {
+    "profile": "firm",
+    "slip": 0.3,
+    "dx": 0.04,
+    "dt": 0.02,
+    "phases": [
+      {
+        "name": "settle",
+        "mean_fz": 2000.0000000190253,
+        "mean_fx": 0.0,
+        "mean_ty": 8.149072527885437e-14,
+        "mean_z": 0.0325855688349555,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.0,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -4.5813353111593076e-10,
+          "positive_total_j": 0.0,
+          "negative_total_j": 4.5813353111593076e-10
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward1",
+        "mean_fz": 2000.0000000132086,
+        "mean_fx": 1070.603819089096,
+        "mean_ty": -677.4360674932336,
+        "mean_z": 0.049132516591252666,
+        "mean_horiz_loss": 414.4379738359868,
+        "track_mean_plastic": 0.04870987879322269,
+        "min_horiz_loss": 45.19299591281103,
+        "work": {
+          "horizontal_rot_j": -1201.8522065759223,
+          "estimated_vertical_j": -32.98903726825571,
+          "positive_total_j": 0.0,
+          "negative_total_j": 1234.8412438441771
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "hold1",
+        "mean_fz": 2000.0000003756752,
+        "mean_fx": 0.0,
+        "mean_ty": -148.46044726397847,
+        "mean_z": 0.04929951786646346,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.04870987879322269,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -0.43886079452538523,
+          "positive_total_j": 0.0,
+          "negative_total_j": 0.43886079452538523
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "reverse",
+        "mean_fz": 2000.0000000082416,
+        "mean_fx": -856.3668911769018,
+        "mean_ty": 554.0936349904109,
+        "mean_z": 0.06354348717800007,
+        "mean_horiz_loss": 350.56593587889995,
+        "track_mean_plastic": 0.06497812365017495,
+        "min_horiz_loss": -49.33853641944859,
+        "work": {
+          "horizontal_rot_j": -971.9776031531957,
+          "estimated_vertical_j": -10.270765406468449,
+          "positive_total_j": 0.9867707283889717,
+          "negative_total_j": 983.2351392880536
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "hold2",
+        "mean_fz": 1999.9999999999811,
+        "mean_fx": 0.0,
+        "mean_ty": 178.1731167001772,
+        "mean_z": 0.05372056996337239,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.06497812365017495,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": 1.4286612125089946,
+          "positive_total_j": 1.4286612125089946,
+          "negative_total_j": 0.0
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward2",
+        "mean_fz": 1999.9999999982124,
+        "mean_fx": 777.145406977906,
+        "mean_ty": -477.15152648566726,
+        "mean_z": 0.07166629091067206,
+        "mean_horiz_loss": 278.0691371308974,
+        "track_mean_plastic": 0.07302441274209544,
+        "min_horiz_loss": -117.11214005213037,
+        "work": {
+          "horizontal_rot_j": -745.104389634965,
+          "estimated_vertical_j": -14.70272896047184,
+          "positive_total_j": 2.3422428010426075,
+          "negative_total_j": 762.1493613964799
+        },
+        "illustrative_safe_removed_j": 0.0
+      }
+    ]
+  },
+  {
+    "profile": "wet",
+    "slip": 0.3,
+    "dx": 0.04,
+    "dt": 0.02,
+    "phases": [
+      {
+        "name": "settle",
+        "mean_fz": 2000.0000000024465,
+        "mean_fx": 0.0,
+        "mean_ty": 6.98491930961609e-14,
+        "mean_z": 0.08440215255828787,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.0,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -1.3319900737956955e-10,
+          "positive_total_j": 0.0,
+          "negative_total_j": 1.3319900737956955e-10
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward1",
+        "mean_fz": 1999.9999999750837,
+        "mean_fx": 503.38898336635606,
+        "mean_ty": -486.7725562387726,
+        "mean_z": 0.12871143654625838,
+        "mean_horiz_loss": 457.33179771267163,
+        "track_mean_plastic": 0.12792240940310834,
+        "min_horiz_loss": 13.727558155316316,
+        "work": {
+          "horizontal_rot_j": -1287.059281454141,
+          "estimated_vertical_j": -88.73327979504307,
+          "positive_total_j": 0.0,
+          "negative_total_j": 1375.792561249185
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "hold1",
+        "mean_fz": 2000.000000000011,
+        "mean_fx": 0.0,
+        "mean_ty": -242.036240568398,
+        "mean_z": 0.12902322817642164,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.12792240940310834,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -0.5088714409329275,
+          "positive_total_j": 0.0,
+          "negative_total_j": 0.5088714409329275
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "reverse",
+        "mean_fz": 1999.9999999887116,
+        "mean_fx": -425.25640436008683,
+        "mean_ty": 403.8658816927542,
+        "mean_z": 0.15618490860182482,
+        "mean_horiz_loss": 374.8769328246445,
+        "track_mean_plastic": 0.15889585142802493,
+        "min_horiz_loss": -296.2723766570955,
+        "work": {
+          "horizontal_rot_j": -951.0229198812772,
+          "estimated_vertical_j": -22.124547480959727,
+          "positive_total_j": 5.92544753314191,
+          "negative_total_j": 979.0729148953792
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "hold2",
+        "mean_fz": 2000.0000000000814,
+        "mean_fx": 0.0,
+        "mean_ty": 280.509249820339,
+        "mean_z": 0.1393849895349023,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.15889585142802493,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": 1.4010247641196631,
+          "positive_total_j": 1.4010247641198297,
+          "negative_total_j": 1.6653345369378292e-13
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward2",
+        "mean_fz": 1999.9999999904549,
+        "mean_fx": 382.8964704569374,
+        "mean_ty": -383.8433645757137,
+        "mean_z": 0.1835335114487271,
+        "mean_horiz_loss": 369.05776646395094,
+        "track_mean_plastic": 0.18696368903484478,
+        "min_horiz_loss": -368.8842811728249,
+        "work": {
+          "horizontal_rot_j": -908.0001251268988,
+          "estimated_vertical_j": -39.63599679474227,
+          "positive_total_j": 7.3776856234564985,
+          "negative_total_j": 955.0138075450978
+        },
+        "illustrative_safe_removed_j": 0.0
+      }
+    ]
+  },
+  {
+    "profile": "wet",
+    "slip": 0.0,
+    "dx": 0.04,
+    "dt": 0.02,
+    "phases": [
+      {
+        "name": "settle",
+        "mean_fz": 2000.0000000024465,
+        "mean_fx": 0.0,
+        "mean_ty": 6.98491930961609e-14,
+        "mean_z": 0.08440215255828787,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.0,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -1.3319900737956955e-10,
+          "positive_total_j": 0.0,
+          "negative_total_j": 1.3319900737956955e-10
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward1",
+        "mean_fz": 1999.9999999750837,
+        "mean_fx": -447.5350640153365,
+        "mean_ty": -26.846665700244596,
+        "mean_z": 0.12871143654625838,
+        "mean_horiz_loss": 300.7370372494954,
+        "track_mean_plastic": 0.12792240940310834,
+        "min_horiz_loss": 0.6127596940778046,
+        "work": {
+          "horizontal_rot_j": -834.7063372297903,
+          "estimated_vertical_j": -88.73327979504307,
+          "positive_total_j": 0.0,
+          "negative_total_j": 923.4396170248339
+        },
+        "illustrative_safe_removed_j": 702.4908456002241
+      },
+      {
+        "name": "hold1",
+        "mean_fz": 2000.000000000011,
+        "mean_fx": 0.0,
+        "mean_ty": -242.036240568398,
+        "mean_z": 0.12902322817642164,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.12792240940310834,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": -0.5088714409329275,
+          "positive_total_j": 0.0,
+          "negative_total_j": 0.5088714409329275
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "reverse",
+        "mean_fz": 1999.9999999887116,
+        "mean_fx": 106.99155230858284,
+        "mean_ty": 142.87341754725847,
+        "mean_z": 0.15618490860182482,
+        "mean_horiz_loss": 235.64303244185984,
+        "track_mean_plastic": 0.15889585142802493,
+        "min_horiz_loss": -279.4220998074468,
+        "work": {
+          "horizontal_rot_j": -566.4682700078693,
+          "estimated_vertical_j": -22.124547480959727,
+          "positive_total_j": 5.588441996148936,
+          "negative_total_j": 594.181259484978
+        },
+        "illustrative_safe_removed_j": 171.68717473977838
+      },
+      {
+        "name": "hold2",
+        "mean_fz": 2000.0000000000814,
+        "mean_fx": 0.0,
+        "mean_ty": 280.509249820339,
+        "mean_z": 0.1393849895349023,
+        "mean_horiz_loss": 0.0,
+        "track_mean_plastic": 0.15889585142802493,
+        "min_horiz_loss": -0.0,
+        "work": {
+          "horizontal_rot_j": 0.0,
+          "estimated_vertical_j": 1.4010247641196631,
+          "positive_total_j": 1.4010247641198297,
+          "negative_total_j": 1.6653345369378292e-13
+        },
+        "illustrative_safe_removed_j": 0.0
+      },
+      {
+        "name": "forward2",
+        "mean_fz": 1999.9999999904549,
+        "mean_fx": -75.05030905849485,
+        "mean_ty": -158.83308724640065,
+        "mean_z": 0.1835335114487271,
+        "mean_horiz_loss": 235.62989013077768,
+        "track_mean_plastic": 0.18696368903484478,
+        "min_horiz_loss": -325.3131571153763,
+        "work": {
+          "horizontal_rot_j": -547.37485847883,
+          "estimated_vertical_j": -39.63599679474227,
+          "positive_total_j": 6.506263142307526,
+          "negative_total_j": 593.51711841588
+        },
+        "illustrative_safe_removed_j": 116.8965352734228
+      }
+    ]
+  }
+]

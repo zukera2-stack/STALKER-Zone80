@@ -1,0 +1,133 @@
+{
+  "tests": [
+    "moving convoy deterministic batch order",
+    "moving convoy each wheel load",
+    "convoy shared track",
+    "persistent history volume bounded",
+    "stationary spin dissipates",
+    "spin normal depth stable",
+    "reverse on existing rut finite",
+    "roundtrip preserves live shear contact",
+    "local convergence within 10 percent"
+  ],
+  "convoy": {
+    "follow": {
+      "id": "follow",
+      "z": 0.1593565782600495,
+      "fz": 1999.9999999998913,
+      "fx": 392.3007572509797,
+      "ty": -368.78825031063076,
+      "power_loss": 339.9292161339962,
+      "contact_cells": 40,
+      "status": "SOFT"
+    },
+    "lead": {
+      "id": "lead",
+      "z": 0.12876879245595552,
+      "fz": 1999.9999999999527,
+      "fx": 502.8987262332531,
+      "ty": -487.16579259427016,
+      "power_loss": 458.2394007071096,
+      "contact_cells": 72,
+      "status": "SOFT"
+    }
+  },
+  "convoy_ticks": 250,
+  "convergence": [
+    {
+      "profile": "firm",
+      "dx": 0.04,
+      "dt": 0.02,
+      "z": 0.04913251659125279,
+      "fx": 1070.603819089096,
+      "loss": 414.4379738359879
+    },
+    {
+      "profile": "firm",
+      "dx": 0.02,
+      "dt": 0.01,
+      "z": 0.049003061415842,
+      "fx": 1049.8742886243347,
+      "loss": 410.903558956787
+    },
+    {
+      "profile": "firm",
+      "dx": 0.04,
+      "dt": 0.01,
+      "z": 0.049767980223676525,
+      "fx": 1050.9973064969363,
+      "loss": 417.6176286315202
+    },
+    {
+      "profile": "wet",
+      "dx": 0.04,
+      "dt": 0.02,
+      "z": 0.12871143654625852,
+      "fx": 503.3889833663564,
+      "loss": 457.3317977126725
+    },
+    {
+      "profile": "wet",
+      "dx": 0.02,
+      "dt": 0.01,
+      "z": 0.12840436165478086,
+      "fx": 495.90557070732547,
+      "loss": 455.036117417472
+    },
+    {
+      "profile": "wet",
+      "dx": 0.04,
+      "dt": 0.01,
+      "z": 0.1294322782677291,
+      "fx": 494.2676046549285,
+      "loss": 460.3104472214192
+    }
+  ],
+  "pairs": [
+    {
+      "profile": "firm",
+      "dx": 0.02,
+      "dt": 0.01,
+      "errors_pct": {
+        "z": -0.26348167037272274,
+        "fx": -1.9362466390600686,
+        "loss": -0.8528211945654562
+      }
+    },
+    {
+      "profile": "firm",
+      "dx": 0.04,
+      "dt": 0.01,
+      "errors_pct": {
+        "z": 1.2933667487670775,
+        "fx": -1.8313508921387611,
+        "loss": 0.7672209103093852
+      }
+    },
+    {
+      "profile": "wet",
+      "dx": 0.02,
+      "dt": 0.01,
+      "errors_pct": {
+        "z": -0.2385762289020099,
+        "fx": -1.486606363330889,
+        "loss": -0.5019725955383469
+      }
+    },
+    {
+      "profile": "wet",
+      "dx": 0.04,
+      "dt": 0.01,
+      "errors_pct": {
+        "z": 0.5600448109453815,
+        "fx": -1.8119941065117717,
+        "loss": 0.6513103885722238
+      }
+    }
+  ],
+  "reverse_same_track": {
+    "mean_z": 0.063138163056989,
+    "mean_fx": -845.1374641213935,
+    "min_power": -20.955263330919024
+  }
+}

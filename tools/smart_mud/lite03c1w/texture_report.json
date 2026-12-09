@@ -1,0 +1,17 @@
+{
+  "original_sha256": "b09382b1faca72538e00090afe51e8ad190504f4972ecb5108ec29e4d7f38e1e",
+  "original_mean_BGR": [
+    66.500244140625,
+    68.500244140625,
+    58.5001220703125
+  ],
+  "new_mean_BGR": [
+    66.50149440765381,
+    68.50149440765381,
+    58.50137138366699
+  ],
+  "size": 1024,
+  "period_m": 12,
+  "macro_baked_into_base": true,
+  "normal_amplitude": 0.00018
+}

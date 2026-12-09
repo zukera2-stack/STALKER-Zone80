@@ -1,0 +1,153 @@
+{
+  "segments": 6564,
+  "unique_dirty_tiles": 32,
+  "selected_tolerance": 0.001,
+  "simplification": [
+    {
+      "tolerance_m": 0.001,
+      "water_area_m2": 116.01147154954882,
+      "water_symdiff_m2": 0.25612321765000096,
+      "water_boundary_hausdorff_mm": 12.652462210969139,
+      "seconds": 5.484,
+      "eligible": true
+    },
+    {
+      "tolerance_m": 0.003,
+      "water_area_m2": 116.01147154954882,
+      "water_symdiff_m2": 1.1477653350500419,
+      "water_boundary_hausdorff_mm": 21.021543711155157,
+      "seconds": 3.702,
+      "eligible": false
+    },
+    {
+      "tolerance_m": 0.005,
+      "water_area_m2": 116.01147154954882,
+      "water_symdiff_m2": 1.6032012700501252,
+      "water_boundary_hausdorff_mm": 44.766997889069856,
+      "seconds": 3.274,
+      "eligible": false
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "circle",
+      "samples": 2200,
+      "dirty_tiles": 16,
+      "domain_tiles": 56,
+      "triangles": 30696,
+      "max_tile_triangles": 3762,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 0,
+      "changed_outside_dirty": [],
+      "seconds": 6.084,
+      "eligible": true
+    },
+    {
+      "name": "eight_half",
+      "samples": 4382,
+      "dirty_tiles": 18,
+      "domain_tiles": 56,
+      "triangles": 53286,
+      "max_tile_triangles": 4338,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 32,
+      "changed_outside_dirty": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "seconds": 10.979,
+      "eligible": false
+    },
+    {
+      "name": "final",
+      "samples": 6564,
+      "dirty_tiles": 18,
+      "domain_tiles": 56,
+      "triangles": 75658,
+      "max_tile_triangles": 4350,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 25,
+      "changed_outside_dirty": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ]
+      ],
+      "seconds": 16.055,
+      "eligible": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "profile": {
+    "depth": 0.15,
+    "width": 0.32,
+    "floor": 0.2,
+    "wall": 0.06,
+    "berm_width": 0.26,
+    "berm_height": 0.15,
+    "water_offset": 0.003
+  },
+  "models": [
+    {
+      "model": "intact",
+      "points": 20,
+      "faces": 5,
+      "water_faces": 0,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "900f93d6231bd454e45c779da5c42d1bd501a97b9f4fc00a1f254509ac4051b6"
+    },
+    {
+      "model": "rut",
+      "points": 212,
+      "faces": 53,
+      "water_faces": 2,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "b2974e0f5f8310628bed99dddbd037fb764960a9c50cdb89aa1e0f9876f4dada"
+    }
+  ]
+}
