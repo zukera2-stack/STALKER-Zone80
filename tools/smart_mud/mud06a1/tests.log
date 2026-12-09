@@ -1,0 +1,12 @@
+test_circle_profile (test_reference.ReferenceTests.test_circle_profile) ... ok
+test_independent_adaptive_quadrature (test_reference.ReferenceTests.test_independent_adaptive_quadrature) ... ok
+test_load_monotonic (test_reference.ReferenceTests.test_load_monotonic) ... ok
+test_mesh_convergence_mean (test_reference.ReferenceTests.test_mesh_convergence_mean) ... ok
+test_root_balance (test_reference.ReferenceTests.test_root_balance) ... ok
+test_shallow_parabola_limit (test_reference.ReferenceTests.test_shallow_parabola_limit) ... ok
+test_shear_capacity_bounds_and_reverse (test_reference.ReferenceTests.test_shear_capacity_bounds_and_reverse) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK
