@@ -1,0 +1,146 @@
+{
+  "removed_core_volume_proxy_m3": 0.024846,
+  "models": [
+    {
+      "topology": {
+        "vertices": 24,
+        "triangles": 22,
+        "water_triangles": 2,
+        "water_area_m2": 0.8000000000000002,
+        "overlap_m2": 0.0,
+        "gap_m2": 0.0,
+        "water_error_m2": 0.0,
+        "nonmanifold_edges": 0,
+        "internal_open_edges": 0
+      },
+      "export": {
+        "name": "old",
+        "vertices": 24,
+        "triangles": 22,
+        "water_faces": 2,
+        "size": 3892,
+        "sha256": "3e27ca4a0141081ee7bb1c8f5ac8159d60633adfaed6705a8e11245370f22b0e",
+        "normal_count": 25,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          3988,
+          3986
+        ]
+      }
+    },
+    {
+      "topology": {
+        "triangles": 1352,
+        "gap": 0.0,
+        "overlap": 3.552713678800501e-15,
+        "bad_edges": 0,
+        "water_area": 1.4640000000000002,
+        "lip_height": 0.04,
+        "deposit_m3": 0.0028447999999999976,
+        "lip_area": 0.13440000000000002,
+        "width_m": 0.28,
+        "length_m": 0.24,
+        "no_water_gap": true
+      },
+      "export": {
+        "name": "cross",
+        "vertices": 729,
+        "triangles": 1352,
+        "water_faces": 288,
+        "size": 202950,
+        "sha256": "ff61e35a17f529424e7855378bcccfed396650dca30103f31196816f03c1d00c",
+        "normal_count": 619,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          3994,
+          3986
+        ]
+      }
+    },
+    {
+      "topology": {
+        "triangles": 1352,
+        "gap": 0.0,
+        "overlap": 3.552713678800501e-15,
+        "bad_edges": 0,
+        "water_area": 1.4640000000000004,
+        "lip_height": 0.04,
+        "deposit_m3": 0.0028447999999999998,
+        "lip_area": 0.13440000000000002,
+        "width_m": 0.28,
+        "length_m": 0.24,
+        "no_water_gap": true
+      },
+      "export": {
+        "name": "recut",
+        "vertices": 729,
+        "triangles": 1352,
+        "water_faces": 288,
+        "size": 202950,
+        "sha256": "c14c7c743ef9c7874c37140f4d9bb742f66337b71cfc51e01acc85f2e0d97236",
+        "normal_count": 619,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          4000,
+          3986
+        ]
+      }
+    },
+    {
+      "export": {
+        "name": "rev_old",
+        "vertices": 24,
+        "triangles": 22,
+        "water_faces": 2,
+        "size": 3892,
+        "sha256": "d7cc9b738eb677da285750b0ae0d63d9f527a9d718912c19ccac4b4596c486f5",
+        "normal_count": 25,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          3994,
+          3993
+        ]
+      }
+    },
+    {
+      "export": {
+        "name": "rev_cross",
+        "vertices": 729,
+        "triangles": 1352,
+        "water_faces": 288,
+        "size": 202950,
+        "sha256": "3c469f3c108a286a880f8807f10edf67f35cdb69e4f71cb35b7d01f0def0949b",
+        "normal_count": 619,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          3994,
+          3993
+        ]
+      }
+    },
+    {
+      "export": {
+        "name": "rev_recut",
+        "vertices": 729,
+        "triangles": 1352,
+        "water_faces": 288,
+        "size": 202950,
+        "sha256": "ce6b347c01d4d55ca911d146ee84077eb23fcc8c9ba0c42fe7ec25a449841e62",
+        "normal_count": 619,
+        "projection": "baked world XY/12m, integer phase wrapped",
+        "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+        "origin": [
+          3994,
+          3993
+        ]
+      }
+    }
+  ],
+  "repeat_identical": true,
+  "old_lips_crushed": true
+}
