@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  chrono-static:
+  chrono-rolling:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -25,5 +25,5 @@ jobs:
           "$conda_bin" create -y -p "$RUNNER_TEMP/chrono10" --solver libmamba --override-channels -c projectchrono/label/release -c conda-forge 'python=3.12' 'pychrono=10.0.0=py312h98ab86c_0' numpy scipy
           "$conda_bin" list -p "$RUNNER_TEMP/chrono10" --explicit
           "$conda_bin" list -p "$RUNNER_TEMP/chrono10" pychrono
-          sha256sum tools/smart_mud/mud06a0/soil_core.py tools/smart_mud/mud06a1/native_chrono_probe.py
-          "$conda_bin" run --no-capture-output -p "$RUNNER_TEMP/chrono10" python -u tools/smart_mud/mud06a1/native_chrono_r2.py
+          sha256sum tools/smart_mud/mud06a0/soil_core.py tools/smart_mud/mud06a1/native_chrono_rolling.py
+          "$conda_bin" run --no-capture-output -p "$RUNNER_TEMP/chrono10" python -u tools/smart_mud/mud06a1/native_chrono_rolling.py
