@@ -1,0 +1,114 @@
+[
+  {
+    "topology": {
+      "vertices": 284,
+      "triangles": 562,
+      "water_triangles": 54,
+      "water_area_m2": 1.6221165708246075,
+      "overlap_m2": 0.0,
+      "gap_m2": 0.0,
+      "water_error_m2": 0.0,
+      "nonmanifold_edges": 0,
+      "internal_open_edges": 0
+    },
+    "export": {
+      "name": "cross90",
+      "vertices": 284,
+      "triangles": 562,
+      "water_faces": 54,
+      "size": 80992,
+      "sha256": "abd7b8dfc3f30f7da538dc526a5d2b849acab668104ec0fb5105903788b4675c",
+      "normal_count": 285,
+      "projection": "baked world XY/12m",
+      "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+      "origin": [
+        3990,
+        3982
+      ]
+    }
+  },
+  {
+    "topology": {
+      "vertices": 284,
+      "triangles": 562,
+      "water_triangles": 54,
+      "water_area_m2": 1.6221165708246075,
+      "overlap_m2": 0.0,
+      "gap_m2": 0.0,
+      "water_error_m2": 0.0,
+      "nonmanifold_edges": 0,
+      "internal_open_edges": 0
+    },
+    "export": {
+      "name": "cross_plain",
+      "vertices": 284,
+      "triangles": 562,
+      "water_faces": 54,
+      "size": 78832,
+      "sha256": "f6d8b3bb54c21b48a4c7ab83f1e8b1924e109c6e8f3115df96b72ee15d3a6007",
+      "normal_count": 285,
+      "projection": "baked world XY/12m",
+      "material": "",
+      "origin": [
+        3982,
+        3982
+      ]
+    }
+  },
+  {
+    "topology": {
+      "vertices": 284,
+      "triangles": 562,
+      "water_triangles": 54,
+      "water_area_m2": 1.721712420661628,
+      "overlap_m2": 0.0,
+      "gap_m2": 0.0,
+      "water_error_m2": 0.0,
+      "nonmanifold_edges": 0,
+      "internal_open_edges": 0
+    },
+    "export": {
+      "name": "oblique",
+      "vertices": 284,
+      "triangles": 562,
+      "water_faces": 54,
+      "size": 80992,
+      "sha256": "916f51baec30d76cb1cea110c6386d6a2c7cf2501c7dc4fc14cc1baf9eb8f1d7",
+      "normal_count": 285,
+      "projection": "baked world XY/12m",
+      "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+      "origin": [
+        3998,
+        3982
+      ]
+    }
+  },
+  {
+    "topology": {
+      "vertices": 13864,
+      "triangles": 27722,
+      "water_triangles": 3126,
+      "water_area_m2": 40.71888768429219,
+      "overlap_m2": 0.0,
+      "gap_m2": 0.0,
+      "water_error_m2": 0.0,
+      "nonmanifold_edges": 0,
+      "internal_open_edges": 0
+    },
+    "export": {
+      "name": "circle_eight_synthetic",
+      "vertices": 13864,
+      "triangles": 27722,
+      "water_faces": 3126,
+      "size": 3998032,
+      "sha256": "2f5c6ae3cedf9a122cc84b32d11a6ff83fceb9bfa6d2daddb70dcfed1de9a77b",
+      "normal_count": 13865,
+      "projection": "baked world XY/12m",
+      "material": "z80_mud_lite03c1w\\data\\water_local.rvmat",
+      "origin": [
+        4000,
+        4005
+      ]
+    }
+  }
+]
