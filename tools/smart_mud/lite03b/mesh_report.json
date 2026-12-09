@@ -1,0 +1,100 @@
+{
+  "profile": "LITE03A Far transverse simplification, resampled per 1m module",
+  "centers": [
+    -0.917186,
+    0.849944
+  ],
+  "phase_seams_exact": true,
+  "models": [
+    {
+      "name": "intact",
+      "triangles": 10,
+      "vertices": 12,
+      "water_triangles": 0,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "7017f5ae2e2fafcb30d54ecb350f8561d5ab9ce01590cdb840659bba60504bd9"
+    },
+    {
+      "name": "rut0",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "35a2d2142375a0d6c3eb4247af769eb6539dfbc75e84d99941b921f7e3db35b8"
+    },
+    {
+      "name": "rut1",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "4a5015a7511fec25004562918b421a1987971d494a2bb356ea779f69903f6b43"
+    },
+    {
+      "name": "rut2",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "496131350b88e712bf8452776403ec76bc316ebefb4a3032089d7d47a466955c"
+    },
+    {
+      "name": "rut3",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "ebe7152ae1c00379a0b9667bb7a8ac748bf9a7d61dda4aa4b26ccddd6e4a859b"
+    },
+    {
+      "name": "rut4",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "867fb9323d208a494493f00e5776fb5cde64e86dd2be26e8cf51a9e04f119c45"
+    },
+    {
+      "name": "rut5",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "0ad9fca81eb5e1a443e30ba22bd24ba38d7eaae07e181b964f8d48c95d3ece7d"
+    },
+    {
+      "name": "rut6",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "a36580f1247c9cb93cdb27f2b7051c4d763541a88eeb7e2736f43b1c757081f4"
+    },
+    {
+      "name": "rut7",
+      "triangles": 244,
+      "vertices": 189,
+      "water_triangles": 16,
+      "lods": [
+        "Visual"
+      ],
+      "sha256": "40924b5e12769013f87ce2369718d70038900556a8c0306c6da26b0dc4828c49"
+    }
+  ]
+}
