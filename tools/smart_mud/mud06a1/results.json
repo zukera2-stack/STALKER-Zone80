@@ -1,0 +1,79 @@
+{
+  "status": "PARTIAL_INDEPENDENT_CONTACT_REFERENCE_PASS__NATIVE_CHRONO_NOT_RUN",
+  "training_points": 21,
+  "geometry_fit_c": 0.14137309927529118,
+  "reference_cases": 27,
+  "out_of_domain": 9,
+  "baseline_hash": "cb31599ed84157c0155e8dabc6ace5750aeeecfbf079537c34d43a5b93e36275",
+  "errors": {
+    "flat": {
+      "n": 27,
+      "mean_abs_pct": 22.996456839539153,
+      "p95_abs_pct": 23.657122253310096,
+      "max_abs_pct": 23.703088161801844
+    },
+    "parabola": {
+      "n": 26,
+      "mean_abs_pct": 2.0546101695656347,
+      "p95_abs_pct": 4.731895461525165,
+      "max_abs_pct": 5.305119726592422
+    },
+    "calibrated": {
+      "n": 27,
+      "mean_abs_pct": 0.24747113308166782,
+      "p95_abs_pct": 0.5059975201886423,
+      "max_abs_pct": 0.542598219819701
+    }
+  },
+  "fixed_footprint_kernel_error": {
+    "n": 27,
+    "mean_abs_pct": 0.3523554573093416,
+    "p95_abs_pct": 0.7347811264001546,
+    "max_abs_pct": 0.7726570474172134
+  },
+  "mesh": {
+    "0.25": {
+      "n": 108,
+      "mean_abs_pct": 6.009861823589391,
+      "p95_abs_pct": 26.954056814382525,
+      "max_abs_pct": 50.62286459960242
+    },
+    "0.1": {
+      "n": 108,
+      "mean_abs_pct": 0.874186851105288,
+      "p95_abs_pct": 4.496459870299859,
+      "max_abs_pct": 7.204704117740657
+    },
+    "0.05": {
+      "n": 108,
+      "mean_abs_pct": 0.19554745257294726,
+      "p95_abs_pct": 0.7106748981252076,
+      "max_abs_pct": 1.0881718351033465
+    },
+    "0.025": {
+      "n": 108,
+      "mean_abs_pct": 0.05376170115485517,
+      "p95_abs_pct": 0.19869743298215434,
+      "max_abs_pct": 0.7106748981252187
+    },
+    "0.0125": {
+      "n": 108,
+      "mean_abs_pct": 0.014527761464296228,
+      "p95_abs_pct": 0.04857864319349646,
+      "max_abs_pct": 0.1508399951303807
+    }
+  },
+  "shear_midpoint": {
+    "n": 108,
+    "mean_abs_pct": 6.137526977429356,
+    "p95_abs_pct": 9.427073348470485,
+    "max_abs_pct": 9.980549722075294
+  },
+  "max_reference_force_residual_n": 3.5679477150551975e-09,
+  "limits": [
+    "not Chrono executable",
+    "not dynamic rolling; no tire deflection, traction torque, drawbar pull, rut history in reference",
+    "illustrative coefficients; fit is geometry correction only",
+    "mesh comparison is 1D strip integration, not full 2D contact"
+  ]
+}
