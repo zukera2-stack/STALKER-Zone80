@@ -288,3 +288,7 @@ Owner approved extending D10 from Buldozer to client/dedicated/HC. [Unified prot
 ## 30.11.2026 — actual own-world mission runtime
 
 [Actual native mission evidence](map/GRM_CONFIG_PREFLIGHT_V04.md): 39/39 config, 33/33 terrain points (11 materials, 3 ice), exact 50m and 2048m size, normal native autotest exit0. [Manifest](../configs/grm/zone80-v04-owned-ice.world-mission-runtime.review.json). Guarded menu retry timeout preserved. Visual clutter, slope sliding and entitlement not proven; production generation forbidden. User authorized integration of PR57 review foundation and focus S04_03.
+
+## 05–06.12.2026 — D12 static duckweed (reported local evidence)
+
+[Reported native result](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7425381457): 46,329 added static objects across 64 sectors; native WRP/PBO readback PASS in reported scope, existing elevation/material arrays preserved; visual PARTIAL (striping), prebin model warning and wave/FPS open. [Exact successor assignment](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7462556035): isolated candidate only, Cursor-only. No independent rerun or production acceptance in the 09.12 documentation package.
