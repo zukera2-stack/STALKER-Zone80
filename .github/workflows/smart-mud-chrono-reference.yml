@@ -26,4 +26,4 @@ jobs:
           "$conda_bin" list -p "$RUNNER_TEMP/chrono10" --explicit
           "$conda_bin" list -p "$RUNNER_TEMP/chrono10" pychrono
           sha256sum tools/smart_mud/mud06a0/soil_core.py tools/smart_mud/mud06a1/native_chrono_probe.py
-          "$conda_bin" run --no-capture-output -p "$RUNNER_TEMP/chrono10" python -u tools/smart_mud/mud06a1/native_chrono_probe.py
+          "$conda_bin" run --no-capture-output -p "$RUNNER_TEMP/chrono10" python -u tools/smart_mud/mud06a1/native_chrono_r2.py
