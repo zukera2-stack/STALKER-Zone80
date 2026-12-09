@@ -1,0 +1,135 @@
+{
+    "model_count":  16,
+    "compatible_neighbor_pairs":  48,
+    "max_triangles":  242,
+    "models":  [
+                   {
+                       "name":  "t0_0_0",
+                       "i":  0,
+                       "j":  0,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "7751cb54ea5fa6aaf917f15c0b504bca18d23f24295f5505fded1ddbdebf4cab"
+                   },
+                   {
+                       "name":  "t0_1_0",
+                       "i":  0,
+                       "j":  1,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "ba1789d0a563b72ea016989f535896b4b5d0ae17c57382e61129edc57280eb6b"
+                   },
+                   {
+                       "name":  "t0_1_2",
+                       "i":  0,
+                       "j":  1,
+                       "state":  2,
+                       "triangles":  42,
+                       "sha256":  "89f546aadc6324ed01e650ab151b4ceb7a74569f391055d9b647222f576faf22"
+                   },
+                   {
+                       "name":  "t0_2_0",
+                       "i":  0,
+                       "j":  2,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "97a8e54723c6b44c3feec164df878ec31f264e992f09cfb7ef11795635ef34c4"
+                   },
+                   {
+                       "name":  "t1_0_0",
+                       "i":  1,
+                       "j":  0,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "f815320ed83c6955ae57cc35a87b6fef84b731b41c806d4333d5f4ccc113d06d"
+                   },
+                   {
+                       "name":  "t1_0_1",
+                       "i":  1,
+                       "j":  0,
+                       "state":  1,
+                       "triangles":  42,
+                       "sha256":  "69835e45b9746313b195e307e6e7c0a61d30df96a79090a173d7b61d1e59557e"
+                   },
+                   {
+                       "name":  "t1_1_0",
+                       "i":  1,
+                       "j":  1,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "b1b14839c09fa66c716393ad502f0b68267db5c07cd1a65e7b55453395be4803"
+                   },
+                   {
+                       "name":  "t1_1_1",
+                       "i":  1,
+                       "j":  1,
+                       "state":  1,
+                       "triangles":  42,
+                       "sha256":  "2b6ab277c677245d11ad25be9e99f198fd0ceabe3e716d8f0f1932bdeb0c0672"
+                   },
+                   {
+                       "name":  "t1_1_2",
+                       "i":  1,
+                       "j":  1,
+                       "state":  2,
+                       "triangles":  42,
+                       "sha256":  "cb9f5f444d76fb2c4b749c72b93cf4250fcc7708a25fbbdaeac97bc0ee7a0f19"
+                   },
+                   {
+                       "name":  "t1_1_3",
+                       "i":  1,
+                       "j":  1,
+                       "state":  3,
+                       "triangles":  242,
+                       "sha256":  "1a77eaf20395423bbbce08c6da220aaad345500ed6cf25f2cf4d2e0fdd9fc72e"
+                   },
+                   {
+                       "name":  "t1_2_0",
+                       "i":  1,
+                       "j":  2,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "3c43dffa71b2ae28944dbf11aa3355834694a4ca446ab8df14fe70a7e4c59003"
+                   },
+                   {
+                       "name":  "t1_2_1",
+                       "i":  1,
+                       "j":  2,
+                       "state":  1,
+                       "triangles":  42,
+                       "sha256":  "c260350837c4ed442d59c4b93ac97d95e9cb25075af8d118f77487e12c3ba69f"
+                   },
+                   {
+                       "name":  "t2_0_0",
+                       "i":  2,
+                       "j":  0,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "57d054609d8807cb367611c1b1cd15cd189f0f2daa23c7d25a30f08014e8d1c8"
+                   },
+                   {
+                       "name":  "t2_1_0",
+                       "i":  2,
+                       "j":  1,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "f3e546c0afa9139fd2c1c4baeb743a1ff73b768ef8e3d9298616caad1b037c18"
+                   },
+                   {
+                       "name":  "t2_1_2",
+                       "i":  2,
+                       "j":  1,
+                       "state":  2,
+                       "triangles":  42,
+                       "sha256":  "05edf7aaffbe45af9f07c0a4f387f08e73ff706be3d17d4c9fdffd3dea50b238"
+                   },
+                   {
+                       "name":  "t2_2_0",
+                       "i":  2,
+                       "j":  2,
+                       "state":  0,
+                       "triangles":  2,
+                       "sha256":  "54eee2d46c2ae8589dd8592b469c9fff7f55ea479040fb2ef5c4f6a9ba0dc177"
+                   }
+               ]
+}
