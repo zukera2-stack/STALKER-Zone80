@@ -1,0 +1,31 @@
+test_conflict_atomic (test_soil_core.FieldTests.test_conflict_atomic) ... ok
+test_dedup (test_soil_core.FieldTests.test_dedup) ... ok
+test_determinism (test_soil_core.FieldTests.test_determinism) ... ok
+test_invalid_restore (test_soil_core.FieldTests.test_invalid_restore) ... ok
+test_overlap (test_soil_core.FieldTests.test_overlap) ... ok
+test_roundtrip (test_soil_core.FieldTests.test_roundtrip) ... ok
+test_solid_no_allocation (test_soil_core.FieldTests.test_solid_no_allocation) ... ok
+test_sparse (test_soil_core.FieldTests.test_sparse) ... ok
+test_transfer (test_soil_core.FieldTests.test_transfer) ... ok
+test_convergence_frozen_coefficients (test_soil_core.SoilTests.test_convergence_frozen_coefficients) ... ok
+test_damping (test_soil_core.SoilTests.test_damping) ... ok
+test_dry_solid (test_soil_core.SoilTests.test_dry_solid) ... ok
+test_history (test_soil_core.SoilTests.test_history) ... ok
+test_impulse (test_soil_core.SoilTests.test_impulse) ... ok
+test_invalid (test_soil_core.SoilTests.test_invalid) ... ok
+test_loading (test_soil_core.SoilTests.test_loading) ... ok
+test_moisture_transition (test_soil_core.SoilTests.test_moisture_transition) ... ok
+test_no_contact (test_soil_core.SoilTests.test_no_contact) ... ok
+test_random_invariants (test_soil_core.SoilTests.test_random_invariants) ... ok
+test_resistance (test_soil_core.SoilTests.test_resistance) ... ok
+test_shear (test_soil_core.SoilTests.test_shear) ... ok
+test_volume (test_soil_core.SoilTests.test_volume) ... ok
+test_wet (test_soil_core.SoilTests.test_wet) ... ok
+test_wider_tire (test_soil_core.SoilTests.test_wider_tire) ... ok
+test_width (test_soil_core.SoilTests.test_width) ... ok
+test_zero_dt (test_soil_core.SoilTests.test_zero_dt) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.132s
+
+OK
