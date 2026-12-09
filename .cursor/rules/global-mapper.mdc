@@ -7,4 +7,4 @@ globs:
   - "docs/map/MAP_003*.md"
 alwaysApply: false
 ---
-Inherit AGENT_START.md, docs/PROJECT_DECISIONS.md (especially D09), AGENTS.md, current_package and upper Issue #42. Use the existing .cursor/skills/zone80-map003-gm-tb/SKILL.md, docs/TOOL_KNOWLEDGE.md and tools/gm26/README.md for the authorized operation. No independent task, acquisition scope, tool version policy or permission is defined here.
+Inherit AGENT_START.md, docs/PROJECT_DECISIONS.md (especially D09), AGENTS.md, current_package and current_package.active_assignment_url. Use the existing .cursor/skills/zone80-map003-gm-tb/SKILL.md, docs/TOOL_KNOWLEDGE.md and tools/gm26/README.md for the authorized operation. No independent task, acquisition scope, tool version policy or permission is defined here.

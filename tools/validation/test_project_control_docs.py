@@ -115,9 +115,11 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         self.assertIn("manifest", workspace)
         self.assertIn("SHA256", workspace)
         skill = read(".cursor/skills/zone80-luna-autonomous/SKILL.md")
-        self.assertIn("restricted natural native renderer S04_03 на v03", skill)
+        self.assertIn("active_assignment_url", skill)
+        self.assertIn("existing scripts/native CLI/API", skill)
         self.assertNotIn("modern_run.py сейчас только readiness", skill)
-        self.assertIn("в текущем пакете запись на P: запрещена", skill)
+        self.assertIn("No P: writes", state)
+        self.assertIn("no independent task or permission", skill)
         for name in [
             ".cursor/skills/arma3-tools-zone80/SKILL.md",
             ".cursor/skills/arma3-tools-zone80/references/TERRAIN_BUILDER_COMMANDS.md",
@@ -153,7 +155,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for path in sorted((ROOT / ".cursor/rules").glob("*.mdc")):
             with self.subTest(path=path.name):
                 t = path.read_text(encoding="utf-8")
-                for required in ("AGENT_START.md", "PROJECT_DECISIONS", "AGENTS.md", "current_package", "Issue #42"):
+                for required in ("AGENT_START.md", "PROJECT_DECISIONS", "AGENTS.md", "current_package", "active_assignment_url"):
                     self.assertIn(required, t)
                 for stale in ("bounded MAP-003 only", "Map:** elevation and roads only", "autonomy v2.0", "read docs/automation/LUNA_HANDOFF.md"):
                     self.assertNotIn(stale, t)
@@ -162,9 +164,9 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         for path in skills:
             with self.subTest(path=path.parent.name):
                 t = path.read_text(encoding="utf-8")
-                self.assertIn("Наследование (метод, не допуск)", t)
-                self.assertIn("PROJECT_DECISIONS", t)
-                self.assertIn("current_package", t)
+                self.assertIn("no independent task or permission", t)
+                self.assertIn("AGENT_START", t)
+                self.assertIn("active_assignment_url", t)
                 self.assertNotIn("Разрешена запись только в собственный новый каталог", t)
                 self.assertNotIn("**не Desktop Commander**", t)
                 self.assertNotIn("source/production approval pending", t)
@@ -173,8 +175,13 @@ class ProjectControlDocumentsTests(unittest.TestCase):
         state = read("docs/PROJECT_STATE.yaml")
         current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state)
         self.assertIsNotNone(current)
-        self.assertIn('roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"', current.group(1))
-        self.assertRegex(current.group(1), r'(?m)^  next: ".+v04')
+        from docs_lint import routing_errors, current_fields
+        self.assertEqual(routing_errors(state), [])
+        fields = current_fields(state)
+        self.assertIn(fields["id"], state)
+        self.assertNotIn("target_profile_builder:", current.group(1))
+        self.assertIn('roadmap: "docs/automation/ZONE80_CONVEYOR_PLAN.md"', state)
+        self.assertIn("map_foundation_checkpoint_20261130:", state)
         self.assertIn("only current_package", state.lower())
         for path, phrase in [
             ("docs/MASTER_PLAN.md", "Текущий исполняемый план"),
@@ -188,7 +195,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
 
     def test_cold_start_exact_builder_and_receipt_route(self):
         state = read("docs/PROJECT_STATE.yaml")
-        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        current = re.search(r"(?ms)^map_foundation_checkpoint_20261130:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
         def field(name):
             m = re.search(r'(?m)^  ' + name + r': "([^"]+)"', current)
             self.assertIsNotNone(m, name)
@@ -222,7 +229,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
 
     def test_v04_recovery_remains_review_only(self):
         state = read("docs/PROJECT_STATE.yaml")
-        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        current = re.search(r"(?ms)^map_foundation_checkpoint_20261130:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
         self.assertIn("exact recovery on disk and native catalog review PASS", current)
         self.assertIn("EDITOR_ONLY_BLOCKED_FOR_GENERATION", current)
         for key in ("target_profile_recovery_receipt_sha256", "target_profile_native_review_receipt_sha256", "target_profile_native_catalog_sha256"):
@@ -236,7 +243,7 @@ class ProjectControlDocumentsTests(unittest.TestCase):
 
     def test_owned_ice_native_review_only(self):
         state = read("docs/PROJECT_STATE.yaml")
-        current = re.search(r"(?ms)^current_package:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
+        current = re.search(r"(?ms)^map_foundation_checkpoint_20261130:\n(.*?)(?=^[a-zA-Z_][a-zA-Z_0-9]*:)", state).group(1)
         self.assertIn("OWNED_ICE_NATIVE_EXPORT_PASS_REVIEW_ONLY", current)
         for key in ("target_owned_ice_profile_sha256", "target_owned_ice_receipt_sha256", "target_owned_ice_conversion_receipt_sha256"):
             self.assertRegex(current, key + r': "[0-9a-f]{64}"')

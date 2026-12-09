@@ -2,4 +2,4 @@
 description: "Zone80 root inheritance adapter"
 alwaysApply: true
 ---
-Read AGENT_START.md first, then PROJECT_DECISIONS (docs/PROJECT_DECISIONS.md), AGENTS.md, docs/PROJECT_CONTROL.md, docs/PROJECT_STATE.yaml/current_package, the current upper Issue #42, docs/GO_NOGO.md. Follow these authorities and docs/HANDOFF.md. This adapter does not define a task, permission, stage, or alternate queue. Historical LUNA_HANDOFF and TASK_CURSOR_001 are evidence only. Load the relevant skills after checking current scope.
+Read AGENT_START.md first, then PROJECT_DECISIONS (docs/PROJECT_DECISIONS.md), AGENTS.md, docs/PROJECT_CONTROL.md, docs/PROJECT_STATE.yaml/current_package, current_package.active_assignment_url, docs/GO_NOGO.md. Follow these authorities and docs/HANDOFF.md. This adapter does not define a task, permission, stage, or alternate queue. Historical LUNA_HANDOFF and TASK_CURSOR_001 are evidence only. Load the relevant skills after checking current scope.

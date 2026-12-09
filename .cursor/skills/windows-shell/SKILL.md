@@ -5,7 +5,7 @@ description: "Управление локальной Windows через PowerSh
 
 # Windows Shell — универсальный инженерный скилл
 
-**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
+**Scope:** inherit [AGENT_START](../../../AGENT_START.md) and its exact active_assignment_url; method only, no independent task or permission.
 
 Версия 1.0 · 2026-11-26
 

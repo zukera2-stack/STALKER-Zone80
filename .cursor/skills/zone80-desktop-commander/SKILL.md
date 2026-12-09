@@ -3,18 +3,16 @@ name: zone80-desktop-commander
 description: "Контролируемый локальный доступ Zukera Desktop Commander только при явном разрешении владельца; ограничения AGENTS и AI_WORKSPACE."
 ---
 
-**Расширение D10 (30.11.2026):** [Единый протокол параллельной работы Arma 3](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) распространяет изоляцию на собственные client/dedicated/HC/Buldozer; наличие чужого процесса не блокер, отдельный допуск конкретного теста и все ограничения сохраняются. Исторический абзац от 27.11 ниже относится к Buldozer, а не ограничивает новое решение.
+Runtime isolation: [D10 protocol](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md).
 
 # Луна — Desktop Commander, основной локальный исполнитель v1.0
 
-**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
-
+**Scope:** inherit [AGENT_START](../../../AGENT_START.md) and its exact active_assignment_url; method only, no independent task or permission.
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. 29.11 именно Zukera Desktop Commander разрешён в текущем Zone80 пакете (Issue #42 comment 7244146735). Старый общий запрет от 28.11 не относится к этому исключению. Не использовать другие удалённые каналы и не расширять допуск. Исторические checkpoints ниже — справка, не задания.
 **Решение владельца 28.11.2026 — Cursor / GitHub / Библиотека ([Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7238823748)).** Основной исполнитель — Cursor (режим Codex), штатный локальный терминал и разрешённые нативные инструменты на ПК владельца. Desktop Commander Remote и другие плагины удалённого управления ПК не использовать. Это отменяет прежний приоритет Desktop Commander от 27.11.2026, но не расширяет разрешения. GitHub: код, документация, задания, краткие отчёты, контрольные точки и хеши. Библиотека ChatGPT: логи, скриншоты, экспорты и диагностические комплекты; сохранять локально для передачи через Библиотеку, указывать имя и SHA-256, не публиковать сырые доказательства в GitHub, не утверждать загрузку в Библиотеку без проверки. Не передавать секреты. Автономный цикл и текущие ограничения остаются в силе. Не считать текущий чат непрерывно работающим агентом. Следующий этап: TB-RECOVER-01 → независимые shape/template QC и визуальная проверка TBGEN0002, затем fresh native readback и recovery незавершённого импорта на отдельной копии; Stage001 PARTIAL.
 
-
-**Новое решение владельца 27.11.2026 — штатная среда P: (TB-P-NATIVE-01, [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7226176532)).** Использовать `P:\` как Data Directory Terrain Builder/Buldozer и штатные ресурсы `a3`, `bin`, `core`, без копирования набора ресурсов на D:. Общий `P:\buldozer.cfg` единственный, штатный, read-only; не менять и не создавать альтернативных cfg. Профили, GIS-производство, логи и архивы на D:. Исторически разрешалась узкая запись в собственный новый каталог `P:\zone80`; в текущем пакете запись на P: запрещена, отдельный допуск обязателен. Остальное на P: неприкосновенно; не монтировать/размонтировать диск. Историческая оговорка не меняет текущий запрет P: writes; изоляция профилей, выходов, editor/IPC, принадлежности процесса и контроль хешей обязательны. Для TB использовать штатный Connect, без `-noLand`; чужой Buldozer не закрывать. При конфликте редактора или нехватке ресурсов STOP. Сохраняются запреты WRP/PBO, имитации ввода, merge, stage promotion. Исторические результаты не переписывать. Официальная инструкция: https://community.bistudio.com/wiki/Buldozer_Manual.
+P: native data directory, shared cfg and scoped permissions: [AGENTS](../../../AGENTS.md) and [GO_NOGO](../../../docs/GO_NOGO.md). Historical exception is not authorization.
 
 Исторический общий приоритет 27.11 отменён; узкое разрешение 29.11 описано выше. Скилл сам не выдаёт разрешений.
 

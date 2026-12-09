@@ -1,7 +1,10 @@
 # Stage gates: evidence rather than optimism
 
-**Действующий допуск:** [D05/D09](PROJECT_DECISIONS.md), [terrain_extent](../config/terrain_extent.json), S04_03 10.24 км уже разрешён. G1–G5 от 24.11 — критерии исторического пилота 64²/30м, НЕ текущего тайла. Реальные высоты и спутник S04_03 PASS в своих пределах, combined TB Mapframe/visual/reopen и vanilla v04 runtime ещё pending. Прочие сектора, placement, WRP/PBO и promotion остаются отдельными допусками.
+**Общий допуск GIS (D05/D09):** [D05/D09](PROJECT_DECISIONS.md), [terrain_extent](../config/terrain_extent.json), S04_03 10.24 км уже разрешён. G1–G5 от 24.11 — критерии исторического пилота 64²/30м, НЕ текущего тайла. Реальные высоты и спутник S04_03 PASS в своих пределах, combined TB Mapframe/visual/reopen и полная production/runtime приёмка отдельны; факты 29.11 исторические. Прочие сектора, placement, WRP/PBO и promotion остаются отдельными допусками.
 **Актуальность 29.11.2026:** текущие факты и задача — [PROJECT_STATE.yaml](PROJECT_STATE.yaml) / current_package и Issue #42. Нижеследующие даты, handoff и старые статусы относятся к своим историческим входам; не повторять их как актуальное задание. Действующие технические контракты и допуски сохраняются.
+
+## Узкий допуск D12 (06.12)
+Только точное [поручение](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7462556035): статическая ряска на отдельной копии, native WRP/PBO readback, isolated Arma A/B после resource/isolation gate, Cursor local terminal only; no Desktop Commander Remote. Не изменять исходный production WRP, главную сборку, P:, v17/static v01. No runtime streaming, merge или promotion. Это не допуск остальных слоёв/секторов.
 
 ## Действующие критерии первого производственного сектора
 

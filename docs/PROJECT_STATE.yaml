@@ -3,7 +3,7 @@
 # Update current_package only from cited evidence; preserve old keys for compatibility.
 # A Draft PR is NOT merged into main and a Windows report is not cloud execution.
 project: STALKER-Zone80
-updated_utc: "2026-11-29"
+updated_utc: "2026-12-09"
 stage: "001-foundation"
 status: "PARTIAL"
 main_goal: "One geographically grounded Arma 3 world; map production P01–P07, existing pipeline"
@@ -14,7 +14,7 @@ authority:
   decision_log: "docs/PROJECT_DECISIONS.md"
   active_issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
   parent_epic: "https://github.com/zukera2-stack/STALKER-Zone80/issues/35"
-  current_assignment: "Conveyor block 2 / S04_03: restore existing A3-first v04 and close remaining vanilla-only gates; see current_package"
+  current_assignment: "See current_package.id and active_assignment_url; no independent assignment here"
   latest_map_work_pr: "https://github.com/zukera2-stack/STALKER-Zone80/pull/52"
   main_contains_map_work: true
   integrated_baseline_sha: "306c3b3166daf0f82711645fc155c2752f6243ce"
@@ -89,6 +89,34 @@ owner_decision_2026_11_24:
   auto_merge_authorized: false
 # Authoritative active package; historical sections below retain their original scope/date.
 current_package:
+  date: "2026-12-06"
+  id: "D12-DW STATIC-02"
+  branch: "main"
+  draft_pr: null
+  issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
+  active_assignment_url: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7462556035"
+  stage_status: "001 / PARTIAL"
+  next: "Improve static duckweed coverage on a separate candidate; measure striping, preserve v17 and static v01; native readback and isolated Arma A/B only after gates."
+  channel: "Cursor local terminal only; no Desktop Commander Remote for D12"
+  last_good:
+    evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7425381457"
+    status: "REPORTED local readback PASS; visual PARTIAL; wave/FPS unresolved; not independently re-run in this documentation package"
+    static_objects: 46329
+    sectors: 64
+    raw_wrp_sha256: "a3927400754e969b98091cca99d7a8caa6303c7194856b307cd1260bd40ba078"
+    test_pbo_sha256: "ebac14dd79ad06ade5c07f2074afafeb7278c12c073cc1e649f3c104c391c9fe"
+    local_artifacts: "Resolve relative artifacts from exact assignment and evidence on authorized Cursor workstation; do not assume availability"
+  gates:
+    scope: "D12 static duckweed candidate only; existing 64-sector hydrology inputs; no new bulk acquisition"
+    test_wrp_pbo: "Isolated candidate only as stated in exact assignment; native readback and dependency checks required"
+    game: "Isolated Arma A/B only after resource/isolation gate; close own client only"
+    protected: "No P: writes, production WRP/PBO, main mod changes, automatic promotion or merge; no dynamic streaming; preserve v17 and static v01"
+    open: "Striping cause, coverage, repeatability, prebin model warning, FPS and wave behavior; actual successor NOT independently verified"
+  owner_decision_required: "Any expansion outside the exact D12 assignment requires explicit approval"
+  previous_map_checkpoint: "map_foundation_checkpoint_20261130 (historical snapshot; not a task)"
+
+# Historical 30 November map foundation snapshot: preserve fields and evidence; never dispatch tasks from this section.
+map_foundation_checkpoint_20261130:
   date: "2026-11-30"
   id: "S04_03 production + remaining dependent gates"
   branch: "main"
@@ -283,6 +311,7 @@ current_package:
   window_capture: "Owner-provided shared windows-wgc-v1; local manifest 6/6 PASS, prior fixture report read; owned Terrain Builder GRMAUTO04 capture PASS 1010x761; Buldozer capture NOT RUN; docs/TOOL_KNOWLEDGE.md"
   channel: "Cursor/Codex or explicitly owner-authorized Zukera Desktop Commander, no bypass"
   owner_decision_required: "First-sector geography, 2021 imagery and modern civilian vector basis approved; other sectors/bulk, real placement, game build and stage promotion remain gated."
+
 
 # HISTORICAL ONLY: all top-level sections below preserve earlier evidence; NEVER dispatch tasks from them. current_package and PROJECT_DECISIONS win.
 historical_evidence:

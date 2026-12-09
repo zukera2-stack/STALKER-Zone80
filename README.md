@@ -24,7 +24,7 @@
 ## Start here
 
 1. Read [AGENT_START](AGENT_START.md), [PROJECT_DECISIONS](docs/PROJECT_DECISIONS.md), [AGENTS](AGENTS.md), [PROJECT_STATE](docs/PROJECT_STATE.yaml)/current_package and [GO_NOGO](docs/GO_NOGO.md).
-2. Cursor/Luna: follow active [Issue #42 / MAP-003](https://github.com/zukera2-stack/STALKER-Zone80/issues/42), not the historical [Stage 001 foundation task](docs/TASK_CURSOR_001.md). **Local Global Mapper Pro 26.2** obtains and exports heights; authorized local execution uses Cursor/Codex or explicitly permitted Zukera Desktop Commander. S04_03 only, no full world or real placement.
+2. Follow the exact `current_package.active_assignment_url` in PROJECT_STATE, verify against explicit owner directions in Issue #42; no assignment or permission is inferred from old reports. General GIS constraints D05/D09 remain; D12 static duckweed is a bounded separate candidate, not full production.
 3. Use the approved production grid in [config/terrain_extent.json](config/terrain_extent.json): EPSG:32635/20m; S04_03 only. Do not repeat CRS selection or infer all-sector authorization.
 4. Run local standard-library checks: `python tools/validation/validate_config.py`; generate dry-run sector manifests with `python tools/validation/build_sector_manifests.py`.
 5. Import no copyrighted addon models or large source data into Git; read [docs/ASSET_PROVENANCE.md](docs/ASSET_PROVENANCE.md).
@@ -33,7 +33,7 @@
 
 Geographic sources (OSM / DEM / historical) → normalized GIS → source-confidence records → sectorized placement records → licensed asset matching → one final WRP/PBO → in-game acceptance tests.
 
-Stock GRM render has measured natural-only S04_03 PASS using v03 as historical technology baseline. Target v04 CAWorld/A3_Map_Data was already created; recover it and close remaining vanilla-only gates. Full world/game NOT RUN; old OOM claim unproven.
+Stock GRM render has measured natural-only S04_03 PASS using v03 as historical technology baseline. Target v04 CAWorld/A3_Map_Data was created; the historical 30 November checkpoint and later evidence are reference only. Follow current_package, not this pipeline summary. Full world/game NOT RUN; old OOM claim unproven.
 
 ## Roles
 

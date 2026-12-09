@@ -2,4 +2,4 @@
 description: "Zone80 autonomous methods adapter"
 alwaysApply: true
 ---
-Inherit AGENT_START.md, docs/PROJECT_DECISIONS.md, AGENTS.md and current_package / upper Issue #42. Read .cursor/skills/zone80-luna-autonomous/SKILL.md and relevant skills for the allowed task; follow the existing evidence, ownership, STOP and handoff rules. This adapter does not authorize actions or define its own work queue.
+Inherit AGENT_START.md, docs/PROJECT_DECISIONS.md, AGENTS.md and current_package / current_package.active_assignment_url. Read .cursor/skills/zone80-luna-autonomous/SKILL.md and relevant skills for the allowed task; follow the existing evidence, ownership, STOP and handoff rules. This adapter does not authorize actions or define its own work queue.
