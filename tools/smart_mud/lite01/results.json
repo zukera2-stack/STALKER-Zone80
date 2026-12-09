@@ -1,0 +1,21 @@
+{
+  "tests": 12,
+  "passed": 12,
+  "benchmark": {
+    "stamps": 1000,
+    "distance_m": 400,
+    "step_m": 0.1,
+    "changed_cell_writes": 56028,
+    "tiles": 54,
+    "tile_payload_bytes": 1382400,
+    "elapsed_s": 0.2078217729995231,
+    "mean_us_per_stamp": 207.8217729995231,
+    "classes": {
+      "bottom": 8004,
+      "wall": 8008,
+      "berm": 16040
+    },
+    "section_removed_m2": 0.039,
+    "section_deposited_m2": 0.039
+  }
+}
