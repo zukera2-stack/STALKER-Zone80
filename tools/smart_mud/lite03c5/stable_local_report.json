@@ -1,0 +1,44 @@
+{
+  "segments": 6564,
+  "snapshots": [
+    {
+      "name": "circle",
+      "samples": 2200,
+      "dirty_tiles": 16,
+      "domain_tiles": 56,
+      "triangles": 60358,
+      "max_tile_triangles": 7004,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 40,
+      "seconds": 12.243,
+      "eligible": true
+    },
+    {
+      "name": "eight_half",
+      "samples": 4382,
+      "dirty_tiles": 18,
+      "domain_tiles": 56,
+      "triangles": 109184,
+      "max_tile_triangles": 8274,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 38,
+      "seconds": 16.533,
+      "eligible": true
+    },
+    {
+      "name": "final",
+      "samples": 6564,
+      "dirty_tiles": 18,
+      "domain_tiles": 56,
+      "triangles": 155306,
+      "max_tile_triangles": 8274,
+      "seam_pairs": 96,
+      "seam_mismatches": [],
+      "unchanged_outside_dirty": 38,
+      "seconds": 18.909,
+      "eligible": true
+    }
+  ]
+}
