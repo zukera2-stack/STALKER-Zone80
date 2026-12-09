@@ -4,8 +4,7 @@ description: "Plan deterministic sector jobs, coordinate conversion, seams and o
 ---
 # Sector pipeline
 
-**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
-
+**Scope:** inherit [AGENT_START](../../../AGENT_START.md) and its exact active_assignment_url; method only, no independent task or permission.
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. S04_03 10240m square, 512²/20m, EPSG:32635 approved; CC03 queue 64/one authorized/zero complete; never widen scope automatically. Исторические checkpoints ниже — справка, не задания.
 Read docs/map/MAP_003_GRM_AUTOMATION.md, docs/automation/WORKER_CONTRACT.md, docs/map/MAP_003_GM26_TILES.md, Issue #42 and historical Issue #13. 

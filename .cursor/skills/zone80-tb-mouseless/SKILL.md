@@ -5,11 +5,10 @@ description: "Управление Arma 3 Terrain Builder stable 1.32 и Buldoze
 
 # Terrain Builder без мыши — Zone80
 
-**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
-
+**Scope:** inherit [AGENT_START](../../../AGENT_START.md) and its exact active_assignment_url; method only, no independent task or permission.
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. Production scope S04_03, existing terrain + RGB24 staging import/save PASS; no blind reopen of blocked candidate. P: native, shared cfg read-only, own profiles/IPC/output; no WRP/PBO/real placement. Исторические checkpoints ниже — справка, не задания.
-**Действующий регламент D11:** [AI_WORKSPACE](../../../docs/AI_WORKSPACE.md). GitHub main и верх Issue #42 — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
+**Действующий регламент D11:** [AI_WORKSPACE](../../../docs/AI_WORKSPACE.md). GitHub main и current_package.active_assignment_url — код/задания/статус; Library — справка и разрешённые snapshots; локальный ПК — рабочие артефакты/QA. Передача только через реально доступный явно разрешённый канал с manifest/SHA256, без обязательной облачной синхронизации. Cursor/Codex и явно разрешённый Zukera Desktop Commander по AGENTS/D10; все технические gates сохраняются. Stage001 PARTIAL.
 
 ## 1. Область применения и приоритет
 
@@ -102,7 +101,6 @@ DISCOVER → PRECONDITION → INTENT → INVOKE → READBACK → QC → CHECKPOI
 
 Статус этого skill: документационное извлечение из измеренных отчётов. Новый Windows/UIA прогон не проводился. Пример PowerShell — read-only шаблон, не готовый проверенный универсальный драйвер.
 
-
 ## FILE-CONNECT-01 — проверенный файловый запуск (28.11.2026)
 
 Владелец подтвердил file-first вместо повторного заполнения Preferences. Изолированная локальная копия установленного stable TB 1.32.0.153956 (42 файла, 23 838 672 B, проверка SHA каждого файла; exe SHA256 69470c7fb029c5d63f849fddb197dce715ed219f7ae08bec132472ff333a7ac7) запускается из собственного ASCII каталога D: с собственным TerrainBuilder.opt. Не переносить executable/stock ресурсы в Git или Drive. На копии XML меняются только проверенные поля visitor/view/lastLoadedProject и visitor/buldozer/{workingDir,exeFilePath,launchCommand}; startupAction=0 не менялся, auto-open не доказан. A/B render/crosshair,rulers,rulersGrid 1→0: фактические UIA ToggleState On→Off; контроль terrain grid On в обоих запусках. Это реальное чтение local opt, а не только hash.
@@ -110,7 +108,6 @@ DISCOVER → PRECONDITION → INTENT → INVOKE → READBACK → QC → CHECKPOI
 Для сохранённой диагностической TBGEN0004 использован минимальный штатный Open project (проверка точного пути ValuePattern/readback/Invoke), затем Connect to Buldozer с ToggleState Off. Никаких Preferences, заполнения настроек или foreground hacks. Реальный дочерний P:/buldozer_x64.exe получил заданные параметры из файла, -noPause, отдельный profiles, TB-generated dynamic -connect=pipe. PrintWindow после завершения конвертации показал CONN Pos=(960,109,960), лес. Viewer PID/creation/path/parent/argv сверены; штатно закрыт, чужие процессы не тронуты. RPT 0 Cannot load texture / Cannot open object / Bad texture format / Cannot load surface info; 16 registry BinMake warnings, 3 Preloaded entry. Движок сам создал 8 PAA в диагностической копии; не считать production asset acceptance. Исходные snapshots и диагностические pinned файлы неизменны. Probe E200240/N240, fresh native export/shapes/recovery ещё NOT RUN.
 
 **Параллельная работа:** применять решение владельца от 27.11 в zone80-luna-autonomous и zone80-grm. Не запрещать запуск только из-за наличия другого Buldozer; инвентаризировать PID/creation/path/parent/argv, проверять уникальный профиль/выходы/IPC и ресурсы, общий P:/buldozer.cfg read-only по отдельному решению. Не трогать чужой viewer/game/editor, не запускать второй TB в том же проекте, не конфликтовать по настройкам. Реальный одновременный запуск двух viewers в FILE-CONNECT-01 не испытан (на момент Connect других не было). Использование именно Zukera Desktop Commander было разрешено владельцем в текущем чате; не расширять допуск к другим remote channels. Stage001 PARTIAL, no P writes commanded, real data, WRP/PBO, merge/promotion.
-
 
 ## FOCUS-01 — штатная активация собственного Terrain Builder (28.11.2026)
 

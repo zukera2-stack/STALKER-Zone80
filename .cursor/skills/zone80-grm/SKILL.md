@@ -3,12 +3,11 @@ name: zone80-grm
 description: "Audit and automate the pinned ArmaRealMap GRM CLI, project and asset configurations for MAP-003. Use before any GRM layer or configuration task."
 ---
 
-**Расширение D10 (30.11.2026):** [Единый протокол параллельной работы Arma 3](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md) распространяет изоляцию на собственные client/dedicated/HC/Buldozer; наличие чужого процесса не блокер, отдельный допуск конкретного теста и все ограничения сохраняются. Исторический абзац от 27.11 ниже относится к Buldozer, а не ограничивает новое решение.
+Runtime isolation: [D10 protocol](../../../docs/automation/ARMA_PARALLEL_RUNTIME_PROTOCOL.md).
 
 # Zone80 GRM
 
-**Наследование (метод, не допуск):** сначала [AGENT_START](../../../AGENT_START.md), [PROJECT_DECISIONS](../../../docs/PROJECT_DECISIONS.md), [AGENTS](../../../AGENTS.md), current_package и верх Issue #42. Этот skill не задаёт свою очередь и не расширяет полномочия; старые Current/Next, датированные разрешения и команды — только исторические методы/доказательства. При расхождении действует корневая иерархия; не выполнять затронутую операцию до сверки.
-
+**Scope:** inherit [AGENT_START](../../../AGENT_START.md) and its exact active_assignment_url; method only, no independent task or permission.
 
 **Действующие правила 29.11.2026:** [PROJECT_DECISIONS.md](../../../docs/PROJECT_DECISIONS.md) + [AGENT_START.md](../../../AGENT_START.md) + current_package. Target v04 CAWorld/A3_Map_Data already selected. Actual stock native renderer natural-only v03 baseline PASS; don't use v03 as target, no repeated stock-base search, custom mask or historical inbox. Recover v04 with original builder, close remaining vanilla-only gates; no blind gentb. Исторические checkpoints ниже — справка, не задания.
 **Правило владельца (27.11.2026) — завершение Buldozer:** после каждого испытания штатно закрывать только экземпляр Buldozer, запущенный агентом (проверить PID, время старта и путь exe). Если он уже завершён, повторно не запускать. Подтвердить завершение процесса и записать результат в отчёт, включая неудачный тест. При тайм-ауте сообщить о незавершённом процессе; не применять принудительное завершение без отдельного разрешения. Terrain Builder и чужие экземпляры не закрывать. Сохранять снимки и журналы в рабочем каталоге до закрытия.
