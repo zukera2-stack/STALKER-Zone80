@@ -1,0 +1,74 @@
+{
+  "north": {
+    "segments": 812,
+    "wheel_segments": [
+      206,
+      206,
+      200,
+      200
+    ],
+    "coverage": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "dirty": [
+      3,
+      4,
+      5
+    ],
+    "max_lateral_mm": 5.217000000000027,
+    "observed_water_area_m2": 7.276572932715899,
+    "ideal_water_area_m2": 7.199999999999998,
+    "water_symdiff_m2": 0.07659351611892644
+  },
+  "east": {
+    "segments": 808,
+    "wheel_segments": [
+      205,
+      205,
+      199,
+      199
+    ],
+    "coverage": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "dirty": [
+      1,
+      4,
+      7
+    ],
+    "max_lateral_mm": 0.9259999999999824,
+    "observed_water_area_m2": 7.227432407856864,
+    "ideal_water_area_m2": 7.199999999999998,
+    "water_symdiff_m2": 0.027458356629936786
+  },
+  "north_repeat": {
+    "segments": 816,
+    "wheel_segments": [
+      207,
+      207,
+      201,
+      201
+    ],
+    "coverage": [
+      72,
+      72,
+      72,
+      72
+    ],
+    "dirty": [
+      3,
+      4,
+      5
+    ],
+    "max_lateral_mm": 2.7760000000000007,
+    "observed_water_area_m2": 7.338459611565828,
+    "ideal_water_area_m2": 7.199999999999998,
+    "water_symdiff_m2": 0.13864217250928543
+  }
+}
