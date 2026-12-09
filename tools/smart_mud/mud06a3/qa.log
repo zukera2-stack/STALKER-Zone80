@@ -1,0 +1,232 @@
+{
+  "baseline_max_abs_component_error": 0,
+  "overlap_cases": [
+    {
+      "profile": "firm",
+      "shift": 0.0,
+      "yaw": 0.0,
+      "load": 1000,
+      "shared": 63,
+      "z": [
+        0.03532259862272282,
+        0.035322598622722856
+      ],
+      "max_load_err": 8.286633601528592e-10,
+      "cap_err_pa": 3.637978807091713e-12
+    },
+    {
+      "profile": "firm",
+      "shift": 0.1,
+      "yaw": 0.0,
+      "load": 2000,
+      "shared": 56,
+      "z": [
+        0.046173409608334604,
+        0.04624757407605569
+      ],
+      "max_load_err": 1.3642420526593924e-12,
+      "cap_err_pa": 7.275957614183426e-12
+    },
+    {
+      "profile": "firm",
+      "shift": 0.16,
+      "yaw": 0.3,
+      "load": 1000,
+      "shared": 22,
+      "z": [
+        0.02478222210664072,
+        0.0225571048150033
+      ],
+      "max_load_err": 3.296918293926865e-11,
+      "cap_err_pa": 3.637978807091713e-12
+    },
+    {
+      "profile": "firm",
+      "shift": 0.25,
+      "yaw": 0.0,
+      "load": 1500,
+      "shared": 21,
+      "z": [
+        0.030114788949917426,
+        0.030343297484943903
+      ],
+      "max_load_err": 1.5916157281026244e-12,
+      "cap_err_pa": 1.8189894035458565e-12
+    },
+    {
+      "profile": "wet",
+      "shift": 0.0,
+      "yaw": 0.0,
+      "load": 1000,
+      "shared": 105,
+      "z": [
+        0.09203233609082187,
+        0.09203233609082187
+      ],
+      "max_load_err": 1.5797922969795763e-09,
+      "cap_err_pa": 0.0
+    },
+    {
+      "profile": "wet",
+      "shift": 0.1,
+      "yaw": 0.0,
+      "load": 2000,
+      "shared": 98,
+      "z": [
+        0.12592752615505362,
+        0.12605626969527237
+      ],
+      "max_load_err": 1.5916157281026244e-12,
+      "cap_err_pa": 3.637978807091713e-12
+    },
+    {
+      "profile": "wet",
+      "shift": 0.16,
+      "yaw": 0.3,
+      "load": 1000,
+      "shared": 59,
+      "z": [
+        0.07100760446465486,
+        0.06539005852393552
+      ],
+      "max_load_err": 9.322320693172514e-11,
+      "cap_err_pa": 1.8189894035458565e-12
+    },
+    {
+      "profile": "wet",
+      "shift": 0.25,
+      "yaw": 0.0,
+      "load": 1500,
+      "shared": 56,
+      "z": [
+        0.08765114315068444,
+        0.08738186178625054
+      ],
+      "max_load_err": 1.3642420526593924e-12,
+      "cap_err_pa": 3.637978807091713e-12
+    }
+  ],
+  "moving_overlap": {
+    "ticks": 80,
+    "shared_cell_events": 35,
+    "max_load_err_n": 2.76941818810883e-07
+  },
+  "reverse": {
+    "raw_min_loss_w": -20.955263330919024,
+    "raw_return_j": 0.4191052666183805,
+    "raw_loss_j": 2014.2527054090042,
+    "safe_total_removed_j": 0.0,
+    "safe_max_work_j": -0.0
+  },
+  "energy_random": {
+    "n": 10000,
+    "maximum_energy_gain_j": 0.0,
+    "max_work_error_j": 1.4901161193847656e-08,
+    "full_stop_cases": 4252
+  },
+  "rolling_safe_export": {
+    "ticks": 100,
+    "removed_j": 474.23549826612816,
+    "positive_drag_ticks": 100,
+    "max_export_work_j": -0.19481846745868
+  },
+  "three_wheel": {
+    "shared_cells": 77,
+    "loads": [
+      1200.000000000003,
+      1700.0,
+      799.999999999999
+    ],
+    "max_capacity_error_pa": 1.4551915228366852e-11
+  },
+  "storage": {
+    "tiles": 512,
+    "compressed_payload_bytes": 109568,
+    "cached_tiles": 8,
+    "max_cached_cells": 80000,
+    "cached_cells": 512,
+    "hits": 1,
+    "misses": 513,
+    "evictions": 505,
+    "fine_cells": 32768,
+    "cache_capacity": 8,
+    "coarse_spacing_m": 0.32,
+    "tile_m": 16,
+    "fine_spacing_m": 0.04,
+    "db_bytes": 184320,
+    "write_seconds": 1.3176980949992867,
+    "python_tracemalloc_peak_bytes": 363163
+  },
+  "varied_storage": {
+    "tiles": 16,
+    "compressed_payload_bytes": 2196578,
+    "cached_tiles": 0,
+    "max_cached_cells": 2500,
+    "cached_cells": 0,
+    "hits": 0,
+    "misses": 17,
+    "evictions": 0,
+    "fine_cells": 65536,
+    "peak_cached_cells": 0,
+    "db_bytes": 2248704
+  },
+  "tests": [
+    "disjoint baseline regression",
+    "disjoint physical state identical within rounding",
+    "firm overlap 0.0 load/cap",
+    "firm overlap 0.0 order/cache invariant",
+    "firm overlap 0.0 invalid load atomic",
+    "firm overlap 0.1 load/cap",
+    "firm overlap 0.1 order/cache invariant",
+    "firm overlap 0.1 invalid load atomic",
+    "firm overlap 0.16 load/cap",
+    "firm overlap 0.16 order/cache invariant",
+    "firm overlap 0.16 invalid load atomic",
+    "firm overlap 0.25 load/cap",
+    "firm overlap 0.25 order/cache invariant",
+    "firm overlap 0.25 invalid load atomic",
+    "wet overlap 0.0 load/cap",
+    "wet overlap 0.0 order/cache invariant",
+    "wet overlap 0.0 invalid load atomic",
+    "wet overlap 0.1 load/cap",
+    "wet overlap 0.1 order/cache invariant",
+    "wet overlap 0.1 invalid load atomic",
+    "wet overlap 0.16 load/cap",
+    "wet overlap 0.16 order/cache invariant",
+    "wet overlap 0.16 invalid load atomic",
+    "wet overlap 0.25 load/cap",
+    "wet overlap 0.25 order/cache invariant",
+    "wet overlap 0.25 invalid load atomic",
+    "moving overlap deterministic",
+    "moving overlap load capacity",
+    "moving overlap exists",
+    "raw return retained diagnostic",
+    "export never adds energy",
+    "signed raw work ledger",
+    "random energy 10000 cases",
+    "exact discrete work vs KE",
+    "standing vehicle no linear impulse",
+    "subtract native baseline once",
+    "oversized force stops without reverse",
+    "invalid energy input rejected",
+    "no-slip roll produces nonzero safe drag",
+    "duplicate impulse blocked",
+    "export ledger exact total",
+    "three unequal shared loads",
+    "aggregate infeasible shared load fails atomically",
+    "negative tile and seam exact state",
+    "injected transaction rollback",
+    "restart exact state incl contact/ledger",
+    "restart exact continuation",
+    "LRU capacity held",
+    "incompatible config rejected",
+    "512 tile cache bounded",
+    "coarse exact mean and max",
+    "evicted fine value exact",
+    "512 tile restart checksum",
+    "corrupted tile rejected",
+    "oversized tiles bypass bounded decoded cache",
+    "large tile can reload exact cell"
+  ],
+  "status": "SCOPED_OFFLINE_PASS"
+}
