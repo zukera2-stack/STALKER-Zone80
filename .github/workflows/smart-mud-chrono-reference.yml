@@ -1,0 +1,29 @@
+name: Smart Mud Chrono reference (isolated QA)
+on:
+  push:
+    branches: [feature/mud06a0-soil-core]
+    paths: ['.github/workflows/smart-mud-chrono-reference.yml']
+permissions:
+  contents: read
+jobs:
+  chrono-static:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned release in ephemeral runner
+        shell: bash
+        run: |
+          set -euxo pipefail
+          conda_bin=/usr/share/miniconda/bin/conda
+          test -x "$conda_bin" || conda_bin="$(command -v conda)"
+          "$conda_bin" create -y -p "$RUNNER_TEMP/chrono10" --solver libmamba --override-channels -c projectchrono/label/release -c conda-forge 'python=3.12' 'pychrono=10.0.0=py312h98ab86c_0' numpy scipy
+          "$conda_bin" list -p "$RUNNER_TEMP/chrono10" --explicit
+          "$conda_bin" list -p "$RUNNER_TEMP/chrono10" pychrono
+          sha256sum tools/smart_mud/mud06a0/soil_core.py tools/smart_mud/mud06a1/native_chrono_probe.py
+          "$conda_bin" run --no-capture-output -p "$RUNNER_TEMP/chrono10" python -u tools/smart_mud/mud06a1/native_chrono_probe.py
