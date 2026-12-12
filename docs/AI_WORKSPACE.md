@@ -1,9 +1,9 @@
-# AI_WORKSPACE — единый регламент ChatGPT / Cursor
+# AI_WORKSPACE — единый регламент ChatGPT и локального исполнения
 
 **D11 (решение владельца 29.11.2026).** GitHub — единственный актуальный источник заданий, кода, правил и статусов. Library — база знаний и разрешённые версионные snapshots. Локальный ПК — производство, исходные данные, QA, инструменты и рабочие артефакты. Google Drive исключён из действующего процесса; не искать mount, не переносить и не удалять прежние архивы. D01–D10 и все технические gates сохраняются. [PROJECT_DECISIONS](PROJECT_DECISIONS.md), [AGENT_START](../AGENT_START.md), [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42).
 
 ## Роли и каналы
-ChatGPT — разработка, исследование, код, независимые доступные тесты и анализ. Cursor/Codex — локальное исполнение нативными средствами Windows, измеримый результат и evidence. Явно разрешённый владельцем Zukera Desktop Commander — узкое исключение для Zone80 по D10/AGENTS; не выдавать новый допуск. Точный current_package.active_assignment_url определяет исполнительный канал; D12 требует Cursor-only. Не предполагать доступ к чужим дискам, файлам, сессиям или Library.
+ChatGPT — разработка, исследование, код, независимые доступные тесты и анализ. Для zone80-terrain локальное исполнение нативными средствами Windows — через авторизованный Zukera Desktop Commander; Cursor/Codex не требуется ([решение 10.12](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7579174357)). Остальные роли сохраняют свои допуски. Точный current_package.active_assignment_url определяет технический scope; канал не выдаёт новый допуск. Не предполагать доступ к чужим дискам, файлам, сессиям или Library.
 
 - GitHub: один active Issue, одна bounded branch от main/PR, код, конфиги без закрытых данных, статусы, SHA, решения и обезличенные доказательства. Не публиковать raw GIS/OSM/PBO/P3D/PAA, закрытый upstream, секреты и частные пути.
 - Library: справочная база, индекс, исторические snapshots; явная передача разрешённых файлов через Library/вложение только если доступ проверен. Не дублировать код из Git; Library AGENT_START — указатель на GitHub, не задача.

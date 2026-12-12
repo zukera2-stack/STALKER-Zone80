@@ -1,6 +1,8 @@
 # AGENT_START — STALKER-Zone80
 Единственная точка входа; не журнал истории и не второе задание.
 
+**Канал terrain (10.12.2026):** ChatGPT + авторизованный Zukera Desktop Commander; Cursor не требуется. [Решение владельца](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7579174357). Все прежние технические gates сохраняются.
+
 1. Прочитать [PROJECT_DECISIONS](docs/PROJECT_DECISIONS.md), [AGENTS](AGENTS.md), [GO_NOGO](docs/GO_NOGO.md).
 2. Открыть [PROJECT_STATE.yaml](docs/PROJECT_STATE.yaml), только `current_package`: id, date, active_assignment_url, current_package.next, channel, last_good, gates. Перейти по точному active_assignment_url; проверить, не заменено ли поручение более поздним явным указанием владельца в [Issue #42](https://github.com/zukera2-stack/STALKER-Zone80/issues/42). Ни положение комментария, ни его дата сами по себе не определяют задание. При недоступности ссылки или несогласованности — STOP затронутой операции, только безопасный read-only preflight и согласование.
 3. Сверить remote main HEAD, локальный status, входы/SHA, last-good, разрешённый исполнитель и критерии. Новый пакет — отдельная ветка от актуального main, один PR; не менять чужой checkout.

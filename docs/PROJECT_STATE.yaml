@@ -89,15 +89,17 @@ owner_decision_2026_11_24:
   auto_merge_authorized: false
 # Authoritative active package; historical sections below retain their original scope/date.
 current_package:
-  date: "2026-12-06"
+  date: "2026-12-10"
   id: "D12-DW STATIC-02"
   branch: "main"
   draft_pr: null
   issue: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42"
-  active_assignment_url: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7462556035"
+  active_assignment_url: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7579174357"
+  original_d12_assignment_url: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7462556035"
   stage_status: "001 / PARTIAL"
-  next: "Improve static duckweed coverage on a separate candidate; measure striping, preserve v17 and static v01; native readback and isolated Arma A/B only after gates."
-  channel: "Cursor local terminal only; no Desktop Commander Remote for D12"
+  next: "MAP-INVENTORY-01 read-only: reconcile local manifests, hashes, RPT and owner acceptance before repeating D12. Resume only outstanding D12 static duckweed candidate work within existing gates."
+  inventory_snapshot: "docs/map/TERRAIN_INVENTORY_20261210.md"
+  channel: "ChatGPT via authorized Zukera Desktop Commander; Cursor not required; terrain role only"
   last_good:
     evidence: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7425381457"
     status: "REPORTED local readback PASS; visual PARTIAL; wave/FPS unresolved; not independently re-run in this documentation package"
@@ -105,7 +107,7 @@ current_package:
     sectors: 64
     raw_wrp_sha256: "a3927400754e969b98091cca99d7a8caa6303c7194856b307cd1260bd40ba078"
     test_pbo_sha256: "ebac14dd79ad06ade5c07f2074afafeb7278c12c073cc1e649f3c104c391c9fe"
-    local_artifacts: "Resolve relative artifacts from exact assignment and evidence on authorized Cursor workstation; do not assume availability"
+    local_artifacts: "Resolve relative artifacts from exact assignment and evidence on authorized Windows workstation via Zukera Desktop Commander; do not assume availability"
   gates:
     scope: "D12 static duckweed candidate only; existing 64-sector hydrology inputs; no new bulk acquisition"
     test_wrp_pbo: "Isolated candidate only as stated in exact assignment; native readback and dependency checks required"

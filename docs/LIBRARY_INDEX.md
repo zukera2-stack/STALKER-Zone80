@@ -77,6 +77,10 @@ Start with current GitHub main AGENT_START and exact task branch HEAD. If author
 ## Правило наследования ссылок справочника
 Пути в TOOL_KNOWLEDGE с исторической feature-веткой обозначают исходное доказательство, не рабочую ветку. Для исполнения открыть тот же относительный путь в актуальном main и проверить SHA/контекст; если не совпадает — STOP конкретной операции. Библиотечные копии не переопределяют root AGENTS, даже при совпадающем basename.
 
+## Repository reference for the terrain channel revision
+
+The repository copy of [TOOL_KNOWLEDGE](TOOL_KNOWLEDGE.md) contains 26773 bytes with SHA256 `61ce33a323a35b524783c89633db5b284f8ddf0e49f6989094cfd3b941c8bbaa`. The following Library inventory records the earlier snapshot. Synchronization of that external copy has not been verified.
+
 ## D11 — общий индекс материалов (read-only metadata snapshot, 29.11.2026)
 
 GitHub main — live authority; Library AGENT_START is a redirect, previous entry preserved as AGENT_START_HISTORICAL_20261122.md. Library mirror re-read from stored bytes and verified against merged #55 main. Exact snapshot bytes 26529, SHA256 1a160fbabc095c1b19fcbeeaed0e46d58708e75251579498cdc58c38c8e22cba. The 70-file inventory below is a metadata snapshot, not an assertion that every file is downloadable or approved for use. No automatic transfer or duplicate copies. README and nested START_АГЕНТ now prepend canonical redirects, original text retained below historical marker; old skills and v01–v07 snapshots are not live assignments. v04 exact named file was not listed; v02 was listed, materialization blocked in previous Project-context check. For GIS/Worker use existing local source-cache.json (4) and sector-queue.json (64/1 authorized), accepted stage receipts and asset catalog, not a second index. Local worktree is separate from original dirty checkout; its location is recorded locally, not public.

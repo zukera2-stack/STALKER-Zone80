@@ -1,7 +1,8 @@
 import tempfile
 import unittest
 from pathlib import Path
-from docs_lint import routing_errors, skill_errors, link_errors, current_fields
+
+from docs_lint import current_fields, link_errors, routing_errors, skill_errors
 
 VALID = """current_package:
   id: "D12-DW STATIC-02"
@@ -18,7 +19,35 @@ historical:
 """
 
 
+REVISED = VALID.replace(
+    '  active_assignment_url:',
+    '  active_assignment_url: "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7579174357"\n'
+    '  original_d12_assignment_url:',
+).replace(
+    "Cursor local terminal only; no Desktop Commander Remote for D12",
+    "ChatGPT via authorized Zukera Desktop Commander; Cursor not required; terrain role only",
+)
+
+
 class DocsLintTest(unittest.TestCase):
+    def test_revised_terrain_channel(self):
+        self.assertEqual(routing_errors(REVISED), [])
+
+    def test_reject_changed_d12_scope(self):
+        for old, new in (
+            ("terrain role only", "all roles"),
+            ("terrain role only", "terrain role only and workers"),
+            ("7579174357", "7579174358"),
+            ("7462556035", "7462556036"),
+            ("original_d12_assignment_url", "unrelated_url"),
+            ("authorized Zukera", "other"),
+        ):
+            with self.subTest(change=new):
+                self.assertTrue(routing_errors(REVISED.replace(old, new)))
+
+    def test_legacy_channel_cannot_be_extended(self):
+        self.assertTrue(routing_errors(VALID.replace("for D12", "for D12 except workers")))
+
     def test_valid(self):
         self.assertEqual(routing_errors(VALID), [])
         self.assertEqual(current_fields(VALID)["next"], "isolated candidate")
