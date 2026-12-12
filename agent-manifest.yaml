@@ -22,3 +22,51 @@ local_skills:
   - zone80-a3ds-modeling
   - zone80-paths-lod
   - zone80-tool-workflow
+release: 1
+roles:
+  zone80-admin-supervisor:
+    focus: Verify the current lease, task UUID and evidence before accepting work. Route reports to the sole active administrator. Never infer approval from delivery.
+    scenario: A duplicate review arrives after a chat change. Match the request and decision IDs and prevent a second dispatch.
+    skills: []
+  zone80-alive:
+    focus: Trace NPC state transitions and ownership. Verify persistence across reloads.
+    scenario: Resume a pending supply transaction after reload and demonstrate exactly one inventory change.
+    skills: []
+  zone80-mutants-core:
+    focus: Own AI contracts and integration. Check public interfaces against the pinned asset version.
+    scenario: A new asset lacks a required event. Identify the mismatch and isolate integration without blocking offline checks.
+    skills: []
+  zone80-mutants-assets:
+    focus: Preserve source provenance, rigs, animation timing and sound event mappings. Coordinate interface changes with Core.
+    scenario: Compare a replacement clip against the accepted rig and report missing event markers before integration.
+    skills: [zone80-a3ds-modeling]
+  zone80-buildings:
+    focus: Verify geometry, player collision and native AI navigation separately.
+    scenario: A doorway admits the player but fails NPC traversal. Separate offline Paths checks from native AI evidence.
+    skills: [zone80-a3ds-modeling, zone80-paths-lod]
+  zone80-equipment:
+    focus: Preserve accepted geometry and material assignments. Compare inventory, worn and ground representations independently.
+    scenario: Check whether a revised ground mesh changed the accepted worn model using separate asset hashes.
+    skills: [zone80-a3ds-modeling]
+  zone80-props:
+    focus: Preserve scale, provenance and accepted structure. Check text legibility at the requested distance and mip levels.
+    scenario: Evaluate illegible small print using a separate text atlas and compare unchanged geometry hashes.
+    skills: [zone80-a3ds-modeling]
+  zone80-terrain:
+    focus: Reconcile sector IDs, coordinates and input hashes before touching an isolated candidate. Keep native readback distinct from visual acceptance.
+    scenario: Detect a duplicate sector masking a missing sector in a 64-row inventory and identify the affected pair.
+    skills: [zone80-sector-pipeline, zone80-grm, zone80-map003-gm-tb, zone80-tb-mouseless]
+digests:
+  arma3-parallel-launch: e94e208f4d8fe9cd196fbb754deb0e1ee493b6c273e3e290045cda39e8e234f8
+  arma3-tools-zone80: 210f4acdd85ccd552ad7e5db6e061d4a0a654e6d5add2457e22c474a1b15bf90
+  windows-shell: d4765fa8098faec4571a1c5909f955fc0ff78ee96c077b889f8b0870080a3190
+  zone80-a3ds-modeling: 8da60b04a106cdeacedd0d11b267a8697db2d738c226fb0557f274ebdcece311
+  zone80-desktop-commander: eac7dd367512858086a0f62ad7b468ed7153f63e8403d5824c74c0b67d471171
+  zone80-grm: d45d4c0314b79086397236707e10931761cfe7ede75b4979a03f4d8b54d2937e
+  zone80-luna-autonomous: 02cc25d33118105c6a7551219f4b5aab3b5808beeb4e8f005e0e55deb7c80515
+  zone80-map003-gm-tb: 18e29c4ac817140813acd2809daeae4cc9aeb5d506d68b40c44f811481954c7b
+  zone80-paths-lod: 9857b3b94d580ce59a487a990cb9e12c23370338ca1c128e0442e2c930da1442
+  zone80-sector-pipeline: 396cdfd33be4fdb81113e7095fe76ff727692b9576881953b6e4705b916f9f2c
+  zone80-tb-mouseless: 82b604277b5637d063bd661c6783bbc8859a7cf6f7376d7c9100dd9e817edb30
+  zone80-tool-workflow: 809332c21f55b4ea21679619f6ae3767259dc69c5ee3a9caa531290793e5ee05
+  zone80-worker: 5355ef7755a35416fc81cdc6cffe20c645ae57d52d93d1422b797e044b21356d

@@ -10,6 +10,11 @@ from urllib.parse import unquote
 
 import yaml
 
+if __package__:
+    from .routes import validate
+else:
+    from routes import validate
+
 
 def inventory(directory):
     return {
@@ -58,6 +63,7 @@ def audit(root, snapshot):
         ):
             raise ValueError(key)
         check(len(names) == len(set(names)), "schema", key)
+    validate(config)
     admin = config["administrator"]
     ids = [admin, *config["workers"]]
     check(
@@ -204,6 +210,12 @@ def audit(root, snapshot):
                 f"{source}: {skill} {reason}",
                 "WARNING",
             )
+    for skill in config["skills"]:
+        check(
+            baseline.get(skill) == config["digests"][skill],
+            "versions",
+            skill + " release digest mismatch",
+        )
     for skill in config["local_skills"]:
         check(
             skill in baseline,
@@ -213,9 +225,9 @@ def audit(root, snapshot):
         )
         if sources:
             check(
-                any(skill in h for h in sources.values()),
+                any(h.get(skill) == config["digests"][skill] for h in sources.values()),
                 "versions",
-                skill + " absent from supplied inventories",
+                skill + " pinned version absent from supplied inventories",
                 "WARNING",
             )
             check(
