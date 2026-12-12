@@ -1,6 +1,6 @@
 # Agent handoff — один Issue → один результат → один аудит
 
-**Старт:** [AGENT_START](../AGENT_START.md) → [PROJECT_DECISIONS](PROJECT_DECISIONS.md) → [AGENTS](../AGENTS.md) → [PROJECT_STATE](PROJECT_STATE.yaml)/current_package → точный active_assignment_url в Issue #42 → [GO_NOGO](GO_NOGO.md). Исполнитель и узкие допуски из точного поручения. D12 — Cursor-only; общий D10 не даёт разрешения на Desktop Commander для D12. Исторический S04_03/v04 — не задание. Начинать с актуального main, отдельная короткая ветка; Issue #35 — эпик; TASK_CURSOR_001 исторический.
+**Старт:** [AGENT_START](../AGENT_START.md) → [PROJECT_DECISIONS](PROJECT_DECISIONS.md) → [AGENTS](../AGENTS.md) → [PROJECT_STATE](PROJECT_STATE.yaml)/current_package → точный active_assignment_url в Issue #42 → [GO_NOGO](GO_NOGO.md). Исполнитель и узкие допуски из точного поручения. D12 и terrain: ChatGPT через Zukera Desktop Commander по [решению 10.12](https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-7579174357); Cursor не требуется. Сначала MAP-INVENTORY-01 read-only, не повторять доказанное. Исторический S04_03/v04 — не задание. Начинать с актуального main, отдельная короткая ветка; Issue #35 — эпик; TASK_CURSOR_001 исторический.
 
 Владелец разрешает действия и переход стадий; ChatGPT готовит код, анализ и проверяет доказательства; локальный исполнитель использует только разрешённый канал. Не предполагать доступ к локальным данным.
 

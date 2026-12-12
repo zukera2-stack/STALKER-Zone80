@@ -1,9 +1,9 @@
 """Offline documentation routing checks; no network, no task execution."""
 import argparse
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote
-from datetime import date
 
 ROOT = Path(__file__).resolve().parents[2]
 LINK = re.compile(r'(?<!!)\[[^\]\n]+\]\(([^\n)]+)\)')
@@ -52,14 +52,31 @@ def routing_errors(text):
     except ValueError:
         errors.append("invalid assignment date")
     if fields.get("id") == "D12-DW STATIC-02":
-        if "Cursor" not in fields.get("channel", "") or "no Desktop Commander Remote" not in fields.get("channel", ""):
-            errors.append("D12 requires Cursor-only channel")
+        prefix = "https://github.com/zukera2-stack/STALKER-Zone80/issues/42#issuecomment-"
+        original = prefix + "7462556035"
+        revision = prefix + "7579174357"
+        assignment = fields.get("active_assignment_url")
+        channel = fields.get("channel")
+        if assignment == revision:
+            expected = (
+                "ChatGPT via authorized Zukera Desktop Commander; "
+                "Cursor not required; terrain role only"
+            )
+            if fields.get("original_d12_assignment_url") != original:
+                errors.append("D12 channel revision must retain the original assignment")
+            if channel != expected:
+                errors.append("D12 revised channel is restricted to terrain")
+        elif assignment == original:
+            if channel != "Cursor local terminal only; no Desktop Commander Remote for D12":
+                errors.append("Original D12 assignment requires Cursor-only channel")
+        else:
+            errors.append("Unrecognized D12 assignment. Review the owner decision.")
     return errors
 
 
 def skill_errors(path, text):
     errors = []
-    match = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
+    match = re.match(r"\A---\n(.*?)\n---\n", text, re.DOTALL)
     if not match:
         return ["missing skill frontmatter"]
     header = match.group(1)
