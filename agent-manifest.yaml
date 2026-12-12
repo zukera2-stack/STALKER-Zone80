@@ -1,0 +1,24 @@
+administrator: zone80-admin-supervisor
+workers:
+  - zone80-alive
+  - zone80-mutants-core
+  - zone80-mutants-assets
+  - zone80-buildings
+  - zone80-equipment
+  - zone80-props
+  - zone80-terrain
+skills:
+  - arma3-tools-zone80
+  - windows-shell
+  - zone80-desktop-commander
+  - zone80-grm
+  - zone80-luna-autonomous
+  - zone80-map003-gm-tb
+  - zone80-sector-pipeline
+  - zone80-tb-mouseless
+  - zone80-worker
+local_skills:
+  - arma3-parallel-launch
+  - zone80-a3ds-modeling
+  - zone80-paths-lod
+  - zone80-tool-workflow
